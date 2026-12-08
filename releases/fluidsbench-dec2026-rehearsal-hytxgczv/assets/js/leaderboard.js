@@ -4335,7 +4335,7 @@
     return `fluidsbench-${slug(state.dataset)}-${slug(state.split)}-${state.exportScope}-${releaseId}.${extension}`;
   }
 
-  function downloadBlob(filename, blob) {
+  function downloadBlob(filename, blob, status) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -4344,14 +4344,14 @@
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 0);
-    element("leaderboard-release-action-status").textContent = `Downloaded ${filename}.`;
+    if (status) status.textContent = `${filename.split(".").pop().toUpperCase()} download started.`;
   }
 
-  function downloadText(filename, content, type) {
-    downloadBlob(filename, new Blob([content], { type }));
+  function downloadText(filename, content, type, status) {
+    downloadBlob(filename, new Blob([content], { type }), status);
   }
 
-  async function verifiedTableExportRows() {
+  async function verifiedTableExportRows(status) {
     const rows = tableExportRows();
     const snapshot = {
       dataset: state.dataset,
@@ -4365,7 +4365,6 @@
       viewQuery: viewSearchParams(false).toString(),
       rowIds: rows.map((row) => row.id),
     };
-    const status = element("leaderboard-release-action-status");
     if (status) status.textContent = "Verifying claim and validation records for the table export...";
     await ensureClaimsIndex();
     await Promise.all(rows.flatMap((row) => [ensureClaimRecord(row), ensureValidationEvidence(row)]));
@@ -4388,8 +4387,9 @@
   }
 
   async function exportCsv() {
+    const status = element("leaderboard-table-action-status");
     try {
-      const rows = await verifiedTableExportRows();
+      const rows = await verifiedTableExportRows(status);
       const provenance = exportProvenance(rows.length);
       const metadata = exportMetadataColumns(provenance);
       const metrics = activeMetricDefinitions();
@@ -4399,9 +4399,8 @@
         const values = [...metadata.map(([, value]) => value(row)), ...metrics.map((definition) => row.metricValues[definition.id])];
         lines.push(values.map(csvCell).join(","));
       });
-      downloadText(exportFilename("csv"), `${lines.join("\n")}\n`, "text/csv;charset=utf-8");
+      downloadText(exportFilename("csv"), `${lines.join("\n")}\n`, "text/csv;charset=utf-8", status);
     } catch (error) {
-      const status = element("leaderboard-release-action-status");
       if (status) status.textContent = `Could not export table CSV: ${error.message}`;
       console.error(error);
     }
@@ -4472,8 +4471,9 @@
   }
 
   async function exportJson() {
+    const status = element("leaderboard-table-action-status");
     try {
-      const rows = await verifiedTableExportRows();
+      const rows = await verifiedTableExportRows(status);
       const provenance = exportProvenance(rows.length);
       const payload = {
         schema_version: "fluidsbench-leaderboard-export-v4",
@@ -4484,9 +4484,8 @@
         metric_definitions: activeMetricDefinitions(),
         submissions: rows.map(sourceSubmission),
       };
-      downloadText(exportFilename("json"), `${JSON.stringify(payload, null, 2)}\n`, "application/json;charset=utf-8");
+      downloadText(exportFilename("json"), `${JSON.stringify(payload, null, 2)}\n`, "application/json;charset=utf-8", status);
     } catch (error) {
-      const status = element("leaderboard-release-action-status");
       if (status) status.textContent = `Could not export table JSON: ${error.message}`;
       console.error(error);
     }
@@ -5679,7 +5678,7 @@
   }
 
   async function exportFigure(key, format) {
-    const status = element("leaderboard-release-action-status");
+    const status = element(`${key}-figure-action-status`);
     try {
       const snapshot = figureExportSnapshot(key, format);
       assertFigureExportCurrent(snapshot);
@@ -5688,13 +5687,13 @@
         const renderedSvg = await withVegaView(snapshot.spec, (view) => view.toSVG());
         assertFigureExportCurrent(snapshot);
         const svg = decorateSvg(renderedSvg, snapshot);
-        downloadText(snapshot.filename, svg, "image/svg+xml;charset=utf-8");
+        downloadText(snapshot.filename, svg, "image/svg+xml;charset=utf-8", status);
       } else if (format === "png") {
         const dataUrl = await withVegaView(snapshot.spec, (view) => view.toImageURL("png", 3));
         assertFigureExportCurrent(snapshot);
         const blob = await fetch(dataUrl).then((response) => response.blob());
         assertFigureExportCurrent(snapshot);
-        downloadBlob(snapshot.filename, blob);
+        downloadBlob(snapshot.filename, blob, status);
       } else if (format === "print") {
         const renderedSvg = await withVegaView(snapshot.spec, (view) => view.toSVG());
         assertFigureExportCurrent(snapshot);
@@ -5726,7 +5725,7 @@
   async function copyFigureCaption(key) {
     const caption = state.figureCaptions.get(key);
     if (!caption) return;
-    const status = element("leaderboard-release-action-status");
+    const status = element(`${key}-figure-action-status`);
     try {
       await copyText(caption);
       if (status) status.textContent = "Figure caption copied.";
@@ -5832,14 +5831,14 @@
       unavailable.textContent =
         activeDatasetDisplay().radar_unavailable_reason ||
         "This dataset does not yet define enough independently scored components for a scientifically meaningful radar chart.";
-      setChartSummary("radar-chart-summary", unavailable.textContent);
+      setChartSummary("radar-chart-summary", "");
       return;
     }
     if (!rows.length) {
       canvas.hidden = true;
       unavailable.hidden = false;
       unavailable.textContent = "Select at least one model to draw the comparison.";
-      setChartSummary("radar-chart-summary", unavailable.textContent);
+      setChartSummary("radar-chart-summary", "");
       return;
     }
     if (typeof Chart === "undefined") return;
@@ -7044,6 +7043,7 @@
         <button class="leaderboard-action-button" type="button" data-profile-data-index="${index}" data-profile-data-format="csv" disabled>Plot data CSV</button>
         <button class="leaderboard-action-button" type="button" data-profile-data-index="${index}" data-profile-data-format="json" disabled>Plot data JSON</button>
         <button class="leaderboard-action-button" type="button" data-copy-caption="profile-${index}" disabled>Copy caption</button>
+        <span id="profile-${index}-figure-action-status" class="ux-score-hint" role="status"></span>
       </div>
       <div class="chart-frame">
         <p id="profile-${index}-status" class="profile-chart-status" role="status">Loading profile data...</p>
@@ -8884,11 +8884,11 @@
   }
 
   function exportProfileData(index, format) {
-    const status = element("leaderboard-release-action-status");
+    const status = element(`profile-${index}-figure-action-status`);
     try {
       const payload = profileDataExport(index);
       if (format === "json") {
-        downloadText(profileDataFilename(index, "json"), `${JSON.stringify(payload, null, 2)}\n`, "application/json;charset=utf-8");
+        downloadText(profileDataFilename(index, "json"), `${JSON.stringify(payload, null, 2)}\n`, "application/json;charset=utf-8", status);
         return;
       }
       const metadata = payload.provenance;
@@ -9063,7 +9063,7 @@
         ];
         lines.push(values.map(csvCell).join(","));
       });
-      downloadText(profileDataFilename(index, "csv"), `${lines.join("\n")}\n`, "text/csv;charset=utf-8");
+      downloadText(profileDataFilename(index, "csv"), `${lines.join("\n")}\n`, "text/csv;charset=utf-8", status);
     } catch (error) {
       if (status) status.textContent = `Could not export plotted data: ${error.message}`;
     }
@@ -10354,7 +10354,7 @@
           ${detailsRow("Model types", row.modelTypes.join(", "))}
           ${detailsRow("Parameters", row.parameterCount === null ? null : `${formatNumber(row.parameterCount, 2)} M`)}
           ${detailsRow("Training", trainingLabel(row))}
-          ${detailsRow("Published", row.date)}
+          ${detailsRow("Submitted", row.date)}
         </dl>
         <div class="leaderboard-result-statuses" aria-label="Validation and artifact status">
           ${summaryStatus("Package validation", packageValidationLabel)}
@@ -11347,7 +11347,7 @@
       const items = document.createElement("div");
       items.className = "ux-menu-content";
       Array.from(toolbar.children)
-        .filter((button) => !button.hasAttribute("data-copy-caption"))
+        .filter((control) => control.matches("button:not([data-copy-caption])"))
         .forEach((button) => items.appendChild(button));
       menu.append(summary, items);
       toolbar.prepend(menu);
