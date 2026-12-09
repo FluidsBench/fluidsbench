@@ -38,6 +38,9 @@
           >
             {%- if site.launch.leaderboard_visible %}Leaderboard{% else %}Launch overview{% endif -%}
           </a>
+          {% if site.launch.leaderboard_visible and page.permalink == '/' %}
+            <a id="mobile-submit-result" target="_blank" rel="noopener noreferrer" hidden>Submit a result <span aria-hidden="true">↗</span></a>
+          {% endif %}
           {% include ux_navigation.liquid %}
         </nav>
       </details>
