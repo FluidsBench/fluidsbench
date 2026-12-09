@@ -53,5 +53,8 @@ hide_header_background: true
     <h2>Get in touch</h2>
     <p>For questions about the project, collaborations or adding a dataset, contact <a href="mailto:admin@fluidsbench.org">admin@fluidsbench.org</a>.</p>
     <a href="{{ '/community/' | relative_url }}">Join the community <span aria-hidden="true">→</span></a>
+    {% if site.open_session.recording.url %}
+    <p><a href="{{ site.open_session.path | relative_url }}#recording">Watch the FluidsBench Open Session recording</a></p>
+    {% endif %}
   </section>
 </div>
