@@ -6199,7 +6199,8 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        parsing: false,
+        // Parse the points so axis bounds account for results in any order.
+        parsing: true,
         scales: {
           x: {
             title: { display: true, text: axisTitle(xDefinition), color: chartTextColor() },
@@ -11162,7 +11163,8 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        parsing: false,
+        // Parse the points so axis bounds account for results in any order.
+        parsing: true,
         layout: { padding: { top: 22, right: 24 } },
         scales: {
           x: {
