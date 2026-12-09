@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://fluidsbench.org/releases/fluidsbench-dec2026-v1/sitemap.xml
