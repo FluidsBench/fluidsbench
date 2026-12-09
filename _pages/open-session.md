@@ -45,7 +45,7 @@ exclude_from_release: true
       <li><a href="{{ recording.slides_url | escape }}">View the session slides <span aria-hidden="true">↗</span></a></li>
       <li><a href="{{ '/run/' | relative_url }}">Follow the submission guide <span aria-hidden="true">→</span></a></li>
       <li><a href="{{ '/datasets/' | relative_url }}">Explore the datasets <span aria-hidden="true">→</span></a></li>
-      <li><a href="{{ '/leaderboard-preview/' | relative_url }}?dataset=drivaerml">Preview the leaderboard <span aria-hidden="true">→</span></a></li>
+      <li>{% include dataset_leaderboard_link.html slug="drivaerml" live_label="Explore the leaderboard" preview_label="Preview the leaderboard" %}</li>
     </ul>
     <p>Continue the discussion in <a href="{{ '/community/' | relative_url }}">the FluidsBench community</a>, or <a href="mailto:admin@fluidsbench.org">contact the team</a>.</p>
   </section>
