@@ -102,11 +102,28 @@ jobs:
         env:
           SOURCE_COMMIT: ${{ steps.release.outputs.source_commit }}
           ARTIFACT_COMMIT: ${{ steps.release.outputs.artifact_commit }}
+          RELEASE_ID: ${{ steps.release.outputs.release_id }}
         run: |
           git -C _submission_release fetch --force --no-tags origin main:refs/remotes/origin/main
-          if ! git -C _submission_release merge-base --is-ancestor "$ARTIFACT_COMMIT" origin/main; then
-            echo "release-artifact commit is not reachable from fluidsbench-submission origin/main" >&2
+          if ! git -C _submission_release merge-base --is-ancestor "$SOURCE_COMMIT" origin/main; then
+            echo "release source commit is not reachable from fluidsbench-submission origin/main" >&2
             exit 1
+          fi
+          if ! git -C _submission_release merge-base --is-ancestor "$ARTIFACT_COMMIT" origin/main; then
+            # A published release tag keeps the sealed feed separate from rolling intake.
+            git -C _submission_release fetch --no-tags origin "refs/tags/$RELEASE_ID"
+            if [[ "$(git -C _submission_release rev-parse 'FETCH_HEAD^{commit}')" != "$ARTIFACT_COMMIT" ]]; then
+              echo "release tag does not identify the selected artifact commit" >&2
+              exit 1
+            fi
+            curl --proto '=https' --fail --silent --show-error \
+              "https://api.github.com/repos/$SUBMISSION_REPOSITORY/releases/tags/$RELEASE_ID" |
+              jq --exit-status --arg tag "$RELEASE_ID" '.tag_name == $tag and .draft == false and .prerelease == false'
+            if ! git -C _submission_release diff --quiet "$SOURCE_COMMIT" "$ARTIFACT_COMMIT" -- \
+              . ':(exclude)leaderboard/**' ':(exclude)leaderboard.json'; then
+              echo "the tagged release must differ from its main-branch source only in generated feeds" >&2
+              exit 1
+            fi
           fi
           git -C _submission_release cat-file -e "$SOURCE_COMMIT^{commit}"
           if ! git -C _submission_release merge-base --is-ancestor "$SOURCE_COMMIT" "$ARTIFACT_COMMIT"; then

@@ -10,6 +10,10 @@ its exact release-view URL, and the bytes served by its asset base before buildi
 `/releases/<release-id>/`. The publication-time leaderboard-manifest SHA-256 is embedded in the snapshot and enforced by the
 browser before academic citation or promotion copying can be enabled.
 
+An artifact commit may be on submission `main` or at the published GitHub release tag named for its release ID. A tagged
+artifact can change only the generated feeds relative to its source commit on `main`. This lets new submissions continue
+through the usual intake and approval workflow while published snapshots keep their original results.
+
 The workflow also verifies the official reference publication pinned by
 `data_release.profile_ground_truth_publication`. This catalog covers the five open datasets, identifies their immutable native
 CFD assets, and preserves each evaluator's exact reference fingerprints. AirfRANS has its own submission reference binding.
