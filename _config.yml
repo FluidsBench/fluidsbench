@@ -17,13 +17,14 @@ baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
 # Active navigation and contribution links. FluidsBench organisation repositories.
 submission_repository_url: https://github.com/FluidsBench/fluidsbench-submission
 website_repository_url: https://github.com/FluidsBench/fluidsbench
-leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/58e798faccfa378e4ba5a5566cb91385f27209a5/
-# Participant documentation and contracts are pinned independently of the empty preview feed.
+leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/refs/tags/fluidsbench-dec2026-v1/
+leaderboard_manifest_sha256: 4498574ec90dfb51184c88018b274cce6298a7b6b153e0b45897265e2ead2eee
+# Participant documentation and contracts are pinned to the official release artifact.
 submission_target_branch: main
-submission_source_ref: 58e798faccfa378e4ba5a5566cb91385f27209a5
+submission_source_ref: 4d9ad4c2b85614b2623a663bb229e69ddd6c393f
 # Public community invite: no expiry or use limit; opens the start-here channel.
 community_discord_url: "https://discord.gg/zVZsXAeVKp"
-leaderboard_preview_enabled: true
+leaderboard_preview_enabled: false
 last_updated: true # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 

@@ -155,6 +155,8 @@ end
 # A same-time dev cutoff/reveal must build without the clock publishing the board.
 site = site_for("collecting")
 site.config.merge!(YAML.load_file(File.join(ROOT, "_config_preview.yml")))
+# The development preview pins its own availability source independently of production.
+site.data["submission_status"]["source_commit"] = site.config["submission_source_ref"]
 site.time = Time.iso8601(site.data["launch"].merge(site.config["launch"]).fetch("reveal_at"))
 check(site.time == Time.utc(2026, 12, 6, 11, 59, 59), "AoE deadline has the wrong UTC instant")
 site.time -= 1
