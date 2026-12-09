@@ -57,12 +57,13 @@
   }
 
   function validatePrediction(prediction, truth, row) {
-    const source = truth?._fluidsbenchProvenance?.source_release;
+    const provenance = truth?._fluidsbenchProvenance;
+    const matchesSupport = (source) =>
+      source && row?.scoring_support?.release_id === source.release_id && row.scoring_support.manifest_sha256 === source.manifest_sha256;
     requireValue(
-      source &&
-        row?.scoring_support?.release_id === source.release_id &&
-        row.scoring_support.manifest_sha256 === source.manifest_sha256 &&
-        row.split_id === "official_test",
+      row?.split_id === "official_test" &&
+        (matchesSupport(provenance?.source_release) ||
+          (row.split_sha256 === provenance?.split_sha256 && matchesSupport(provenance?.official_source_release))),
       "prediction uses a different scoring support or split"
     );
     requireValue(
@@ -112,7 +113,7 @@
         );
       return cache.get(key);
     }
-    async function getIndex(splitId) {
+    async function getIndex(splitId, officialSourceRelease) {
       requireValue(splitId === "official_test", "only the official_test dev split is supported");
       const manifest = await verified(binding.manifest_url, binding.manifest_sha256);
       requireValue(
@@ -145,6 +146,7 @@
         caseSetId: splitId,
         drivaernetplusplusNativeTruth: true,
         sourceRelease: manifest.source_release,
+        officialSourceRelease,
       };
     }
     async function getCase(context, caseId) {
@@ -162,6 +164,8 @@
           chunk_declared_sha256: entry.sha256,
           chunk_downloaded_sha256: entry.sha256,
           source_release: context.sourceRelease,
+          official_source_release: context.officialSourceRelease,
+          split_sha256: binding.split_sha256,
           source_case_support_sha256: entry.source_case_support_sha256,
           source_support_npz_sha256: entry.source_support_npz_sha256,
         },

@@ -108,6 +108,10 @@ test("official publication loads native CFD reference indices for every open dat
     const index = await api.groundTruthIndex(dataset.name, api.state.split);
     assert.ok(index, dataset.slug);
     const published = api.publicationDataset({ dataset_id: dataset.slug });
+    if (dataset.slug === "drivaernetplusplus") {
+      assert.equal(index.officialSourceRelease?.release_id, published.scoring_support.release_id);
+      assert.equal(index.officialSourceRelease?.manifest_sha256, published.scoring_support.manifest_sha256);
+    }
     const truth = published.submission_profile_ground_truth;
     assert.equal(
       truth.release_id,
