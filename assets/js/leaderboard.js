@@ -3945,7 +3945,9 @@
     const windsorTruthOnly = activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0;
     if (dataWarning) {
       const standardReleaseNotice = officialRelease && !emptyRelease && !windsorTruthOnly;
-      dataWarning.className = `leaderboard-data-warning${officialRelease ? " is-official" : ""}${standardReleaseNotice ? " has-official-results" : ""}`;
+      dataWarning.className = `leaderboard-data-warning${officialRelease ? " is-official" : ""}${
+        standardReleaseNotice ? " has-official-results" : ""
+      }`;
     }
     if (dataWarningTitle)
       dataWarningTitle.textContent = emptyRelease
