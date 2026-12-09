@@ -20,7 +20,7 @@ chart:
       {% if page.committee_review %}
       <p class="ux-eyebrow" id="committee-review-notice" role="note">Committee preview · {% if site.launch_empty_preview %}No submissions yet{% else %}Prototype results{% endif %}</p>
       {% else %}
-      <p class="ux-eyebrow">Open benchmarks for scientific machine learning</p>
+      <p class="ux-eyebrow ux-leaderboard-eyebrow">Open benchmarks for scientific machine learning</p>
       {% endif %}
       <h1>FluidsBench leaderboard{% if page.leaderboard_preview %} preview{% endif %}</h1>
       <p>Assess physics AI surrogate models across realistic fluid dynamics datasets</p>
@@ -98,9 +98,9 @@ chart:
     <button id="ux-tab-methodology" type="button" role="tab" aria-selected="false" aria-controls="leaderboard-methodology" data-workspace-tab="methodology">Methodology</button>
   </div>
   <div class="leaderboard-table-area" id="ux-panel-leaderboard" role="tabpanel" aria-labelledby="ux-tab-leaderboard" data-workspace-panel="leaderboard">
-    <div class="ux-results-heading"><div><h2>Model results</h2><p id="ux-results-summary">Loading results…</p></div><span class="ux-score-hint">Select models to compare</span></div>
+    <div class="ux-results-heading"><div><h2>Model results</h2><p id="ux-results-summary">Loading results…</p></div><span class="ux-score-hint" id="ux-score-hint">Select models to compare</span></div>
     <div class="leaderboard-table-toolbar">
-      <label class="ux-sort-label" for="ux-sort">Sort by <select id="ux-sort"></select></label>
+      <label class="ux-sort-label" for="ux-sort"><span>Sort by</span> <select id="ux-sort" aria-label="Sort by"></select></label>
       <button id="ux-sort-direction" class="leaderboard-action-button" type="button" aria-label="Reverse sort direction">↑</button>
       <div class="leaderboard-metric-view-controls" role="group" aria-label="Leaderboard metric detail level">
 
@@ -113,6 +113,36 @@ chart:
         >Show all metrics</button>
         <span id="leaderboard-metric-view-status" class="leaderboard-metric-view-status" role="status"></span>
       </div>
+      <details class="ux-menu ux-table-download">
+        <summary aria-label="Download results">Download<span class="ux-download-label-suffix"> results</span> <span aria-hidden="true">↓</span></summary>
+        <div class="ux-menu-content">
+          <div class="leaderboard-release-actions" aria-label="Research data actions">
+            <label class="leaderboard-export-scope" for="leaderboard-export-scope">
+              <span>Download rows</span>
+              <select id="leaderboard-export-scope">
+                <option value="current">Current filtered view</option>
+                <option value="full">Full selected split</option>
+              </select>
+            </label>
+            <button id="export-leaderboard-csv" class="leaderboard-action-button" type="button" disabled>
+              <i class="fa-solid fa-file-csv" aria-hidden="true"></i><span>CSV</span>
+            </button>
+            <button id="export-leaderboard-json" class="leaderboard-action-button" type="button" disabled>
+              <i class="fa-solid fa-file-code" aria-hidden="true"></i><span>JSON</span>
+            </button>
+            <button
+              id="open-citation-dialog"
+              class="leaderboard-action-button"
+              type="button"
+              aria-describedby="leaderboard-claim-eligibility"
+              disabled
+              hidden
+            >
+              <i class="fa-solid fa-quote-left" aria-hidden="true"></i><span>Cite this release</span>
+            </button>
+          </div>
+        </div>
+      </details>
       <div
         class="leaderboard-column-controls"
         id="leaderboard-column-controls"
@@ -124,34 +154,6 @@ chart:
         <div class="leaderboard-column-toggles" id="leaderboard-column-toggles"></div>
       </div>
     </div>
-
-
-
-    <details class="ux-menu ux-table-download"><summary>Download results <span aria-hidden="true">↓</span></summary><div class="ux-menu-content">      <div class="leaderboard-release-actions" aria-label="Research data actions">
-        <label class="leaderboard-export-scope" for="leaderboard-export-scope">
-          <span>Download rows</span>
-          <select id="leaderboard-export-scope">
-            <option value="current">Current filtered view</option>
-            <option value="full">Full selected split</option>
-          </select>
-        </label>
-        <button id="export-leaderboard-csv" class="leaderboard-action-button" type="button" disabled>
-          <i class="fa-solid fa-file-csv" aria-hidden="true"></i><span>CSV</span>
-        </button>
-        <button id="export-leaderboard-json" class="leaderboard-action-button" type="button" disabled>
-          <i class="fa-solid fa-file-code" aria-hidden="true"></i><span>JSON</span>
-        </button>
-        <button
-          id="open-citation-dialog"
-          class="leaderboard-action-button"
-          type="button"
-          aria-describedby="leaderboard-claim-eligibility"
-          disabled
-          hidden
-        >
-          <i class="fa-solid fa-quote-left" aria-hidden="true"></i><span>Cite this release</span>
-        </button>
-      </div></div></details>
     <section class="leaderboard-table-wrap" aria-label="CFD leaderboard table">
       <table class="leaderboard-table" id="leaderboard-table">
         <thead><tr id="leaderboard-header-row"></tr></thead>
@@ -186,17 +188,21 @@ chart:
     </summary>
     <div class="leaderboard-progressive-body">
   <fieldset class="leaderboard-model-picker" aria-describedby="comparison-model-description">
-    <legend>Compare models</legend>
-    <p id="comparison-model-description">
+    <legend class="leaderboard-sr-only">Compare models</legend>
+    <p id="comparison-model-description" class="leaderboard-sr-only">
       Select up to 12 models in the leaderboard. Your selection applies to every chart.
     </p>
-    <div class="leaderboard-model-picker-actions">
-      <button id="select-all-comparison-models" class="leaderboard-action-button" type="button">Select top 3</button>
-      <button id="clear-comparison-models" class="leaderboard-action-button" type="button">Clear</button>
-      <span id="comparison-model-count" role="status"></span>
+    <div class="ux-compare-bar">
+      <div class="ux-compare-selection">
+        <span id="comparison-model-count" role="status"></span>
+        <div id="ux-selected-models" class="ux-selected-models"></div>
+      </div>
+      <div class="leaderboard-model-picker-actions">
+        <button id="select-all-comparison-models" class="leaderboard-action-button" type="button">Select top 3</button>
+        <button id="clear-comparison-models" class="leaderboard-action-button" type="button">Clear</button>
+        <button class="leaderboard-action-button" type="button" data-open-workspace="leaderboard">Edit selection</button>
+      </div>
     </div>
-    <button class="leaderboard-action-button" type="button" data-open-workspace="leaderboard">Edit selection</button>
-    <div id="ux-selected-models" class="ux-selected-models"></div>
   </fieldset>
 
   <div class="leaderboard-analysis-tabs" role="tablist" aria-label="Detailed figure type">

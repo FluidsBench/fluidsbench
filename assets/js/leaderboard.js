@@ -3890,6 +3890,15 @@
     return safeHttpUrl(repository);
   }
 
+  function submissionGuideUrl() {
+    const dataset = activeDataset();
+    const sourceRef = encodeURIComponent(String(window.FluidsBenchSubmissionSourceRef || "main"));
+    const repository = safeHttpUrl(window.FluidsBenchSubmissionRepositoryUrl || dataRelease().source_repository).replace(/\/$/, "");
+    if (!dataset || !repository) return "";
+    const guide = window.FluidsBenchSubmissionAvailability?.[activeDatasetSlug()]?.guide;
+    return guide ? `${repository}/blob/${sourceRef}/${guide}` : `${repository}/tree/${sourceRef}/submissions/${dataset.slug}`;
+  }
+
   function renderSubmissionAvailability() {
     const dataset = activeDataset();
     const support = record(dataset?.scoring_support);
@@ -3917,6 +3926,12 @@
       button.hidden = !open;
       button.textContent = "Submit a result";
     }
+    const mobileLink = element("mobile-submit-result");
+    if (mobileLink) {
+      const destination = open ? submissionGuideUrl() : "";
+      mobileLink.href = destination;
+      mobileLink.hidden = !destination;
+    }
   }
 
   function renderReleaseMetadata() {
@@ -3928,7 +3943,10 @@
     const officialRelease = release.status === "official";
     const emptyRelease = state.manifest?.datasets?.every((dataset) => dataset.submission_count === 0) === true;
     const windsorTruthOnly = activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0;
-    if (dataWarning) dataWarning.className = `leaderboard-data-warning${officialRelease ? " is-official" : ""}`;
+    if (dataWarning) {
+      const standardReleaseNotice = officialRelease && !emptyRelease && !windsorTruthOnly;
+      dataWarning.className = `leaderboard-data-warning${officialRelease ? " is-official" : ""}${standardReleaseNotice ? " has-official-results" : ""}`;
+    }
     if (dataWarningTitle)
       dataWarningTitle.textContent = emptyRelease
         ? "No results yet"
@@ -5064,6 +5082,8 @@
 
   function appendCellContent(cell, submission, column) {
     if (column.key === "compare") {
+      const label = document.createElement("label");
+      label.className = "ux-row-compare";
       const input = document.createElement("input");
       input.type = "checkbox";
       input.value = submission.id;
@@ -5072,7 +5092,11 @@
       input.disabled = !isLatestRevision(submission) || (!input.checked && state.comparedModelIds.size >= maxFigureModels);
       input.setAttribute("aria-label", `Compare ${submission.model}`);
       if (!isLatestRevision(submission)) input.title = "Comparison uses the latest result versions.";
-      cell.appendChild(input);
+      const caption = document.createElement("span");
+      caption.textContent = "Compare";
+      caption.setAttribute("aria-hidden", "true");
+      label.append(input, caption);
+      cell.appendChild(label);
       return;
     }
     if (column.key === "details") {
@@ -5337,14 +5361,14 @@
     updateUrl();
   }
 
+  function topComparisonRows() {
+    return rowsForCurrentModelType()
+      .sort((a, b) => compareNumbers(a.rank, b.rank, "lower"))
+      .slice(0, 3);
+  }
+
   function setDefaultComparedModels() {
-    state.comparedModelIds = new Set(
-      rowsForCurrentModelType()
-        .slice()
-        .sort((a, b) => compareNumbers(a.rank, b.rank, "lower"))
-        .slice(0, 3)
-        .map((row) => row.id)
-    );
+    state.comparedModelIds = new Set(topComparisonRows().map((row) => row.id));
     state.staleComparedModelIds = new Set();
   }
 
@@ -5352,9 +5376,13 @@
     const count = element("comparison-model-count");
     if (!count) return;
     const staleCount = state.staleComparedModelIds.size;
-    count.textContent = `${figureRows().length} selected · up to ${maxFigureModels}${
-      staleCount ? ` · ${staleCount} requested result${staleCount === 1 ? " is" : "s are"} unavailable or above the limit` : ""
-    }`;
+    const selected = figureRows();
+    const topThree = selected.length === 3 && topComparisonRows().every((row) => state.comparedModelIds.has(row.id));
+    const selectionLabel = topThree ? "Top 3 selected" : `${selected.length} selected`;
+    const unavailable = staleCount ? ` · ${staleCount} requested result${staleCount === 1 ? " is" : "s are"} unavailable or above the limit` : "";
+    count.textContent = `${selectionLabel}${unavailable}`;
+    const hint = element("ux-score-hint");
+    if (hint) hint.textContent = topThree ? "Top 3 selected for comparison" : "Select models to compare";
   }
 
   function updateFigureSelection() {
@@ -10894,8 +10922,15 @@
       button.type = "button";
       button.className = "ux-model-chip";
       button.style.setProperty("--model-color", palette[index]);
-      button.textContent = `${row.model} ×`;
+      button.title = row.model;
       button.setAttribute("aria-label", `Remove ${row.model} from comparison`);
+      const name = document.createElement("span");
+      name.className = "ux-model-chip-name";
+      name.textContent = row.model;
+      const remove = document.createElement("span");
+      remove.setAttribute("aria-hidden", "true");
+      remove.textContent = "×";
+      button.append(name, remove);
       button.addEventListener("click", () => {
         state.comparedModelIds.delete(row.id);
         updateFigureSelection();
@@ -11471,18 +11506,9 @@
   function configureEvents() {
     configureUxEvents();
     element("open-submission-repo")?.addEventListener("click", (event) => {
-      if (event.currentTarget.disabled || !activeDataset()) return;
-      const sourceRef = String(window.FluidsBenchSubmissionSourceRef || "main");
-      const repository = safeHttpUrl(window.FluidsBenchSubmissionRepositoryUrl || dataRelease().source_repository).replace(/\/$/, "");
-      if (!repository) return;
-      const guide = window.FluidsBenchSubmissionAvailability?.[activeDatasetSlug()]?.guide;
-      window.open(
-        guide
-          ? `${repository}/blob/${encodeURIComponent(sourceRef)}/${guide}`
-          : `${repository}/tree/${encodeURIComponent(sourceRef)}/submissions/${activeDataset().slug}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
+      if (event.currentTarget.disabled) return;
+      const destination = submissionGuideUrl();
+      if (destination) window.open(destination, "_blank", "noopener,noreferrer");
     });
     document.addEventListener("change", (event) => {
       if (event.target.matches("[data-leaderboard-dataset-select]")) setDataset(event.target.value);
