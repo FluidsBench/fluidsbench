@@ -59,9 +59,7 @@
   function validatePrediction(prediction, truth, row) {
     const provenance = truth?._fluidsbenchProvenance;
     const matchesSupport = (source) =>
-      source &&
-      row?.scoring_support?.release_id === source.release_id &&
-      row.scoring_support.manifest_sha256 === source.manifest_sha256;
+      source && row?.scoring_support?.release_id === source.release_id && row.scoring_support.manifest_sha256 === source.manifest_sha256;
     requireValue(
       row?.split_id === "official_test" &&
         (matchesSupport(provenance?.source_release) ||

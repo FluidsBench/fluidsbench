@@ -59,9 +59,11 @@ test("corrupt bytes, altered source identities and incomplete native traces fail
   validatePrediction(prediction, original, officialRow);
   assert.throws(() => validatePrediction(prediction, original, { ...officialRow, split_sha256: "0".repeat(64) }), /support or split/);
   assert.throws(
-    () => validatePrediction(prediction, original, {
-      ...officialRow, scoring_support: { ...officialRow.scoring_support, manifest_sha256: "0".repeat(64) },
-    }),
+    () =>
+      validatePrediction(prediction, original, {
+        ...officialRow,
+        scoring_support: { ...officialRow.scoring_support, manifest_sha256: "0".repeat(64) },
+      }),
     /support or split/
   );
   prediction.series[0].coordinate = [...prediction.series[0].coordinate];
