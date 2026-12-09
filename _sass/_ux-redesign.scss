@@ -319,6 +319,13 @@ a {
     width: 32%;
     min-width: 200px;
   }
+  .leaderboard-table.leaderboard-columns-reduced [data-column-key="model"] {
+    width: 27%;
+  }
+  .leaderboard-table.leaderboard-columns-reduced [data-column-key="parameters"] {
+    width: 108px;
+    font-variant-numeric: tabular-nums;
+  }
   .leaderboard-table [data-column-key="details"] {
     width: 82px;
   }
@@ -1055,6 +1062,11 @@ html[data-theme="dark"] .ux-leaderboard .leaderboard-data-warning {
     grid-column: 2;
     grid-row: 1;
   }
+  .ux-leaderboard .leaderboard-table.leaderboard-columns-reduced td[data-column-key="parameters"] {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+  }
   .ux-leaderboard .leaderboard-table td[data-column-key="overall_score"] {
     grid-column: 3;
     grid-row: 1;
@@ -1075,7 +1087,7 @@ html[data-theme="dark"] .ux-leaderboard .leaderboard-data-warning {
   }
   .ux-leaderboard
     .leaderboard-table.leaderboard-columns-reduced
-    td[data-column-group]:not([data-column-key="overall_score"]):not([data-column-key="details"]) {
+    td[data-column-group]:not([data-column-key="overall_score"]):not([data-column-key="parameters"]):not([data-column-key="details"]) {
     display: none;
   }
   .ux-leaderboard

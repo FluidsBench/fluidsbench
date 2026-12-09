@@ -4829,7 +4829,7 @@
   function activeColumns() {
     const columns = allColumns();
     if (state.metricView === "summary") {
-      const keys = ["compare", "rank", "model", ...compactMetricDefinitions().map((definition) => definition.id), "details"];
+      const keys = ["compare", "rank", "model", "parameters", ...compactMetricDefinitions().map((definition) => definition.id), "details"];
       return keys
         .map((key) => columns.find((column) => column.key === key))
         .filter(Boolean)
