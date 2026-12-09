@@ -2852,7 +2852,9 @@
       return airfransProfiles.getIndex(activeSplitDefinition()?.id);
     }
     if (drivaernetplusplusProfiles && datasetName === "DrivAerNet++") {
-      return drivaernetplusplusProfiles.getIndex(activeSplitDefinition()?.id);
+      // The verified publication binds this browser reference to the official scoring support.
+      const officialSupport = publicationDataset({ dataset_id: "drivaernetplusplus" })?.scoring_support;
+      return drivaernetplusplusProfiles.getIndex(activeSplitDefinition()?.id, officialSupport);
     }
     const dataset = (manifest.datasets || []).find((candidate) => candidate.name === datasetName);
     const split = (dataset?.splits || []).find((candidate) => candidate.label === splitName);

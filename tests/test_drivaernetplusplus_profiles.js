@@ -13,6 +13,8 @@ const binding = {
 };
 const fileFetch = async (url) => new Response(fs.readFileSync(path.join(root, new URL(url).pathname)));
 const manifest = read(path.join(root, binding.manifest_path));
+const publication = read(path.join(root, "assets/data/profile-ground-truth/profile-truth-publication-v3/manifest.json"));
+const officialSupport = publication.datasets.find(({ id }) => id === "drivaernetplusplus").scoring_support;
 
 test("all 1,154 cases load with three verified native Cp traces", async () => {
   const loader = createLoader(binding, fileFetch);
@@ -40,7 +42,7 @@ test("corrupt bytes, altered source identities and incomplete native traces fail
     /coverage/
   );
   const corrupt = createLoader(binding, async (url) => (url.endsWith(".gz") ? new Response("corrupt") : fileFetch(url)));
-  const context = await corrupt.getIndex("official_test");
+  const context = await corrupt.getIndex("official_test", officialSupport);
   await assert.rejects(corrupt.getCase(context, context.index.chunks[0].case_ids[0]), /checksum/);
   const original = await createLoader(binding, fileFetch).getCase(context, context.index.chunks[0].case_ids[0]);
   const entry = context.index.chunks[0];
@@ -53,6 +55,15 @@ test("corrupt bytes, altered source identities and incomplete native traces fail
   const prediction = { case_id: original.case_id, series: original.series.map((s) => ({ ...s, prediction: [...s.value] })) };
   const row = { split_id: "official_test", scoring_support: binding.source_release };
   validatePrediction(prediction, original, row);
+  const officialRow = { ...row, split_sha256: binding.split_sha256, scoring_support: officialSupport };
+  validatePrediction(prediction, original, officialRow);
+  assert.throws(() => validatePrediction(prediction, original, { ...officialRow, split_sha256: "0".repeat(64) }), /support or split/);
+  assert.throws(
+    () => validatePrediction(prediction, original, {
+      ...officialRow, scoring_support: { ...officialRow.scoring_support, manifest_sha256: "0".repeat(64) },
+    }),
+    /support or split/
+  );
   prediction.series[0].coordinate = [...prediction.series[0].coordinate];
   prediction.series[0].coordinate[0] += 1e-6;
   assert.throws(() => validatePrediction(prediction, original, row), /coordinates/);
@@ -70,12 +81,14 @@ test(
     const spec = read(path.join(specRoot, "submission-spec.json"));
     assert.equal(binding.source_release.manifest_sha256, spec.scoring_support.candidate_manifest.manifest_sha256);
     assert.equal(binding.source_release.release_id, spec.scoring_support.candidate_manifest.release_id);
+    assert.equal(officialSupport.manifest_sha256, spec.scoring_support.manifest_sha256);
+    assert.equal(officialSupport.release_id, spec.scoring_support.release_id);
     const splitBytes = fs.readFileSync(path.join(specRoot, "splits/official_test.json"));
     assert.equal(binding.split_sha256, hash(splitBytes));
     assert.deepEqual(manifest.case_ids, JSON.parse(splitBytes).case_ids);
     const recordsRoot = path.join(specRoot, "scoring-support", binding.source_release.release_id, "case-sets/official_test/case-artifacts");
     const loader = createLoader(binding, fileFetch);
-    const context = await loader.getIndex("official_test");
+    const context = await loader.getIndex("official_test", officialSupport);
     const submissions = read(path.join(source, "leaderboard/datasets/drivaernetplusplus.json")).map((row) => {
       const indexPath = path.join(source, row.profile_data.index_file);
       const indexBytes = fs.readFileSync(indexPath);
