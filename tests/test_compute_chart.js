@@ -109,3 +109,17 @@ test("training empty state explains genuinely missing totals rather than excludi
   assert.equal(config, undefined);
   assert.match(elements.get("compute-empty").innerHTML, /No complete training totals to plot/);
 });
+
+test("throughput axes parse every point when score order differs from throughput order", () => {
+  const items = [
+    { ...item("Highest score", 1, "measured"), score: 77, inference: { casesPerSecond: 0.00325 } },
+    { ...item("Fastest", 1, "measured"), score: 73, inference: { casesPerSecond: 0.00735 } },
+    { ...item("Lowest score", 1, "measured"), score: 68, inference: { casesPerSecond: 0.00153 } },
+  ];
+  const { config } = render(items, "inference");
+  assert.deepEqual(
+    Array.from(config.data.datasets[0].data, (point) => point.x),
+    [0.00325, 0.00735, 0.00153]
+  );
+  assert.equal(config.options.parsing, true);
+});
