@@ -117,6 +117,9 @@ test("throughput axes parse every point when score order differs from throughput
     { ...item("Lowest score", 1, "measured"), score: 68, inference: { casesPerSecond: 0.00153 } },
   ];
   const { config } = render(items, "inference");
-  assert.deepEqual(Array.from(config.data.datasets[0].data, (point) => point.x), [0.00325, 0.00735, 0.00153]);
+  assert.deepEqual(
+    Array.from(config.data.datasets[0].data, (point) => point.x),
+    [0.00325, 0.00735, 0.00153]
+  );
   assert.equal(config.options.parsing, true);
 });
