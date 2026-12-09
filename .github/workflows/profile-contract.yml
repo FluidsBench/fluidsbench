@@ -15,10 +15,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: fluidsbench
+      - name: Read the website's pinned submission commit
+        id: submission
+        run: |
+          SOURCE_REF=$(ruby -ryaml -e 'puts YAML.load_file("fluidsbench/_config.yml").fetch("submission_source_ref")')
+          if [[ ! "$SOURCE_REF" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "submission_source_ref must be a full Git commit SHA" >&2
+            exit 1
+          fi
+          echo "ref=$SOURCE_REF" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: FluidsBench/fluidsbench-submission
-          ref: 58e798faccfa378e4ba5a5566cb91385f27209a5
+          ref: ${{ steps.submission.outputs.ref }}
           path: fluidsbench-submission
       - uses: actions/setup-python@v5
         with:
