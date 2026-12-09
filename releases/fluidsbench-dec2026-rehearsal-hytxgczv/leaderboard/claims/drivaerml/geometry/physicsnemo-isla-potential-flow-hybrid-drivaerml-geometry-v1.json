@@ -5,7 +5,7 @@
   "release": {
     "id": "fluidsbench-dec2026-rehearsal-hytxgczv",
     "status": "unreleased",
-    "published_at": "2026-12-08T12:59:13Z",
+    "published_at": "2026-12-09T11:12:08Z",
     "archive_url": null,
     "release_view_url": null
   },
@@ -54,8 +54,8 @@
   "bindings": {
     "result": {
       "feed_file": "leaderboard/all.json",
-      "feed_sha256": "cc273875201b50717b55ee1c94f003cefa030c1721e2a61fcac6a657489a95c3",
-      "row_index": 179
+      "feed_sha256": "642b372bf15341140a4f94b0e5c6a9f8cf1db8034912355a58bfb948790453aa",
+      "row_index": 178
     },
     "source_submission": {
       "path": "submissions/drivaerml/physicsnemo-isla-potential-flow-hybrid-drivaerml-geometry-v1/submission.json",

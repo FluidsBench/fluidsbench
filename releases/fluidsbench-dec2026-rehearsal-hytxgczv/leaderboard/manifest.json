@@ -1,6 +1,6 @@
 {
   "schema_version": "0.6.0",
-  "generated_at": "2026-12-08T12:59:13Z",
+  "generated_at": "2026-12-09T11:12:08Z",
   "ranking_contract": {
     "version": "1.0",
     "scope": [
@@ -21,11 +21,11 @@
   "data_release": {
     "id": "fluidsbench-dec2026-rehearsal-hytxgczv",
     "status": "unreleased",
-    "generated_at": "2026-12-08T12:59:13Z",
+    "generated_at": "2026-12-09T11:12:08Z",
     "source_repository": "https://github.com/FluidsBench/fluidsbench-submission",
-    "source_ref": "main",
-    "source_commit": "8866ef5fbb47dab2719323d69320081da8f11839",
-    "feed_sha256": "cc273875201b50717b55ee1c94f003cefa030c1721e2a61fcac6a657489a95c3",
+    "source_ref": "maintainer/withdraw-canto-drivaerml-full-v1",
+    "source_commit": "6ecd1dc5268468ebba39889a430ed7c7d4a62301",
+    "feed_sha256": "642b372bf15341140a4f94b0e5c6a9f8cf1db8034912355a58bfb948790453aa",
     "canonical_url": "https://fluidsbench.org/",
     "archive_url": null,
     "release_view_url": null,
@@ -51,16 +51,16 @@
     "claims": {
       "schema_version": "1.0",
       "index_file": "leaderboard/claims/index.json",
-      "index_sha256": "bd617a6223e161869c9059bf6eae1e1a3b830ecc2380d83fdf1ef2f7af6fda02",
-      "record_count": 264,
+      "index_sha256": "94b3160196c7c2ecd73256297398b61e21742c40d26330235edac85e2f176980",
+      "record_count": 263,
       "eligible_record_count": 0
     },
     "revision_history": {
       "schema_version": "1.0",
       "file": "leaderboard/revisions.json",
-      "sha256": "ac63679474dde2f02370d021d1be85a32bfd5b2927bdf31760390fbc09ff9111",
-      "record_count": 275,
-      "series_count": 264
+      "sha256": "440801d42de275e4110b902ecccdce98026758d56b8eff68b0c5993e0b6bdc69",
+      "record_count": 274,
+      "series_count": 263
     },
     "profile_ground_truth_publication": {
       "release_id": "profile-truth-publication-v3",
@@ -1333,10 +1333,10 @@
       "file": "leaderboard/datasets/drivaerml.json",
       "contract_base_path": "benchmark-specs/drivaerml/",
       "contract_base_path_scope": "repository_relative_contract_artifact_fields_only; upstream_dataset_paths_resolve_within_source_release",
-      "submission_count": 53,
-      "updated_at": "2026-12-05",
+      "submission_count": 52,
+      "updated_at": "2026-12-04",
       "submission_population": {
-        "feed_row_count": 53,
+        "feed_row_count": 52,
         "prototype_ineligible_fixture_count": 0,
         "pre_release_reference_count": 0,
         "eligible_submission_count": 0,
@@ -2262,7 +2262,7 @@
         "status": "frozen_development_candidate",
         "velocity_validity_policy_id": "drivaerml-autocfd5-velocity-validity-v1"
       },
-      "revision_count": 53,
+      "revision_count": 52,
       "metric_contracts": {
         "overall_score": {
           "equation": "\\sum_k \\alpha_k S_k,\\quad \\sum_k \\alpha_k=1",

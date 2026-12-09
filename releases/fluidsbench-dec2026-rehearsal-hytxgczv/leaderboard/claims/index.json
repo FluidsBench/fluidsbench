@@ -4,7 +4,7 @@
   "release_id": "fluidsbench-dec2026-rehearsal-hytxgczv",
   "release_status": "unreleased",
   "feed_file": "leaderboard/all.json",
-  "feed_sha256": "cc273875201b50717b55ee1c94f003cefa030c1721e2a61fcac6a657489a95c3",
+  "feed_sha256": "642b372bf15341140a4f94b0e5c6a9f8cf1db8034912355a58bfb948790453aa",
   "ranking_contract": {
     "version": "1.0",
     "scope": [
@@ -22,7 +22,7 @@
     "comparison": "rounded_metric_value",
     "rounding": "decimal_half_up"
   },
-  "record_count": 264,
+  "record_count": 263,
   "eligible_record_count": 0,
   "records": [
     {
@@ -34,7 +34,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/ahmedml-panel-mtl-ens4-full-v1.json",
-      "sha256": "0e5cf3eb2daa4580e005b187090399a2561486aeb70585c2ec2cf96f38987600"
+      "sha256": "25603061c4e1e35034c56373f5211a5e678d74e675f27d8d8bacde36f1e3c477"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/ahmedml-transolver-mtl-ens4-full-v1",
@@ -45,7 +45,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/ahmedml-transolver-mtl-ens4-full-v1.json",
-      "sha256": "e4a27e8217335bb0824a8d9931dd0ed399c5396846adf2c712db6f3a05f0ce4b"
+      "sha256": "2b5b8dcc4b20a7c3494baf56ce1255c1efa87f947f6a9b93198ab079ecf21109"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/itri-surfens5-full-v1",
@@ -56,7 +56,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/itri-surfens5-full-v1.json",
-      "sha256": "1272ed73a82d27b7875fce145fc49b3f9e22aef52d6b0c0cb26d94d4949ed0e8"
+      "sha256": "67d609f21243471f13e56c9f0b5eef9e667a1620e22c086b7ef6568e76e4e4f9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/newcomen-1-ahmedml-v1",
@@ -67,7 +67,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/newcomen-1-ahmedml-v1.json",
-      "sha256": "4737ebe3894603159b62a46016250f82d3c4ffcf572559aea703680786e0029d"
+      "sha256": "4592f227c60918a925a73471d2acbc9a0c9052fb2cc1d9dda513e94feb14fe1b"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/nvidia-canto-ahmedml-full-v1",
@@ -78,7 +78,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/nvidia-canto-ahmedml-full-v1.json",
-      "sha256": "8b2fa7fa5b0ee1775008ea90105b36685734342eafa11756af95d492c6b48ecb"
+      "sha256": "7fdd6ffd05cbb3176465d2da406ffd166998d68ac98d32987fc0d7dc0e9ad31c"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/physicsnemo-geotransolver-ahmedml-full-v1",
@@ -89,7 +89,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/physicsnemo-geotransolver-ahmedml-full-v1.json",
-      "sha256": "4670397ecc1864b1145f3adc8e0ab09c2a90788ff153cfb0365d1e385fbb29bb"
+      "sha256": "fc09d08cf9a43fd4c1b0423bfc205405b58fe575f3c7aa12a6e6156e73a18049"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/physicsnemo-globe-ahmedml-full-v1",
@@ -100,7 +100,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/physicsnemo-globe-ahmedml-full-v1.json",
-      "sha256": "25cda3ffbc66de75b0afad662f2e1e56dba1b0d2f93ce70237f1f7345b6a5c40"
+      "sha256": "29281b0c761ca6517c50a9f4dec489f3727c7409e10f1c476081e9ab19e52699"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/physicsnemo-isla-ahmedml-full-v1",
@@ -111,7 +111,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/physicsnemo-isla-ahmedml-full-v1.json",
-      "sha256": "f5aa5a58efe8e29a28f4f31f78ef52503409b1eb93f73301bd1c26c3a0f7064c"
+      "sha256": "228b638d5bca35c9f36bed11960ed90cc03b4316ba67e414b7a0b7109fc80fc4"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/physicsnemo-isla-potential-flow-hybrid-ahmedml-full-v1",
@@ -122,7 +122,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/physicsnemo-isla-potential-flow-hybrid-ahmedml-full-v1.json",
-      "sha256": "f83b3556a6009db70e26454221e24c23f6bf8bd1d828408565ff1b677ba6c388"
+      "sha256": "0aa36c0a10bc1c93508d0fdebbde4dc6860035619fa2bca1a1aad4c0404640a4"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/physicsnemo-transolver-ahmedml-full-v1",
@@ -133,7 +133,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/physicsnemo-transolver-ahmedml-full-v1.json",
-      "sha256": "f1b3b249f6c78e4322e035e2311e95f3f1d9dd9cd2bce43b0c46b35f44ae41c8"
+      "sha256": "7b19cb0e52d88efed933c7574222800d8f39fb8c4650ed60aa926abbb6e9a9ca"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/stochos-dimgp-ahmedml-full-v1",
@@ -144,7 +144,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/stochos-dimgp-ahmedml-full-v1.json",
-      "sha256": "523c9985261a7ca5f10d16df2a8ca0b9004ae9ea11f845917fe5623e91777687"
+      "sha256": "54fe218ddd2228e2d5c0e5b13e87925e293cc33cddd5b4cf532c140d5774a13c"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/full/stochos-graph-ahmedml-full-v1",
@@ -155,7 +155,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/full/stochos-graph-ahmedml-full-v1.json",
-      "sha256": "c5fb22e297a76c82cbf9a511c3da607546ec5840fa3b841c803c42516ae8ac75"
+      "sha256": "ef0eceb82f3f0d582515b5ec647b898fb91a71ec772b33fb81f850d2e949f110"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/geometry/itri-surfens5-geometry-v1",
@@ -166,7 +166,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/geometry/itri-surfens5-geometry-v1.json",
-      "sha256": "9889d08a08019a1999ef20851df120925541c30abe59ecca34a68681f8d46ede"
+      "sha256": "7cd3ae8adcf3449c0d6165c81cb0b9ac50e7edb44f4502e59cf28f735b0a701c"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/geometry/physicsnemo-geotransolver-ahmedml-geometry-v1",
@@ -177,7 +177,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/geometry/physicsnemo-geotransolver-ahmedml-geometry-v1.json",
-      "sha256": "2d9e110564fd8b774fa195fe72a38f8ca2fa4c61c398785e067f7962ae1eec7a"
+      "sha256": "d0e6d9eb4486b71eadaa11b3c6ab2a8547df95d141549483eb4a959cbaa882e8"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/geometry/physicsnemo-globe-ahmedml-geometry-v1",
@@ -188,7 +188,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/geometry/physicsnemo-globe-ahmedml-geometry-v1.json",
-      "sha256": "3414591bddfe10f52d59fe613dc15e0d29b627f51a27ae927f278827fb332bce"
+      "sha256": "53d4f9432683736c28df6715d12e0e0ea4e2d1c68fc64f03b5ef7a5892d909a8"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/geometry/physicsnemo-isla-ahmedml-geometry-v1",
@@ -199,7 +199,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/geometry/physicsnemo-isla-ahmedml-geometry-v1.json",
-      "sha256": "6c9b1f679fa8812d260b94ec02848b244a06e4752014d029fd10df4e08cf4e5a"
+      "sha256": "0f61529797d14fdb840ab5463bce038443ccc82115e33d7d21312a0ca6e8999e"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/geometry/physicsnemo-isla-potential-flow-hybrid-ahmedml-geometry-v1",
@@ -210,7 +210,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/geometry/physicsnemo-isla-potential-flow-hybrid-ahmedml-geometry-v1.json",
-      "sha256": "445dcf14992ef99578d61065c266fdfb4fcca87588586eb17d37d0a925c9a874"
+      "sha256": "ff1f753b9dbe5443afa6e9906dd88ca57ccf8ea3a1c42070cc44eeef916f0bb3"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/geometry/physicsnemo-transolver-ahmedml-geometry-v1",
@@ -221,7 +221,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/geometry/physicsnemo-transolver-ahmedml-geometry-v1.json",
-      "sha256": "012ccf209f65b336c2ecd1aa7335f2606575eff22823687076349b43c9f8a250"
+      "sha256": "372e34b990942b756ea0b62bbc724bcf9a8d73893e50e163f1b1e7ecd17895f8"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/high_drag/itri-surfens5-high-drag-v1",
@@ -232,7 +232,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/high_drag/itri-surfens5-high-drag-v1.json",
-      "sha256": "b9f62e62f5747852b7eadac3cab2aa8acfbbaf9c4c1049635c481fd2ffd829d6"
+      "sha256": "8e93e326ec36a055bda8f7bc45c76e54c22cbb1fa5b7072b09f52618b11b5612"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/high_drag/physicsnemo-geotransolver-ahmedml-high-drag-v1",
@@ -243,7 +243,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/high_drag/physicsnemo-geotransolver-ahmedml-high-drag-v1.json",
-      "sha256": "71bb5d7be9c057fd5a68ec8680084b6fe12a3a60a32e75c818c494221b863acc"
+      "sha256": "d8ff9f65b6e71bd32c8a2ce6bd38660106889f96c83b41c07f6d455e03722c57"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/high_drag/physicsnemo-globe-ahmedml-high-drag-v1",
@@ -254,7 +254,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/high_drag/physicsnemo-globe-ahmedml-high-drag-v1.json",
-      "sha256": "09c5e9e1fc9f9704e8f405217332ad599299fde5d0f8d03d031e9d7ae7d34067"
+      "sha256": "45c17a02acc980c0999ad6931be6dd26f4e5d61d1070e67f3aefab23b43b787b"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/high_drag/physicsnemo-isla-ahmedml-high-drag-v1",
@@ -265,7 +265,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/high_drag/physicsnemo-isla-ahmedml-high-drag-v1.json",
-      "sha256": "ad6c67563c5bfb41c92fd07ecf7b3d46b8b09860be5c9334a355981858f5b849"
+      "sha256": "cac8de0f9677f2b5acbe44c4734d7165f27a3b7caa6caad93457bc5aae05a7a0"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/high_drag/physicsnemo-isla-potential-flow-hybrid-ahmedml-high-drag-v1",
@@ -276,7 +276,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/high_drag/physicsnemo-isla-potential-flow-hybrid-ahmedml-high-drag-v1.json",
-      "sha256": "d55e77e99ccfd9519662fafdbbc06eda2782b30a8e04f831114efd10f150ba09"
+      "sha256": "931904570ecbb5b1044482057c3ad0ab7153ce61e97dd8e66829ae7538dbe3d9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/high_drag/physicsnemo-transolver-ahmedml-high-drag-v1",
@@ -287,7 +287,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/high_drag/physicsnemo-transolver-ahmedml-high-drag-v1.json",
-      "sha256": "a4569c96db1c6359c3d45e91c31b999c93dee98ee0845c14c018eb117e75390d"
+      "sha256": "e603dcb41647e297e880966899ee4fc3528ad3bc60564ad9676d0da85e6ea257"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/image_wake/itri-surfens5-image-wake-v1",
@@ -298,7 +298,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/image_wake/itri-surfens5-image-wake-v1.json",
-      "sha256": "7c389c9b958f28d1e70ebf5d4451d88bea98c513aa2f3b30f6fd1282a2585ce5"
+      "sha256": "272315ef67172220c5f27d729c302382da857771163699950b498d2faf0f3f0d"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/image_wake/physicsnemo-geotransolver-ahmedml-image-wake-v1",
@@ -309,7 +309,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/image_wake/physicsnemo-geotransolver-ahmedml-image-wake-v1.json",
-      "sha256": "dee60d1da3770124b17c354f9882ab1f297e3c110486cf78207eda8cf9d08315"
+      "sha256": "98befba2131e2d5f06e141c4502bebc3116fb1d809b18c41c05b55af25dd8665"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/image_wake/physicsnemo-globe-ahmedml-image-wake-v1",
@@ -320,7 +320,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/image_wake/physicsnemo-globe-ahmedml-image-wake-v1.json",
-      "sha256": "b2f65ef5d390a4d68fb33ba933fd7294a0cd1fbca448f75f5cebb5acf61df5c4"
+      "sha256": "2261d42771e769599d1d487870229e69ae6b1fae9341f91504f4222c4d2c4d86"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/image_wake/physicsnemo-isla-ahmedml-image-wake-v1",
@@ -331,7 +331,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/image_wake/physicsnemo-isla-ahmedml-image-wake-v1.json",
-      "sha256": "89d80a8bf2e44005a72843acb00d247a74a36bd245324197634884d47a8faa28"
+      "sha256": "41e46b77708164456cc1ec2023d68fdce0ec156fa54042cf0861a4759786231a"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/image_wake/physicsnemo-isla-potential-flow-hybrid-ahmedml-image-wake-v1",
@@ -342,7 +342,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/image_wake/physicsnemo-isla-potential-flow-hybrid-ahmedml-image-wake-v1.json",
-      "sha256": "15085ed4e9c814b8520bd58b9f142cf9f7fd7a277e1ce1945f29e049a464d9ce"
+      "sha256": "b10f1880512b50d0723835a1d384ec3d1ade82d6eca43325ef40cc23a8480c49"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/image_wake/physicsnemo-transolver-ahmedml-image-wake-v1",
@@ -353,7 +353,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/image_wake/physicsnemo-transolver-ahmedml-image-wake-v1.json",
-      "sha256": "c5b3b99d37377ec273902535b71140c283bbb70d54db8159ddd2097faa7ed4f0"
+      "sha256": "7e4e18fb9b64706298835a3474229bdb1b5c149efc706f77135b5f67192be6a5"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/low_drag/itri-surfens5-low-drag-v1",
@@ -364,7 +364,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/low_drag/itri-surfens5-low-drag-v1.json",
-      "sha256": "989d6725f13bd8698563800b4b343d62725c46134f26ad4467e5229acda2bb3c"
+      "sha256": "d81d1469377e0ce2fe17974d4ab5eb6ef349ebe4a67196a2ed8ada03d5635486"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/low_drag/physicsnemo-geotransolver-ahmedml-low-drag-v1",
@@ -375,7 +375,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/low_drag/physicsnemo-geotransolver-ahmedml-low-drag-v1.json",
-      "sha256": "7552a02f7a18bbf2e9552ddf5a04c2c343f5e6a6c9b5f9e6d53a1fb6fc08c205"
+      "sha256": "8dd4320ddd2dd28cfe795aea737129c912a9a42e85ea6f4d009553ab18191b05"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/low_drag/physicsnemo-globe-ahmedml-low-drag-v1",
@@ -386,7 +386,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/low_drag/physicsnemo-globe-ahmedml-low-drag-v1.json",
-      "sha256": "8a82f7e7efb6a8f6dd9d34097c7e074ad1c19dd0f368f8308dc84b3fc2ebb27f"
+      "sha256": "ce0059f1b387f457e8dbf8822f38a8c17f77c814d9a62499cfae1d0fca77de59"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/low_drag/physicsnemo-isla-ahmedml-low-drag-v1",
@@ -397,7 +397,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/low_drag/physicsnemo-isla-ahmedml-low-drag-v1.json",
-      "sha256": "19ae3a8f55aa52d6e79a29990ee5f09d89a9e4313c49986df9887dd70b619b47"
+      "sha256": "32baa3567c8d11d84ac5e7350f62f41acfe5a055af02b6c56e7841a1e454fdc2"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/low_drag/physicsnemo-isla-potential-flow-hybrid-ahmedml-low-drag-v1",
@@ -408,7 +408,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/low_drag/physicsnemo-isla-potential-flow-hybrid-ahmedml-low-drag-v1.json",
-      "sha256": "8034afd0623fd54c6eca8e923a600cf51278a91bd202dba6b8cb09cd9e5e6015"
+      "sha256": "c8747e02273058e566d2fdd2c7a48f87b4588d589a76ec7cd1ff91bd280463d6"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/low_drag/physicsnemo-transolver-ahmedml-low-drag-v1",
@@ -419,7 +419,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/low_drag/physicsnemo-transolver-ahmedml-low-drag-v1.json",
-      "sha256": "74167a444b948f79b64785fc9467f1846f076e51260377981c78487ea59143b6"
+      "sha256": "e32c519f915bc22c7ae35c29185e83b47baeec182efac9bc920d9de85f6e4ad8"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/medium/ahmedml-panel-mtl-ens4-medium-v2",
@@ -430,7 +430,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/medium/ahmedml-panel-mtl-ens4-medium-v2.json",
-      "sha256": "27e04031dc38298418ebd936247d4ce2c13316a8ec1c6eb251154af11121f40c"
+      "sha256": "1f8e31167c4d25ab21f3fc009b3dc9b47c2249251ae882e14f27eec463df9fde"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/medium/ahmedml-transolver-mtl-ens4-medium-v1",
@@ -441,7 +441,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/medium/ahmedml-transolver-mtl-ens4-medium-v1.json",
-      "sha256": "c74e72820e363015425a7537bde63937860d0e76356c926a00a804ecd96ba690"
+      "sha256": "67d6c28e8670384dfea1b7f4122c462ba1d3f39960e84df35ef3c64aa40de5eb"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/medium/itri-surfens5-medium-v1",
@@ -452,7 +452,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/medium/itri-surfens5-medium-v1.json",
-      "sha256": "d36ba6dc96decc5cf2c59c0d3a2d838f04f0eb158efb59ffc73da99bd13afc82"
+      "sha256": "409c74f85d9ca059ed73eec566e82fad0f30f22c2d0b08ae3b5d3c7c0b6339e0"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/medium/physicsnemo-geotransolver-ahmedml-medium-v1",
@@ -463,7 +463,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/medium/physicsnemo-geotransolver-ahmedml-medium-v1.json",
-      "sha256": "87ae2b44999f29a4421b8f868d0740662cccc93c63f3eabb33cc407987ae1ca2"
+      "sha256": "7410a32e6929bacf6d618d78b63a54c0414ef8f8f9a2b4757f769200daa6ebc0"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/medium/physicsnemo-globe-ahmedml-medium-v1",
@@ -474,7 +474,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/medium/physicsnemo-globe-ahmedml-medium-v1.json",
-      "sha256": "3064999af2f3b137e08de4ef33cc20eeb796581d4e202086724534347066d129"
+      "sha256": "6c3dba02730217430d7336f84e189ad652fed663f0b4ac214eb82a5868b78208"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/medium/physicsnemo-isla-ahmedml-medium-v1",
@@ -485,7 +485,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/medium/physicsnemo-isla-ahmedml-medium-v1.json",
-      "sha256": "fd73b20f23769db8319100d3a61d4a077b7e2a43255b21cee3142a2da58f9470"
+      "sha256": "02c846d4b2e630536d01405eb9180daf96d83c0cb5eb61d51e7280fcb7408989"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/medium/physicsnemo-isla-potential-flow-hybrid-ahmedml-medium-v1",
@@ -496,7 +496,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/medium/physicsnemo-isla-potential-flow-hybrid-ahmedml-medium-v1.json",
-      "sha256": "f7c904f49b429abd8d30f9a48c4e64f7ed60f830b003926fdef3ca69b3fd3f39"
+      "sha256": "349bec8259c3d73d62f988239cd77334165db20b47bd4143488a7c8e6dfe6c7b"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/medium/physicsnemo-transolver-ahmedml-medium-v1",
@@ -507,7 +507,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/medium/physicsnemo-transolver-ahmedml-medium-v1.json",
-      "sha256": "c4811696226184de6232a7768ead50baa244cdb47ce22f7219903e9cb10fdd73"
+      "sha256": "5edf3d91eeb359e39c25bf523331c81c4fbc440be2ff469ae48a1e37d260fb81"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/medium/stochos-dimgp-ahmedml-medium-v1",
@@ -518,7 +518,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/medium/stochos-dimgp-ahmedml-medium-v1.json",
-      "sha256": "b8a0293498fa3c0359f7565b0e7fc161cd9aca098d62df32cc7fb4c4ba1d8b1f"
+      "sha256": "ab1afc68d47a37aac733d8c2151949e6fa8c9187ca0c7a991de7a9d574eda7fc"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/medium/stochos-graph-ahmedml-medium-v1",
@@ -529,7 +529,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/medium/stochos-graph-ahmedml-medium-v1.json",
-      "sha256": "be6d2286e1ea3ad88c8cf84de5e427eb9cc43a1f6f6841eec06cec6354615b6d"
+      "sha256": "abf61dc91d6d642d7588ebf84ab917b7e8f2edd7389ece36a8794c10b31865a4"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/scarce/ahmedml-panel-mtl-ens4-scarce-v2",
@@ -540,7 +540,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/scarce/ahmedml-panel-mtl-ens4-scarce-v2.json",
-      "sha256": "fe000215d965d45ecd7fab3c050ad4fbd28300ccec057db51d7e3758e5586e8a"
+      "sha256": "ac33579ff61cb0a42e9b00e617f1396c0d27abf6f4f148f70043ff1da1d9fa3b"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/scarce/ahmedml-transolver-mtl-ens4-scarce-v2",
@@ -551,7 +551,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/scarce/ahmedml-transolver-mtl-ens4-scarce-v2.json",
-      "sha256": "5a23fa6c058fd41bb8ae08128975e2216e9ba70131a21c0917eee676093deb05"
+      "sha256": "69b6df130d8188c6f2bb0d87862aa36dda784c665c6d0872797cbdbc21f00d06"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/scarce/itri-surfens5-scarce-v1",
@@ -562,7 +562,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/scarce/itri-surfens5-scarce-v1.json",
-      "sha256": "983b7f9452f038aabf051efef1957005461f7aedd5223208e4549d21110e23d6"
+      "sha256": "3918262c3a4c41dd53d34216d8161b228ed483a6e06bdeb95979df50b1bdf750"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/scarce/physicsnemo-geotransolver-ahmedml-scarce-v1",
@@ -573,7 +573,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/scarce/physicsnemo-geotransolver-ahmedml-scarce-v1.json",
-      "sha256": "84d3cfea86d8436a6842d72f4c187557ff1dea7c4ab840bbd8f13e0978218a50"
+      "sha256": "025a63da9bdbd803b9e7a44e6915494266fba2949c414b7c16b0174f173cc021"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/scarce/physicsnemo-globe-ahmedml-scarce-v1",
@@ -584,7 +584,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/scarce/physicsnemo-globe-ahmedml-scarce-v1.json",
-      "sha256": "ea32b261311d46deee2ab7b32f3d9a1db64fe469ba80004806b699ef3729c40c"
+      "sha256": "a7bc286ffdda87ba36d488c7b05aad99f227785f6835b7d3d36b63d0511bd02a"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/scarce/physicsnemo-isla-ahmedml-scarce-v1",
@@ -595,7 +595,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/scarce/physicsnemo-isla-ahmedml-scarce-v1.json",
-      "sha256": "42082304cac07844a304b017d85cd41b64b231f360b1bb725fe4f25040c908e6"
+      "sha256": "65f428e87f128d1a8624bc11920f50617df2d29721340e37ca88384c3e439347"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/scarce/physicsnemo-isla-potential-flow-hybrid-ahmedml-scarce-v1",
@@ -606,7 +606,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/scarce/physicsnemo-isla-potential-flow-hybrid-ahmedml-scarce-v1.json",
-      "sha256": "00d0f9b9dfebf6fb00b10ecb5443c3a5b9a3ea378e39e3549938c0ac6b8118cb"
+      "sha256": "418bc39fdd026b515ac142023ae3486f85fd85319e46763ad985f38c94267a0c"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/scarce/physicsnemo-transolver-ahmedml-scarce-v1",
@@ -617,7 +617,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/scarce/physicsnemo-transolver-ahmedml-scarce-v1.json",
-      "sha256": "5c6a2673e00e5ec8810dfbae39d042d6df3c993c74a4344579a045397f85eada"
+      "sha256": "62acbfa16414ba767c306da9b050929022631861ade89e1a6629d6f03ad3ad38"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/scarce/stochos-dimgp-ahmedml-scarce-v1",
@@ -628,7 +628,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/scarce/stochos-dimgp-ahmedml-scarce-v1.json",
-      "sha256": "505e534dea0b0fee4fca4de6aadbebd80371ef4fc6514a7971315266bc93ac3d"
+      "sha256": "8e12be481d2b31dc3f842118dca6f99ebb6f5d543f5c93e2530419d877b8ce47"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/scarce/stochos-graph-ahmedml-scarce-v1",
@@ -639,7 +639,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/scarce/stochos-graph-ahmedml-scarce-v1.json",
-      "sha256": "671a2ef14818abd06f019c0cf9d88f51ebd14c30872d8fe6bcd24ee39dc87ee8"
+      "sha256": "04c649b89bce204b4284e7dfeb5f67a5e71c0d77bfcd504806830b04a707bf5b"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/super_scarce/ahmedml-panel-mtl-ens4-super-scarce-v2",
@@ -650,7 +650,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/super_scarce/ahmedml-panel-mtl-ens4-super-scarce-v2.json",
-      "sha256": "302000c5c08b4e6a8eede9fc2557a8521921f5fd946fae5cea67940152ea27b0"
+      "sha256": "be65398ac2bc49b0c12def6b8e8714e2adbcf1fca3ae52e04942d56122305d02"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/super_scarce/ahmedml-transolver-mtl-ens4-super-scarce-v2",
@@ -661,7 +661,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/super_scarce/ahmedml-transolver-mtl-ens4-super-scarce-v2.json",
-      "sha256": "a79006b0f924951c9feda1c7819420b193766eefb1321b9437443102cee444dd"
+      "sha256": "e45e6cb49977cc6849aa3274120b336727b4789cb59385a823d58a7b063d5637"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/super_scarce/itri-surfens5-super-scarce-v1",
@@ -672,7 +672,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/super_scarce/itri-surfens5-super-scarce-v1.json",
-      "sha256": "7443e5e471625f8fedea4e1941d0a364215a56c4d39d6ba866354554d32137d5"
+      "sha256": "f1b3423c491855046657c00e050ef670bd1068a64e00707be920448674950055"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/super_scarce/physicsnemo-geotransolver-ahmedml-super-scarce-v1",
@@ -683,7 +683,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/super_scarce/physicsnemo-geotransolver-ahmedml-super-scarce-v1.json",
-      "sha256": "d97610297b0f48378f9bf2a2852a139f44ee6809c21a48f5f0f40dff55b4cf95"
+      "sha256": "817393734e3c78346c7d8cad639746d1735dc891a614a2caaccadbf7a09b8d06"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/super_scarce/physicsnemo-globe-ahmedml-super-scarce-v1",
@@ -694,7 +694,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/super_scarce/physicsnemo-globe-ahmedml-super-scarce-v1.json",
-      "sha256": "0c9e62322781981bcdcd40d68c51101290f82ff13e4866d5cf7d68121b4ff821"
+      "sha256": "28d5c2a0b27e551bd7cfa8a90fff84b68f74f955df52553e8f7d0bde9ff5c50f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/super_scarce/physicsnemo-isla-ahmedml-super-scarce-v1",
@@ -705,7 +705,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/super_scarce/physicsnemo-isla-ahmedml-super-scarce-v1.json",
-      "sha256": "77871b2713510bed5e89fe6d312c7bd17b0b5f7d4ead5bcd8d3c9826869cfdea"
+      "sha256": "429788949c3e7fde05fa5a7c86f7a7858402a75c6a67d776ebd6ea63405797a3"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/super_scarce/physicsnemo-isla-potential-flow-hybrid-ahmedml-super-scarce-v1",
@@ -716,7 +716,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/super_scarce/physicsnemo-isla-potential-flow-hybrid-ahmedml-super-scarce-v1.json",
-      "sha256": "b535a1c2e4f2b5060e0747f368b9fa5b07924f828ea3b4475865e98376ace08e"
+      "sha256": "eb3c199ea5b7626f42faeac34944d86070299eebe73bb4f25cc732210360411f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/super_scarce/physicsnemo-transolver-ahmedml-super-scarce-v1",
@@ -727,7 +727,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/super_scarce/physicsnemo-transolver-ahmedml-super-scarce-v1.json",
-      "sha256": "dbde6bbd1085f3f0735d6dff9e9ded7a35a321eec560d6eca5178eedae4f3144"
+      "sha256": "7b930094411474b9e463c904afb8830f77e9309670348be8b144fd4b8e6baa27"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/super_scarce/stochos-dimgp-ahmedml-super-scarce-v1",
@@ -738,7 +738,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/super_scarce/stochos-dimgp-ahmedml-super-scarce-v1.json",
-      "sha256": "18d6136c43ad239e6b63ad4b678b0ca45a04df994a12f64b771ba900313cdc80"
+      "sha256": "a2d7a3e7cdcb293e3eef8fdb5a72e79a2fa98fc3691638e0a6cc3e4592c1a515"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/ahmedml/super_scarce/stochos-graph-ahmedml-super-scarce-v1",
@@ -749,7 +749,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/ahmedml/super_scarce/stochos-graph-ahmedml-super-scarce-v1.json",
-      "sha256": "80d98c89fb9039cbe1e70d5197689018013a8ff4036594c904507f3d84cdb740"
+      "sha256": "14f2032c51710cb45d152df9f7cf13fbb0866972ee55c39889785affc0709209"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/hubbard-transolver-airfrans-aoa-v1",
@@ -760,7 +760,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/hubbard-transolver-airfrans-aoa-v1.json",
-      "sha256": "be228475fb5a6520ba0b04dcf8dfbac45cb0acb51b76a52d8dd9d2a3c6066ff3"
+      "sha256": "3419751c9b43b3ccddd9ef3a4745b301ec39c33ab287f02c5c8ad4a314ce1d5e"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/itri-panel-fmp-ens6-aoa-v1",
@@ -771,7 +771,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/itri-panel-fmp-ens6-aoa-v1.json",
-      "sha256": "b41d5e6e0826fdeec772a1bb900eed7448c1b1e8259fba6c214aae83c326f344"
+      "sha256": "6e7e3f09ef53e5d1e4eea8834939d4099bbd91ebe54ee106751371301dc499d1"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/mario-ens10-aoa-v1",
@@ -782,7 +782,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/mario-ens10-aoa-v1.json",
-      "sha256": "522b18bd2595ce50dc9b1ae3a8525ce678d885d60f50a0d70bdaa282f8b2ae08"
+      "sha256": "a3c3ba3f7087507e682e901806f695f806d3eb8cba25b261cf82cc78d72dc012"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/panel-film-cdproj-ens5-aoa-v2",
@@ -793,7 +793,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/panel-film-cdproj-ens5-aoa-v2.json",
-      "sha256": "2b6b70fe769e781eb3a4af249f34fdb1c00096b974c8f836b380730fe84454d2"
+      "sha256": "e74675810d28d8921412cdae68fed784aa5bde01f57ceb04b848c770f4665888"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/panel-mtl-ens4-aoa-v2",
@@ -804,7 +804,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/panel-mtl-ens4-aoa-v2.json",
-      "sha256": "a801675e3f546f433bab86bcecf1c51723dd145f27daefabac736cdf48ef4ff6"
+      "sha256": "c62c0a9699bde36adcbd5449237d46e87446f422b9affeb46933e0f5c00f504f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/panel-resp-slice-attn-aoa-v1",
@@ -815,7 +815,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/panel-resp-slice-attn-aoa-v1.json",
-      "sha256": "e5cb0b0d055a91ecf60cab59eca579c2dd1330d4b50667a7de5bb41b5e3c77e2"
+      "sha256": "4af4b41d9710b9db037607f13cb0782993ac40b99693b43af38cb80187817ee9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/panel-resp-slice-attn-ens3-aoa-v1",
@@ -826,7 +826,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/panel-resp-slice-attn-ens3-aoa-v1.json",
-      "sha256": "96b76a352b4d51a46cbbf7fae9d9453ed934a2b04faf00505f552339134c9243"
+      "sha256": "418cd1bdde7460bffe8413b92dc07d471c2c1d9a4b70da175b805d2813894ec4"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/physicsnemo-ensemble-potential-flow-hybrid-airfrans-aoa-extrapolation-v1",
@@ -837,7 +837,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/physicsnemo-ensemble-potential-flow-hybrid-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "7f82bd9b54e3ceb09419dbc40d2b1f4ddadea70a12693ef898c0cee591761994"
+      "sha256": "0236860ca556632cfbea3ce4f99674721fa7f41bb085017a4cf50f8cd579ef5f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/physicsnemo-geotransolver-airfrans-aoa-extrapolation-v1",
@@ -848,7 +848,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/physicsnemo-geotransolver-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "68729ba962e449f68d1bfe939ceefa07d43b0dc8aa66f6f89caafb1396f28dad"
+      "sha256": "92fdeb7e087c98dff04379b105e9565584f9d52c2815a140f09542ba0e634bbf"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/physicsnemo-geotransolver-potential-flow-hybrid-airfrans-aoa-extrapolation-v1",
@@ -859,7 +859,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/physicsnemo-geotransolver-potential-flow-hybrid-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "5183de0dc29cc2e8b365e1374f6597970b368dd4fa39034ee5f888c7c5705252"
+      "sha256": "da51568fe7af4f5066213b1a5dc9788e75ffbaab83a69cdef43ee4ca256c1eca"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/physicsnemo-globe-airfrans-aoa-extrapolation-v1",
@@ -870,7 +870,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/physicsnemo-globe-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "2027a0a77bebdeed7494aa7bee14a033044dcf7b2605f6ab1d01a6edf275cbd0"
+      "sha256": "6e26761418e513f7d0585c3553ac1cfa16588d824314729db2dc9fe71e300b68"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/physicsnemo-globe-potential-flow-hybrid-airfrans-aoa-extrapolation-v1",
@@ -881,7 +881,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/physicsnemo-globe-potential-flow-hybrid-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "4e94407776b203ce0fbf879d72094f0ac27bcea4eac4e9fe0bb0591c676b8eba"
+      "sha256": "b0f97c1319b23e0737bc10b53b283193a215f6abeeef97843908dd6470b70bd5"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/physicsnemo-isla-airfrans-aoa-extrapolation-v1",
@@ -892,7 +892,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/physicsnemo-isla-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "152e79ccf6a7f0146516537ed4a84a5de55f1367b3c61ec1275b5229c2fcb3d9"
+      "sha256": "a2ba15d2ac70be01b387a65a3402118671c7ac93ca5e0779a1e0df03fb66506e"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/physicsnemo-isla-potential-flow-hybrid-airfrans-aoa-extrapolation-v1",
@@ -903,7 +903,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/physicsnemo-isla-potential-flow-hybrid-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "a3754c538a9e01bc67fe27b59a4fb50964b57ffb526d9d9a78cc364560812601"
+      "sha256": "fa9deea10a9fca7910ad75bbec05cbd109c8ec08e8d9dee24d93db6ae901a9f9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/physicsnemo-transolver-airfrans-aoa-extrapolation-v1",
@@ -914,7 +914,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/physicsnemo-transolver-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "ac6a65830dec3fd3b474b1ffa85fb16b293437d93ad5933ca12d916f40b09ca4"
+      "sha256": "ce095296714f57de2b23def4b9996cd160a287e977b145853761240c5095f4fc"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/physicsnemo-transolver-potential-flow-hybrid-airfrans-aoa-extrapolation-v1",
@@ -925,7 +925,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/physicsnemo-transolver-potential-flow-hybrid-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "98facd674e2e06966b6ba3668661cf4ab811493f180a0021e2d46223e850a3e9"
+      "sha256": "2c5f437b408d05ba374606cc2b479762a86cd014cf4e176617461034f6bdd4af"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/potential-mlp-cdgp-aoa-extrapolation-v1",
@@ -936,7 +936,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/potential-mlp-cdgp-aoa-extrapolation-v1.json",
-      "sha256": "8c2b7f34464d8773c33fe78764ce9abc473b1e3ae7214b63621c1151e6948e4e"
+      "sha256": "1d55ce9e55122b55f35c036b9be8959e579a7011c280a12360280952982834e9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/pp-coordinate-net-aoa-train-v1",
@@ -947,7 +947,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/pp-coordinate-net-aoa-train-v1.json",
-      "sha256": "d3a02ec7ff685c188039051bf38312847dbdd9bfe6c63a6f6a4865cbf22f05d7"
+      "sha256": "e9092210e7beb7bdf5172663424c680a227360d88c98c2de901d3edd67641453"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/pp-coordinate-net-wall-aware-aoa-v1",
@@ -958,7 +958,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/pp-coordinate-net-wall-aware-aoa-v1.json",
-      "sha256": "854763b09683faae8157cc758a8a23e7dcf9f589e9a5835a5e6400fee2764c6f"
+      "sha256": "b1f01d678d11b2414768fc66ee761518f4719a221262fc79aee4f8aab38bcf5f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/pp-coordinate-net-wall-chord-weight-aoa-v1",
@@ -969,7 +969,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/pp-coordinate-net-wall-chord-weight-aoa-v1.json",
-      "sha256": "f177ba00ce888d5bfaad528b9a1f9d7dd3ba1800401c639a145dce94075e5afb"
+      "sha256": "5b09896af31992c1f74519d84290cd0ba094ba5434ceab515c4e165696c28a6a"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/simullus-aerophys-aoa-v1",
@@ -980,7 +980,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/simullus-aerophys-aoa-v1.json",
-      "sha256": "fcbddf006b976d38178b21c0086b71a54c850b9ce6702f67d5ca7ee930aecfd6"
+      "sha256": "35f2f7f9c466fbed6d5615ccf3ac1fc287b707e15631552b8970ac2061695e6f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/stochos-dimgp-airfrans-aoa-extrapolation-v1",
@@ -991,7 +991,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/stochos-dimgp-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "7d3395de76b3eb911acf56d8f86efc6437bf96f1b93ee316f08f5f83eb748acc"
+      "sha256": "d76b088878acc3542e841c1a93b1742a483f16c0b7187bc4c8e22adf2c7fc025"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/stochos-graph-airfrans-aoa-extrapolation-v1",
@@ -1002,7 +1002,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/stochos-graph-airfrans-aoa-extrapolation-v1.json",
-      "sha256": "d8578aca6eecf0b1d159e20e98babadf3483ac97ddc3bc0e93e10edc35279dc4"
+      "sha256": "85c58d4a78ffc14054668d3d13c06bacafbd6458d68277ee109692d83d3919f3"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/aoa_extrapolation/world-model-film-aoa-v1",
@@ -1013,7 +1013,7 @@
       "split_id": "aoa_extrapolation",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/aoa_extrapolation/world-model-film-aoa-v1.json",
-      "sha256": "bca64c1cb45507d411272dc06746f625a076ae54c5f61f5ab621f9bb1e9bd965"
+      "sha256": "b24069eae424c62c3b51d0032c2f15bf8d7389b1833c1fecbe50bdde168f0280"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/chord-residual-mlp-full-v1",
@@ -1024,7 +1024,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/chord-residual-mlp-full-v1.json",
-      "sha256": "28284d33fb547ef77941f1571192026e6b8c164575fcf71d36bd1a1b5a35b243"
+      "sha256": "82b82ca19077b306edafc657f8462456a547c48f436b67b5222db129c3c8dc51"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/hubbard-transolver-airfrans-full-v1",
@@ -1035,7 +1035,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/hubbard-transolver-airfrans-full-v1.json",
-      "sha256": "5d7c413c236f1407874493b5950d1e5fe347baee086420027aaae1354499d5a2"
+      "sha256": "0ee13436f2ef4d7b5828b2683abd5615881dcac349a4050a477ce51686e682c2"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/itri-panel-fmp-ens6-full-v1",
@@ -1046,7 +1046,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/itri-panel-fmp-ens6-full-v1.json",
-      "sha256": "fa35329d0de8e103bee67c97ac825b9d542abd1aeaaff33f80c08532cc1fb5b6"
+      "sha256": "a44ebf5a1b5bb0a8885c06a9d6c180b54cd62768c35b75b4d74bbfb394543c96"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/mario-ens10-full-v1",
@@ -1057,7 +1057,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/mario-ens10-full-v1.json",
-      "sha256": "55a44f996ca7d4139ddce07584d27e46fec05d12a523678d609d41fcb70681a2"
+      "sha256": "98478de1224071028d59a9e51320dd730a7906bcfac89b6f0338f3763c64edeb"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/panel-film-cdproj-ens5-full-v2",
@@ -1068,7 +1068,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/panel-film-cdproj-ens5-full-v2.json",
-      "sha256": "9d55389643cad9bb72afc4621fd875fb9eff0d0f685879dcaf84a7031bf0ff3a"
+      "sha256": "b6544b03bf5233b84dd504d50802785af8419d25935636eb4904a38e4fbfd901"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/panel-mtl-ens4-full-v2",
@@ -1079,7 +1079,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/panel-mtl-ens4-full-v2.json",
-      "sha256": "bd9fd157cbf1bfa7085ec6951757032219df65a6b14e38066ccfde819bfbbdd6"
+      "sha256": "5009bbf9ee50db83020fb2c1afe10f7ad01d94b2a124a1ae299b80f5e7c79734"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/panel-resp-film-mlp-ens3-full-v1",
@@ -1090,7 +1090,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/panel-resp-film-mlp-ens3-full-v1.json",
-      "sha256": "fb619203ef236704bde03b39939a688d562914b000bd221410f5269b5e558c5a"
+      "sha256": "f477d3ea00cca81179e5549011584ec418c9562bf9abee66d9b20c11a93060a0"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/panel-resp-film-mlp-full-v1",
@@ -1101,7 +1101,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/panel-resp-film-mlp-full-v1.json",
-      "sha256": "6bba7600820cc61780c2f46df2699af60972213a150eec80b79e543e70c29e20"
+      "sha256": "b97792d475bfa00a4810d1c1f6101d0595fd68b22c83ed23c7773ee274e39bf9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/panel-resp-slice-attn-ens3-full-v1",
@@ -1112,7 +1112,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/panel-resp-slice-attn-ens3-full-v1.json",
-      "sha256": "d873cd2f6fc131948917f3b174d5254816fddfc87bdba0b43754fa1d4e80d214"
+      "sha256": "2f4a155f7a728997b67741b19001c70b10223b3955cee48d67b398b1e55dc841"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/panel-resp-slice-attn-full-v1",
@@ -1123,7 +1123,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/panel-resp-slice-attn-full-v1.json",
-      "sha256": "369d1b0a6664bbad237e87be42d239f14007a35ab1dc874b04456898b150c347"
+      "sha256": "9479d7d7105d2a0de264081995dd70f8832922398909fc4952f7c0d5b471e3e8"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/physicsnemo-ensemble-potential-flow-hybrid-airfrans-full-v1",
@@ -1134,7 +1134,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/physicsnemo-ensemble-potential-flow-hybrid-airfrans-full-v1.json",
-      "sha256": "1029e13ea0455c38c90414ec981e9825b6ed8fef53bbb6da5176c61e77485b19"
+      "sha256": "41c76edc84dfe970765efa16e2a28b2df7568a1c0853eadcae6e2e404ab7a71d"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/physicsnemo-geotransolver-airfrans-full-v1",
@@ -1145,7 +1145,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/physicsnemo-geotransolver-airfrans-full-v1.json",
-      "sha256": "99c3b12b5b753ee947bd5497b76e3e94ecf36862e57cc1fd53ca301fe99e872c"
+      "sha256": "c2ca1db194b0c3e14de9fe48a755958a4d639dad9aef51c7a4cc2a5e0da56b9c"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/physicsnemo-geotransolver-potential-flow-hybrid-airfrans-full-v1",
@@ -1156,7 +1156,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/physicsnemo-geotransolver-potential-flow-hybrid-airfrans-full-v1.json",
-      "sha256": "013cd6b213f8e4a83aeaf68715be8d0fc9fe8a570bea2e1aa1cb2839a3a24ba9"
+      "sha256": "ed247349a5e3fcd3629f616dd5d1829821f70c4f3791e439da3a5964332286a1"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/physicsnemo-globe-airfrans-full-v1",
@@ -1167,7 +1167,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/physicsnemo-globe-airfrans-full-v1.json",
-      "sha256": "b0859226bf82fa0daf00b96fdc718c4c31a868bafa93fa37e7d5276c1a1e5fe0"
+      "sha256": "76cdb663a4f5757b7fe07c0bbf9475ca62b3660df86debb746e0cd0cb6c7e376"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/physicsnemo-globe-potential-flow-hybrid-airfrans-full-v1",
@@ -1178,7 +1178,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/physicsnemo-globe-potential-flow-hybrid-airfrans-full-v1.json",
-      "sha256": "85ef44e823e7fc8d3bf38e8905957d80e7f4f5fb672ac5838d84b5b70c18398a"
+      "sha256": "a37e8f7d03dfd2379e9efaeac36a69472cb47724d76f771af86e787aa41fdb47"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/physicsnemo-isla-airfrans-full-v1",
@@ -1189,7 +1189,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/physicsnemo-isla-airfrans-full-v1.json",
-      "sha256": "c0b799097d6c8ee82cd89b348232a877f3cac483a5bc5bb068506ed3ed9c2e4e"
+      "sha256": "ba893e7504daf19ac0cbfeac3fd6803f280a39cf88fdb5fbdd6563a1fc2604ce"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/physicsnemo-isla-potential-flow-hybrid-airfrans-full-v1",
@@ -1200,7 +1200,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/physicsnemo-isla-potential-flow-hybrid-airfrans-full-v1.json",
-      "sha256": "daa9b233a1ee46c525db15af4926fc424e8ba7a7f5a4d8a3df3ad907ecef9816"
+      "sha256": "1817552dd3e5f0438a92136caeba9bbc3b5cede3eb5bc4666d689afb9c745885"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/physicsnemo-transolver-airfrans-full-v1",
@@ -1211,7 +1211,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/physicsnemo-transolver-airfrans-full-v1.json",
-      "sha256": "d0cffb353e28c5c1ea1c98b20c3a5b4aaaac08728dc908888f5c301b5887fa8e"
+      "sha256": "b5acfccffce41a822c0418e50ce343c8e84c103c808ae9ba78b185ccd01d3e35"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/physicsnemo-transolver-potential-flow-hybrid-airfrans-full-v1",
@@ -1222,7 +1222,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/physicsnemo-transolver-potential-flow-hybrid-airfrans-full-v1.json",
-      "sha256": "6e5d636fa29ea027c5248df2542bc0dd4ad2348400ce06d7c79e0cf29197428f"
+      "sha256": "524f98471bfa2dda47cf24b46fc9526226d718770fd4ac7165329b2da1735398"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/potential-transolver-mlp-blend-full-v1",
@@ -1233,7 +1233,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/potential-transolver-mlp-blend-full-v1.json",
-      "sha256": "887421b2166e6226efad9878fc3e6342ee32a3e5d3fa6bee305a8b04b4e58c9e"
+      "sha256": "086e98eb85cd42ac97c8de243c7b45e43c91d68d793d44b64b17339a356c6afa"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/pp-coordinate-net-full-v1",
@@ -1244,7 +1244,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/pp-coordinate-net-full-v1.json",
-      "sha256": "c9d1dc11e953de66122434ca333edf65dc668f2b8691d906124f586f438736a9"
+      "sha256": "7eee53da482f937a726cda02253e6e3a51d8e4c48adf667ee5fc1871529af55c"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/pp-coordinate-net-physics-full-v1",
@@ -1255,7 +1255,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/pp-coordinate-net-physics-full-v1.json",
-      "sha256": "09fde92447d974bb61ab9197943a6c983c8c879675e1cfbeddbb3d9f978a0444"
+      "sha256": "034106aba48ae3499c9b96086ed23d3c9b2ad7e0a971581a5b190440d4189327"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/pp-coordinate-net-wall-aware-full-v1",
@@ -1266,7 +1266,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/pp-coordinate-net-wall-aware-full-v1.json",
-      "sha256": "f3549ba989029b380210b5b343ecd8dc65ec17e5477bbd012fb400a4968159e5"
+      "sha256": "2d41491c7980d942a5f7badbc5d29aefa816ec70fb545978f64d65e34a220ae4"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/pp-coordinate-net-wall-chord-weight-full-v1",
@@ -1277,7 +1277,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/pp-coordinate-net-wall-chord-weight-full-v1.json",
-      "sha256": "ccddee622a759487c157b7dcf566d1a61232735b575ad4b5ccbc0dd5ae3afd65"
+      "sha256": "09a5ac1bf74b603b37e5ba8afaf427502c23f7c8b34d4c4af2577986d6bd79b5"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/pp-coordinate-net-wall-frozen-full-v1",
@@ -1288,7 +1288,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/pp-coordinate-net-wall-frozen-full-v1.json",
-      "sha256": "f14bd646fc6253bca60899ae663aec454f21ecd944fd92c2849916fffc70fb2a"
+      "sha256": "377b7e7f288ce840ffefa1a91f0d0972d9bdc4064b213d896fd6e57af23b1f63"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/pp-coordinate-net-wall-frozen-readout-full-v1",
@@ -1299,7 +1299,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/pp-coordinate-net-wall-frozen-readout-full-v1.json",
-      "sha256": "34b35b6cdca942ba5a0e7e1d087246f1bdea8e1b0b2dbda49fdee50118ef3bae"
+      "sha256": "bf022c0a6cbdb2b9722a82d4f79fbe087da51fea52edea925a82e57fe6dfc6ff"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/pp-coordinate-net-wall-leading-edge-full-v1",
@@ -1310,7 +1310,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/pp-coordinate-net-wall-leading-edge-full-v1.json",
-      "sha256": "6474125f83ea29ef7be08d11fd9cf8b2e1a64ab68ff23418d75378185f42ae7d"
+      "sha256": "e7e71b50ce0d419d4e4082c13475ba4cd51743689bec18b0cf71fca501103a68"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/pp-coordinate-net-wall-prior-full-v1",
@@ -1321,7 +1321,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/pp-coordinate-net-wall-prior-full-v1.json",
-      "sha256": "32d407a35ddb44470c35055e9b3efe4ab2a488f229634aacc5b5e0ef06c5e114"
+      "sha256": "a8af8f2d836a110e18e4d413994cb95eed8c04be573289faf9538a18813dc674"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/pp-coordinate-net-wide-residual-v1",
@@ -1332,7 +1332,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/pp-coordinate-net-wide-residual-v1.json",
-      "sha256": "b519377bd172a98c310da5e515a183fa0ba2fc12e10149072a98fe4e4798a4e4"
+      "sha256": "5301d6d0b70948678b76477f1af5c79317ba38695057afbec612e5ff10c7d349"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/simullus-aerophys-full-v1",
@@ -1343,7 +1343,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/simullus-aerophys-full-v1.json",
-      "sha256": "ef284e77993bc933cc1ea76ac116951b3b721a279accfca2b4fe65e79bb0bb0c"
+      "sha256": "1bf1628e95a860314c3e2aba9dcb326365934b5bf87c9c27479ad1b5114f724a"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/stochos-dimgp-airfrans-full-v1",
@@ -1354,7 +1354,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/stochos-dimgp-airfrans-full-v1.json",
-      "sha256": "899ae11019d29cf498445d5466d0059627f1cc48577dc6c5245344a1ac4a7657"
+      "sha256": "56a2f964646fe679d36e5436a0cf4d1cd7fe11c6fde214a5c873820484f22d9e"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/stochos-graph-airfrans-full-v1",
@@ -1365,7 +1365,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/stochos-graph-airfrans-full-v1.json",
-      "sha256": "cd71241fcea15cba05e20e69b36dc1f8527d5d4ab09b3522eb2bae5a46f8c388"
+      "sha256": "007df92b882ff110c972a3ab2fb792c9e3b08356beb6704fdcdda5d98f68c807"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/full/world-model-film-full-v1",
@@ -1376,7 +1376,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/full/world-model-film-full-v1.json",
-      "sha256": "e9e288f86bae7f6a6cfeb68501325a0cd0d439f43649d0e48661420fabf4f53d"
+      "sha256": "fd9366f3707c03b53d2a14a587ae9f2eb19c6b74b41276dee01b320524ecb458"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/chord-residual-mlp-scarce-v1",
@@ -1387,7 +1387,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/chord-residual-mlp-scarce-v1.json",
-      "sha256": "e9544df428b0dd171a546f2b38613fe1d9e0235148dac96c4159bdaec2cf702b"
+      "sha256": "d1326fecf35b7eebfc15effe2a1c0c1fcdfd61c8a5aae54b31c8bca7a66deb35"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/hubbard-transolver-airfrans-scarce-v1",
@@ -1398,7 +1398,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/hubbard-transolver-airfrans-scarce-v1.json",
-      "sha256": "2892fa485462ebe467757aea55c88cda01b06e049177f87a8eb2773ba5fefb6d"
+      "sha256": "cc0acdbcd23f50aca97cdc8b60861321f1ede340763d499bbc9cc8b532a57bc6"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/itri-panel-fmp-ens6-scarce-v1",
@@ -1409,7 +1409,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/itri-panel-fmp-ens6-scarce-v1.json",
-      "sha256": "1f30e37f5d561bd6f8e66769ae229d3016bd8ac7f56dece68f32359fc6309f5e"
+      "sha256": "f5da917b180509ab7dfc53bbf3b55dafedaebd6757ee46903717d1dff3ab0517"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/le-profile-scarce-v1",
@@ -1420,7 +1420,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/le-profile-scarce-v1.json",
-      "sha256": "8eabfe4f0c55fa517bb8372c2a1d210ee1ac9cd062b428eb0f58fbf47312ab9e"
+      "sha256": "5a9ea49b1ebd2252805d85345376625fab9eba6154e5960348bce109e9c6ded4"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/mario-ens10-scarce-v1",
@@ -1431,7 +1431,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/mario-ens10-scarce-v1.json",
-      "sha256": "168da883a1c63f19ce0835f3b88aefb711c0ef3829f8c9d7ad9830d58fe64c85"
+      "sha256": "5c61a608373ea161b7393bfde825d4ad5304c1cb132bdf8a11efebbb29b70e34"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/panel-film-cdproj-ens5-scarce-v2",
@@ -1442,7 +1442,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/panel-film-cdproj-ens5-scarce-v2.json",
-      "sha256": "4abd8af55e3d0cb22aab5fc4e16124a20041ff92f4ac2105fc57b023386643f6"
+      "sha256": "58c18a6fccaf8e213da2f3e1846ff37cc4ecc45855a31a310084336d2b8f1ee5"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/panel-mtl-ens4-scarce-v2",
@@ -1453,7 +1453,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/panel-mtl-ens4-scarce-v2.json",
-      "sha256": "e57b449c946c7b0e5eb038e5805698ff0f4d7e2c70e2bca73c87d9b8a3c7ffb6"
+      "sha256": "6e34dc59a7f5004faa92ec461f7a25777ab9e7053d53266c6c52df4f78c76d97"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/panel-resp-film-mlp-ens3-scarce-v1",
@@ -1464,7 +1464,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/panel-resp-film-mlp-ens3-scarce-v1.json",
-      "sha256": "e85aad7970382afa8ffc3cb5c54c7884a78b042ea5082960631fba67cda4c3bd"
+      "sha256": "43a776364716ea8abc26842af9c25f1e333f30c2e6f0932adf834c99f71da6e9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/panel-resp-film-mlp-scarce-v1",
@@ -1475,7 +1475,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/panel-resp-film-mlp-scarce-v1.json",
-      "sha256": "a6acb3a6fce7c94cdc86db18e8cc8d4edee29250a877722ddc25ee8e407666b0"
+      "sha256": "6380a83a13d7fc8b295c79bcc0050770439cc6032165b505de718613285f7d44"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/panel-resp-slice-attn-ens3-scarce-v1",
@@ -1486,7 +1486,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/panel-resp-slice-attn-ens3-scarce-v1.json",
-      "sha256": "c840058ad865fc7d3cbb20d9e6fc4907fe3d9570654b5483900fee11a99912ec"
+      "sha256": "0216fbe64e16e3f5bfb98e63cea5dce02dd9a94fd31319f91dd12ca861abb142"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/panel-resp-slice-attn-scarce-v1",
@@ -1497,7 +1497,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/panel-resp-slice-attn-scarce-v1.json",
-      "sha256": "44577f85352f0183d6b51bc1c809487282dba1ab8caa592ac957d0f12c0d7808"
+      "sha256": "b12d6fc022950c1a543031ec5f7732ab25e7fcd9cbeff645089357c392cebc08"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/physicsnemo-geotransolver-airfrans-scarce-v1",
@@ -1508,7 +1508,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/physicsnemo-geotransolver-airfrans-scarce-v1.json",
-      "sha256": "2cc5bca06984b7d8fe9710d572b4022fecedf4c2c21c48d1e8bd46f96750933b"
+      "sha256": "b2c43a7ea173857998d2ec8387a0bf8d9c794ddefa1fa2b62a02304552c92a08"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/physicsnemo-geotransolver-potential-flow-hybrid-airfrans-scarce-v1",
@@ -1519,7 +1519,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/physicsnemo-geotransolver-potential-flow-hybrid-airfrans-scarce-v1.json",
-      "sha256": "8a810246122c071ec4693aac621bde3aee7b2f33dc966898eaf6f54648c55b96"
+      "sha256": "977433c7acfcf4daf20e084769a390b151de828a3335dc4835a13392adacc48f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/physicsnemo-globe-airfrans-scarce-v1",
@@ -1530,7 +1530,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/physicsnemo-globe-airfrans-scarce-v1.json",
-      "sha256": "b9ebc3d6f5a9b7f6e4746ad8e5d085c4d10b0152a87c3d2cb34368bd04f27594"
+      "sha256": "234f984911326f861f2746d6607a399d7190a26ce6f96e0fcee995e1b467b2c9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/physicsnemo-globe-potential-flow-hybrid-airfrans-scarce-v1",
@@ -1541,7 +1541,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/physicsnemo-globe-potential-flow-hybrid-airfrans-scarce-v1.json",
-      "sha256": "ba55042b385fddb5b318e7dca85610fbda0394670037e91e45b94b4c8ff77f93"
+      "sha256": "4b062725d868f3ccaac68e9e59b0dfea1e0a71a9718e0b36181599eaa2cff2f9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/physicsnemo-isla-airfrans-scarce-v1",
@@ -1552,7 +1552,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/physicsnemo-isla-airfrans-scarce-v1.json",
-      "sha256": "31b37e1ef50d5619ae8a9b239f25ae181333d93544a6b4e1a68c666e8f6fa7f5"
+      "sha256": "48d3e54f06de8e0df380edfcfab12184e75b0b9d78bf29989c9e3d087c94e9d4"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/physicsnemo-isla-potential-flow-hybrid-airfrans-scarce-v1",
@@ -1563,7 +1563,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/physicsnemo-isla-potential-flow-hybrid-airfrans-scarce-v1.json",
-      "sha256": "3df9e38e399c25fa5e9085141cee6098bca8e4f96aa1bea0827be4858654623c"
+      "sha256": "eb1d5378744547663b867ccf4dc0bf1e4dee76e21874a2b4b5afda1d014a93b9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/physicsnemo-transolver-airfrans-scarce-v1",
@@ -1574,7 +1574,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/physicsnemo-transolver-airfrans-scarce-v1.json",
-      "sha256": "775271d5d0f4ed8a45473d3351970e51cb4504fdf2e60256dab7c47dd1e2e7bd"
+      "sha256": "9cd7047ff5c4b95fa3ed04a7370820c55cea99f944ec492d7d8784104d1109e6"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/physicsnemo-transolver-potential-flow-hybrid-airfrans-scarce-v1",
@@ -1585,7 +1585,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/physicsnemo-transolver-potential-flow-hybrid-airfrans-scarce-v1.json",
-      "sha256": "a7dfceeacdc1eb8d3a21994794360e744b7cddf4f736ad49d2433ca84a5c277d"
+      "sha256": "d0484ef3112f3e9f64f58f53f7de1908e813cbdf5a85644685782583304a4a8d"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/potential-transolver-cdgp-scarce-v1",
@@ -1596,7 +1596,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/potential-transolver-cdgp-scarce-v1.json",
-      "sha256": "89f0724c6ccc7ac9989ffb52c6eae6b66ef2429fa1bfc8537dff67871fd45683"
+      "sha256": "52ef2593e7addcbe2d01a3ca821008619eb28c7c8658c163b5cd7e87dc2b0b2a"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/pp-coordinate-net-physics-scarce-v1",
@@ -1607,7 +1607,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/pp-coordinate-net-physics-scarce-v1.json",
-      "sha256": "31252e2b68d3a74873a2cd74928b8349dd499ccf1ec26d15bf97f576113bffe0"
+      "sha256": "2f0dd19cfd9b2142f54fa4fb44dc466faf2a9bf8960a985951b78ee8f4195f9b"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/pp-coordinate-net-scarce-v1",
@@ -1618,7 +1618,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/pp-coordinate-net-scarce-v1.json",
-      "sha256": "73b7a53a58040e2a172057f4553f04b6326d173174f7e425bf64c1cb13da16b0"
+      "sha256": "2bcd9130b52d9e5cf87eb4dd8230629d876cfb032fbfd3971492c102beb85a7f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/pp-coordinate-net-wall-field-scarce-v1",
@@ -1629,7 +1629,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/pp-coordinate-net-wall-field-scarce-v1.json",
-      "sha256": "b9769998ddbbcc8fd9ffdfdd0427a22da073bdceff692d88cd3300cc0b96559c"
+      "sha256": "09b4e333cbd974342b7c7c8fd525a34df36279ad1c624fb9544c53595da916c9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/simullus-aerophys-bem-scarce-v1",
@@ -1640,7 +1640,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/simullus-aerophys-bem-scarce-v1.json",
-      "sha256": "08ba4e434d69d609fc341a46df6a21aa2c061baaf90086ab5d4839a623ef0d91"
+      "sha256": "5fdf6954bb6fde13e9d1333fc0482a0291b0a5c2a6217fe12a294be5a0dd4b4f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/simullus-aerophys-scarce-v1",
@@ -1651,7 +1651,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/simullus-aerophys-scarce-v1.json",
-      "sha256": "c3385533f3e3b3c57cc12a3d22ec548b8c7593126a3bbded5153d85929cd225f"
+      "sha256": "4a71f00b99fff36d270a2239f6398359e1b8b80b94dfc9067f317d46c8da937d"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/stochos-dimgp-airfrans-scarce-v1",
@@ -1662,7 +1662,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/stochos-dimgp-airfrans-scarce-v1.json",
-      "sha256": "898cd628a153fb1b6ed8ea87d7f7d0e979f6da8282c81d97236c06ef24752079"
+      "sha256": "86f488053544ddca26c542ccdacb592d42e9ae51cfec5a80a171fca81bb5ac13"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/stochos-graph-airfrans-scarce-v1",
@@ -1673,7 +1673,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/stochos-graph-airfrans-scarce-v1.json",
-      "sha256": "96fe96ae6750d4f0648f1182c914cf5ba7ac62a1e00ba606e105a6e9492e29eb"
+      "sha256": "0ea20c8b4696919f8a6c13a28467cc099a2faa547a7f1b4cd8ca0aa178af99de"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/airfrans/scarce/world-model-film-scarce-v1",
@@ -1684,18 +1684,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/airfrans/scarce/world-model-film-scarce-v1.json",
-      "sha256": "0cc327c535fc5dde1122d0214fd02c7a2cf6389be12e0238887c6d9ba03a6a6c"
-    },
-    {
-      "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/full/nvidia-canto-drivaerml-full-v1",
-      "submission_id": "nvidia-canto-drivaerml-full-v1",
-      "series_id": "nvidia-canto-drivaerml-full",
-      "version": 1,
-      "dataset_id": "drivaerml",
-      "split_id": "full",
-      "eligible": false,
-      "file": "leaderboard/claims/drivaerml/full/nvidia-canto-drivaerml-full-v1.json",
-      "sha256": "05cd09210174c26e1d7e5e7bb7956f26694687425cdf9235fd8e196071379b28"
+      "sha256": "659c37297fc8fe18343046b3cb8bed9c82b161089c5a4ce08527762eb7d67220"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/full/physicsnemo-geotransolver-drivaerml-full-v1",
@@ -1706,7 +1695,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/full/physicsnemo-geotransolver-drivaerml-full-v1.json",
-      "sha256": "18b3168bf49548f110bd68af5e1c8f6f600132dd2d8e4e522d0ce57046974379"
+      "sha256": "a59edd05eaa95b90c88094af690efec549ad60e372f6e1ca4e7094996b7a360c"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/full/physicsnemo-globe-drivaerml-full-v1",
@@ -1717,7 +1706,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/full/physicsnemo-globe-drivaerml-full-v1.json",
-      "sha256": "54f5b640c9f55bc075110af53264d1390f2fcf9206e553010fa0e797548d967a"
+      "sha256": "71ba9e28d63aa158a7e7c3fce3bfcca294d8520eba721a8eec77d856752758ea"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/full/physicsnemo-isla-drivaerml-full-v1",
@@ -1728,7 +1717,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/full/physicsnemo-isla-drivaerml-full-v1.json",
-      "sha256": "55b61fad017ee09cab5381bb64691a84aa71f526f675b8fc1cadc924b32d6d0a"
+      "sha256": "9a42928f82aa5a16830927f11f9e0caa7372185a5a1c383502c9c360de72d749"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/full/physicsnemo-isla-potential-flow-hybrid-drivaerml-full-v1",
@@ -1739,7 +1728,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/full/physicsnemo-isla-potential-flow-hybrid-drivaerml-full-v1.json",
-      "sha256": "678abaf4a0fddb347175ed172f390a8d8c7ab1db780c7ea00ff9de30c6e9552f"
+      "sha256": "4abc3e2e714a465cc076cd9eeac0eb5f49c1a1fde4ec224f01bc46143f615b08"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/full/physicsnemo-transolver-drivaerml-full-v1",
@@ -1750,7 +1739,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/full/physicsnemo-transolver-drivaerml-full-v1.json",
-      "sha256": "914605f6ef08c05354c042ded45866eccc1fd1a6a990e4acfffc109e14fd661a"
+      "sha256": "b8e511b957c8a0334c065ab284e802461c6c158e4594d9c114dd98332d878576"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/full/px-cqt-nf-ensemble-drivaerml-full-v1",
@@ -1761,7 +1750,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/full/px-cqt-nf-ensemble-drivaerml-full-v1.json",
-      "sha256": "7564dbefa9534aad841e324a6bd41a7caa64ae2d377361d14d011ffec0477ef2"
+      "sha256": "bb319ac30a4a959c5595d410a4abe594b8dbbaa3f544d07b0e382ced36082355"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/full/stochos-dimgp-drivaerml-full-v1",
@@ -1772,7 +1761,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/full/stochos-dimgp-drivaerml-full-v1.json",
-      "sha256": "4e70cf2fc9b3e2583c9e65704f7f789d0acec73bc58f1edf08efa816e65fc815"
+      "sha256": "c0e49d33a682e63eb2eaf42c6e2859af7560629037dd95f580bcf13b29fe809a"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/full/stochos-graph-drivaerml-full-v1",
@@ -1783,7 +1772,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/full/stochos-graph-drivaerml-full-v1.json",
-      "sha256": "d18298d5633fa501a92eadec12f878d5e659d1161a8d90b8eeabc12867138745"
+      "sha256": "9bc84c164234c9f6ca73946862b82e99b4bd3f7dd925d97adbc85acc74203f46"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/geometry/physicsnemo-geotransolver-drivaerml-geometry-v1",
@@ -1794,7 +1783,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/geometry/physicsnemo-geotransolver-drivaerml-geometry-v1.json",
-      "sha256": "99e6eff55d1faebb543867d2f0737495e0ea29f64d0ef7d9a10f1fc7c11ed9a6"
+      "sha256": "a321f47fdabd7d1817564fff83daa743ce32d1db94a0a26f8227745d33cf8c24"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/geometry/physicsnemo-globe-drivaerml-geometry-v1",
@@ -1805,7 +1794,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/geometry/physicsnemo-globe-drivaerml-geometry-v1.json",
-      "sha256": "45ff4a37c1a127f2dcfdb594e6ff936f755efbd55dd41c85cdb006b19937c341"
+      "sha256": "b0114277c4d7c565180640bf9fa4f50fa2c48b9ec884dd85b85c1f4226a9ce5f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/geometry/physicsnemo-isla-drivaerml-geometry-v1",
@@ -1816,7 +1805,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/geometry/physicsnemo-isla-drivaerml-geometry-v1.json",
-      "sha256": "983618c7f472ba15ae8129dd8cc1e3d91ce36767b3550ba15538af9c8dcb0b41"
+      "sha256": "f8a18ffb40107bb545e976ee0dee424af2d4970ccb5b3b6e133aefe3677e5d39"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/geometry/physicsnemo-isla-potential-flow-hybrid-drivaerml-geometry-v1",
@@ -1827,7 +1816,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/geometry/physicsnemo-isla-potential-flow-hybrid-drivaerml-geometry-v1.json",
-      "sha256": "13630038ec7d992fc3fe6b01abd6584cd78514880e84feb3264841199559d017"
+      "sha256": "e8a6eb9084ce1eefe940d02248f36fb1630f1d57e033ae1ac3c3e5df4d936e90"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/geometry/physicsnemo-transolver-drivaerml-geometry-v1",
@@ -1838,7 +1827,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/geometry/physicsnemo-transolver-drivaerml-geometry-v1.json",
-      "sha256": "945413c97c143ec1b06892d2cb27768f16d88d09e9eab1af0f8d522f50d03b04"
+      "sha256": "7badfd706ebc772cecc0d1ae85abce2c130e529d8e628e3258d49ac8565a2dfd"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/high_drag/physicsnemo-geotransolver-drivaerml-high-drag-v1",
@@ -1849,7 +1838,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/high_drag/physicsnemo-geotransolver-drivaerml-high-drag-v1.json",
-      "sha256": "ca02b38ca0c474407c8e96413de314b6e1bbf5edb862905067fd08f581ce7415"
+      "sha256": "07381fa685760c264cf11d414b0c0f1e6aa790384986b8a4d35e70655525befb"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/high_drag/physicsnemo-globe-drivaerml-high-drag-v1",
@@ -1860,7 +1849,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/high_drag/physicsnemo-globe-drivaerml-high-drag-v1.json",
-      "sha256": "ee7e101ea6efce63a2830aa7ad678813c8c2d1a8f53d528e5f9ab2d1f75b1fba"
+      "sha256": "ebd2c0c298e905188921fb524733e5a8a1f0e83fc3bcf91479f8f1a57f3f99ed"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/high_drag/physicsnemo-isla-drivaerml-high-drag-v1",
@@ -1871,7 +1860,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/high_drag/physicsnemo-isla-drivaerml-high-drag-v1.json",
-      "sha256": "a66ddf29cfc1b51be4395db009396ff226b9726481f2c44afac6b7c075ebff69"
+      "sha256": "6f2b2ae4078a5a08510319211f34a6341e87a0e823aa2b7231025996b7b197b0"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/high_drag/physicsnemo-isla-potential-flow-hybrid-drivaerml-high-drag-v1",
@@ -1882,7 +1871,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/high_drag/physicsnemo-isla-potential-flow-hybrid-drivaerml-high-drag-v1.json",
-      "sha256": "71d747b457731c5c31a096acd93ea973b4e24481092c64cf73db6105869cb14b"
+      "sha256": "f975743f456d7cb5dc04679f5ebd22603832983a55d97fffcfd649dda1b47494"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/high_drag/physicsnemo-transolver-drivaerml-high-drag-v1",
@@ -1893,7 +1882,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/high_drag/physicsnemo-transolver-drivaerml-high-drag-v1.json",
-      "sha256": "7ef27fa65ec7cadd235e5d039a1cf6011ad3d6ad8f70f79a62e31a2ac2002fb5"
+      "sha256": "acfc21327cd711df0461b01ee2c946362578d3b6050d729d72d688b2349f88cf"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/low_drag/physicsnemo-geotransolver-drivaerml-low-drag-v1",
@@ -1904,7 +1893,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/low_drag/physicsnemo-geotransolver-drivaerml-low-drag-v1.json",
-      "sha256": "601889690a18af7e13ab37aebc26282e6952e100c9e28ccbebf9f47e57b2ccef"
+      "sha256": "0124622049dd3d2afbf4bd8af067ee1a6248b983acbb08c18b7fbd349f56d882"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/low_drag/physicsnemo-globe-drivaerml-low-drag-v1",
@@ -1915,7 +1904,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/low_drag/physicsnemo-globe-drivaerml-low-drag-v1.json",
-      "sha256": "e3855ed5c61837063e6cfab4f4097239940629d46b7feeb4eaa1d13716bbf9cb"
+      "sha256": "efaf20e1bf700847fb650dbb507a8818f9a2e4d036291f57a25d370f04b3b61c"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/low_drag/physicsnemo-isla-drivaerml-low-drag-v1",
@@ -1926,7 +1915,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/low_drag/physicsnemo-isla-drivaerml-low-drag-v1.json",
-      "sha256": "d2ac9f7ad050cf2a1b78957a56b05ad715baebd8f8fe41d6fabc6c98f87645f7"
+      "sha256": "4284d1c47ccc65eceb078a3f455b9f68eeee91dc13ab20aef79f8a5bd1a0b1d9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/low_drag/physicsnemo-isla-potential-flow-hybrid-drivaerml-low-drag-v1",
@@ -1937,7 +1926,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/low_drag/physicsnemo-isla-potential-flow-hybrid-drivaerml-low-drag-v1.json",
-      "sha256": "76d0282a6cb1e166325f284ad0462ddd816d023d7e5d243731d913049f068f36"
+      "sha256": "791193438f8fc3557709e7369a5f8b652b19b54ff7be5c95e4f7fec73824f9a2"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/low_drag/physicsnemo-transolver-drivaerml-low-drag-v1",
@@ -1948,7 +1937,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/low_drag/physicsnemo-transolver-drivaerml-low-drag-v1.json",
-      "sha256": "b8cfa59438cf44697c55da7338c75dd5f427964773b28bcfccce2c1ca2b92abd"
+      "sha256": "7533ff4d62183166739e95bf2d25aacf3e40adaa01b2ffe5d0f041043524792d"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/medium/physicsnemo-geotransolver-drivaerml-medium-v1",
@@ -1959,7 +1948,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/medium/physicsnemo-geotransolver-drivaerml-medium-v1.json",
-      "sha256": "9298d30313615252e6c6adbca751d8417082d1ea0ad35ccf07c086f7c45f0f3b"
+      "sha256": "c15aceb847cb94c3d5217307831a57d0cf5212a80910712f49ce83afd63cb591"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/medium/physicsnemo-globe-drivaerml-medium-v1",
@@ -1970,7 +1959,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/medium/physicsnemo-globe-drivaerml-medium-v1.json",
-      "sha256": "1301e560ca67f4e0c1be3670cd18ee317084ecee2ea712d38a1c05ed9efe847d"
+      "sha256": "c6cc9de40719a847be1d1a3fe7808e3bf8945c039a5484d4e07e4209e70054f1"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/medium/physicsnemo-isla-drivaerml-medium-v1",
@@ -1981,7 +1970,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/medium/physicsnemo-isla-drivaerml-medium-v1.json",
-      "sha256": "a3730592ecc523da27234f9d4cd1ce8f05a450e357676e61ac5083b1ed2e6b6b"
+      "sha256": "d2899feee9b71c6426875dbea3312ab7f1a65742c92146d921f3d018dcb2ab0c"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/medium/physicsnemo-isla-potential-flow-hybrid-drivaerml-medium-v1",
@@ -1992,7 +1981,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/medium/physicsnemo-isla-potential-flow-hybrid-drivaerml-medium-v1.json",
-      "sha256": "c1ea59930420dcc8d0ff6a94006c5ac92036d17f3268c776656311d3e70ac011"
+      "sha256": "64baa3262d4d493719caf46e5c91b6134ffc8fee8fa49ee7c066b43aaf3893d4"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/medium/physicsnemo-transolver-drivaerml-medium-v1",
@@ -2003,7 +1992,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/medium/physicsnemo-transolver-drivaerml-medium-v1.json",
-      "sha256": "5fb73e71422e08118105c07ad87f6c5b4c528678665db4ba07abb65425af867a"
+      "sha256": "7de71e7aeded346606b17c3448563c1932ef88f1574e65e7c9985127ceff58a0"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/medium/stochos-dimgp-drivaerml-medium-v1",
@@ -2014,7 +2003,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/medium/stochos-dimgp-drivaerml-medium-v1.json",
-      "sha256": "6e55e55bf85a15cdd942f78d53082f50155eb01ce9158447c37f811c722f3d28"
+      "sha256": "72a2504ab05cee244b84d55cb7ceca2188e15fdf83aa061cd46d9aaa2a42502b"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/medium/stochos-graph-drivaerml-medium-v1",
@@ -2025,7 +2014,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/medium/stochos-graph-drivaerml-medium-v1.json",
-      "sha256": "1a90b895f120578d0da915d3c5dcc621b34a9040dba8b573fbc96086262f1ee4"
+      "sha256": "c76d0a3c67052d9dfb9068cfc70dfe2c1545d056396c67b5c178b478ada11d15"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/rear_separation/physicsnemo-geotransolver-drivaerml-rear-separation-v1",
@@ -2036,7 +2025,7 @@
       "split_id": "rear_separation",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/rear_separation/physicsnemo-geotransolver-drivaerml-rear-separation-v1.json",
-      "sha256": "ffb03c0dfcdcd8b736e356c602385cf02f84139129e8cd8f81dcdf18a60f737c"
+      "sha256": "e9c1005e59be94b9d2e47788440b7e8e10813cfbff99d53e708eb32f49e8d94e"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/rear_separation/physicsnemo-globe-drivaerml-rear-separation-v1",
@@ -2047,7 +2036,7 @@
       "split_id": "rear_separation",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/rear_separation/physicsnemo-globe-drivaerml-rear-separation-v1.json",
-      "sha256": "ead974bf012f600b773e0fe344710bad724b98a0b3985be570ba6fed8cf33730"
+      "sha256": "9484577002119bf27e154b995f9e7a5b407691412e23dddbddebb9f130689221"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/rear_separation/physicsnemo-isla-drivaerml-rear-separation-v1",
@@ -2058,7 +2047,7 @@
       "split_id": "rear_separation",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/rear_separation/physicsnemo-isla-drivaerml-rear-separation-v1.json",
-      "sha256": "8dc2fa62e850e197049f82b9efd31e778ed3bd0068bb85a81fd57a12d157da73"
+      "sha256": "a109a4dbb446af4daf22f401eda3207030b042bb1507bfe18d9fa921f4cf9b47"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/rear_separation/physicsnemo-isla-potential-flow-hybrid-drivaerml-rear-separation-v1",
@@ -2069,7 +2058,7 @@
       "split_id": "rear_separation",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/rear_separation/physicsnemo-isla-potential-flow-hybrid-drivaerml-rear-separation-v1.json",
-      "sha256": "f7705609f0d6e6e4bdfda2bde27c8757dbb8585c93c84e8e1aa66cb18536f6f6"
+      "sha256": "1c33b62d352e46c80f212b30bd2b011a0b883dd1ceb06df14e39f348080adc09"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/rear_separation/physicsnemo-transolver-drivaerml-rear-separation-v1",
@@ -2080,7 +2069,7 @@
       "split_id": "rear_separation",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/rear_separation/physicsnemo-transolver-drivaerml-rear-separation-v1.json",
-      "sha256": "d0da654f112d6c1ed5668dff30753c8f485af034111e30ff68c94b0db7e04aca"
+      "sha256": "9b8d6a9e88a39e29fabdca2c238c48108e937a36804db22577026b636c9571af"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/scarce/physicsnemo-geotransolver-drivaerml-scarce-v1",
@@ -2091,7 +2080,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/scarce/physicsnemo-geotransolver-drivaerml-scarce-v1.json",
-      "sha256": "a4e12c768d1b08b447a8757f8d70b16ef625dc65b8f31b262a69d43945ced4b0"
+      "sha256": "8174d0ede10d1e5d7f3ae9e30f52ecfac55ca8a296c14d8804b507ae080dd83f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/scarce/physicsnemo-geotransolver-pretrained-syn-drivaerml-scarce-v1",
@@ -2102,7 +2091,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/scarce/physicsnemo-geotransolver-pretrained-syn-drivaerml-scarce-v1.json",
-      "sha256": "9cd8d7801f5ae8dd8f1e2f09c8ac638499d7f73f829a4061e7c08b1a6ef35d97"
+      "sha256": "86c32b0ffaa65669e56edb8469b063a1155ca8b5bc4c92eb8d61198f8591d007"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/scarce/physicsnemo-globe-drivaerml-scarce-v1",
@@ -2113,7 +2102,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/scarce/physicsnemo-globe-drivaerml-scarce-v1.json",
-      "sha256": "6f82faab3fac68bc1bb1b919953576d23c27920bd7b1f93f9d5dd0f36ed834c4"
+      "sha256": "137055558e9d379702543a02509bb75ca52f75d427a446d7e692e51558aa60d3"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/scarce/physicsnemo-isla-drivaerml-scarce-v1",
@@ -2124,7 +2113,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/scarce/physicsnemo-isla-drivaerml-scarce-v1.json",
-      "sha256": "14ab6a3e8ed78a1954ac6a34f123ed30c8163f2cb754937bc4e9ead038fc69a0"
+      "sha256": "db31af6cb5688ec45ae0249965929b93786d738fe74606e2355d97b6f3427364"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/scarce/physicsnemo-isla-potential-flow-hybrid-drivaerml-scarce-v1",
@@ -2135,7 +2124,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/scarce/physicsnemo-isla-potential-flow-hybrid-drivaerml-scarce-v1.json",
-      "sha256": "b84dd793998b50cd7767821e52247c6a1a695d642790b022bb25a88d7adcd467"
+      "sha256": "e3554335b0b6ea73d2e5ed03ad3fcfae84f62a4917da0b823170bc6d8cc42b27"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/scarce/physicsnemo-transolver-drivaerml-scarce-v1",
@@ -2146,7 +2135,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/scarce/physicsnemo-transolver-drivaerml-scarce-v1.json",
-      "sha256": "8cb36e16cc2b13f21eb8a47655c7cf09eb088aafbf5b1019dc36aa308eb10271"
+      "sha256": "30dbb291ed67a351ebf41d789cf890fe3fa367615d65827f90d7856f4a96ccb9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/scarce/stochos-dimgp-drivaerml-scarce-v1",
@@ -2157,7 +2146,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/scarce/stochos-dimgp-drivaerml-scarce-v1.json",
-      "sha256": "199c44ed1c063ca66fe6e32d97a984268d86f1905dbf200a3bd1bc7dec664791"
+      "sha256": "82035b465b3fc69f74e86db13197d25efb19ba2f62f296beb334fefa19a0bc81"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/scarce/stochos-graph-drivaerml-scarce-v1",
@@ -2168,7 +2157,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/scarce/stochos-graph-drivaerml-scarce-v1.json",
-      "sha256": "7f1b76e4f503baa7b574d0f875454040ba7a762fa141656214d498d8b1a32725"
+      "sha256": "3548486488549d4c5929d665d7403b6077773f94c192cb625860c8931df3f68f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/super_scarce/physicsnemo-geotransolver-drivaerml-super-scarce-v1",
@@ -2179,7 +2168,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/super_scarce/physicsnemo-geotransolver-drivaerml-super-scarce-v1.json",
-      "sha256": "c1a658d878ec9fb6117f892e46ef089deef6793dc4fc78a04ffa522542242521"
+      "sha256": "7296f5d36c0acefaecc98356a6dc042e768677b8888dcfcb26eda5490c5b00af"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/super_scarce/physicsnemo-globe-drivaerml-super-scarce-v1",
@@ -2190,7 +2179,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/super_scarce/physicsnemo-globe-drivaerml-super-scarce-v1.json",
-      "sha256": "0b9b922b17c3e58cd6401781b36b5b0ecf6d0f5bde3d8995a66e63f119308bd7"
+      "sha256": "dcd82963e17f3823eb54da72c9de9b8810c7314bfd18175a15b30e079ba13424"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/super_scarce/physicsnemo-globe-pretrained-fb-drivaerml-super-scarce-v1",
@@ -2201,7 +2190,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/super_scarce/physicsnemo-globe-pretrained-fb-drivaerml-super-scarce-v1.json",
-      "sha256": "425f33e21c5340fe0ce72d92fb8c97f30b820eaef57a3ab9e2ebf7f3f26bc2d7"
+      "sha256": "eafc23b00be15905f45f12e9b9fa8da2266ccb4a5772e29c5a011894af322836"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/super_scarce/physicsnemo-isla-drivaerml-super-scarce-v1",
@@ -2212,7 +2201,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/super_scarce/physicsnemo-isla-drivaerml-super-scarce-v1.json",
-      "sha256": "8ee73081bf2c6e6a9def85200c175082285a53c7549dff33a6bd6bee2044f16c"
+      "sha256": "4070c659f8d19b84d3db3562a0f18ff686bc2e80a4f571adac516c3adb9f17d3"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/super_scarce/physicsnemo-isla-potential-flow-hybrid-drivaerml-super-scarce-v1",
@@ -2223,7 +2212,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/super_scarce/physicsnemo-isla-potential-flow-hybrid-drivaerml-super-scarce-v1.json",
-      "sha256": "c1a42b566bbd00c2ef44017fb5fb4342fe7dd420cf2a47f6e48b1e1a45661250"
+      "sha256": "604b7d1bf759394a1f13dd4b8fed5bbb1c263edd6f57e353addf3f848618316f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/super_scarce/physicsnemo-transolver-drivaerml-super-scarce-v1",
@@ -2234,7 +2223,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/super_scarce/physicsnemo-transolver-drivaerml-super-scarce-v1.json",
-      "sha256": "a9f1692f476ebe002720eaca55f46dbb19400a662157f115781f7d252ec33249"
+      "sha256": "bfd439a59a90bee52137f69c72653364a857e1346cc033ebf3a7b03d30318197"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/super_scarce/polygon-geometry-mlp-super-scarce-surface-v1",
@@ -2245,7 +2234,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/super_scarce/polygon-geometry-mlp-super-scarce-surface-v1.json",
-      "sha256": "00983b7813d3afcc2e0cad34f3bbe044d392b64e4e861e0238212ea1f510269f"
+      "sha256": "2e50385141d07fe07243700cb33e4073ebca46aed5579304c05ed00ac4613d4e"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/super_scarce/stochos-dimgp-drivaerml-super-scarce-v1",
@@ -2256,7 +2245,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/super_scarce/stochos-dimgp-drivaerml-super-scarce-v1.json",
-      "sha256": "8e890a5e36708bd8cca652eacdd1eb472261c71a593f69e185feba1b002d1aa9"
+      "sha256": "775e92c082fd2b4f16698005ff2cda7f2fec7d3c4e1f1565c4231f23fa55c737"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaerml/super_scarce/stochos-graph-drivaerml-super-scarce-v1",
@@ -2267,7 +2256,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/drivaerml/super_scarce/stochos-graph-drivaerml-super-scarce-v1.json",
-      "sha256": "81ae5d9324911dc5a5d4a2f15a780cb101d65ee11a72c703ea9c3bfecdf29dc4"
+      "sha256": "ca6bd91634f15f789a21891f4dd1041d353898cae5a036fa99361b2041e382a3"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/carbench-fno-drivaernetplusplus-v1",
@@ -2278,7 +2267,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/carbench-fno-drivaernetplusplus-v1.json",
-      "sha256": "cc4312f5ed96f218783efdab5d4ba24ba9b6790d41880ec34df353c23b8fb716"
+      "sha256": "177190cd6b5ea3e110c2f928d4fa8db2f9565c7aefc6c86b1c956dc80ca832bc"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/carbench-point-transformer-drivaernetplusplus-v1",
@@ -2289,7 +2278,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/carbench-point-transformer-drivaernetplusplus-v1.json",
-      "sha256": "5485442fea144146f43f20fad28d444239e3e666b7dcd9bab25d612b3ad7bae4"
+      "sha256": "874084e298e016e15f13f4b2e4aded1e4739aee3250f53ef0af40f984c5f8228"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/carbench-pointmae-drivaernetplusplus-v1",
@@ -2300,7 +2289,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/carbench-pointmae-drivaernetplusplus-v1.json",
-      "sha256": "38a6af7b12c7c8debe7b49ccdaff0773ff17348fc3f3b811e9c4b1e296069e77"
+      "sha256": "d673c953ff1575ec0beab8ed351412da11c4ebb9d6a23df04e3fbdc6e3e2df6f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/carbench-pointnet-drivaernetplusplus-v1",
@@ -2311,7 +2300,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/carbench-pointnet-drivaernetplusplus-v1.json",
-      "sha256": "0ae7627a45f61e1128383278003973cd15d0293beff9832bf207ff4eaea0e8fa"
+      "sha256": "091f8e480e3e18ba8df1f21f552f7f7dcb7d73201791ed082c1732cdcd9f6e97"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/carbench-pointnet-large-drivaernetplusplus-v1",
@@ -2322,7 +2311,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/carbench-pointnet-large-drivaernetplusplus-v1.json",
-      "sha256": "528f491fdc494c708d2df7afa9310b1e5853e70e43a9fc34028de554e6a6fcab"
+      "sha256": "83758016a3998f3f966178c243b02fa5cdc44acc37d459658207e692da5c2806"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/carbench-regdgcnn-drivaernetplusplus-v1",
@@ -2333,7 +2322,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/carbench-regdgcnn-drivaernetplusplus-v1.json",
-      "sha256": "549c4563600d72727b200f538497d0fc568ff31b7858e5d440c902e5785ce494"
+      "sha256": "d93f2eecc78a95ab1cc24c91d62908b25bb6e7389ab6aaeab2d1fe9c698eb6c0"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/carbench-transolver-drivaernetplusplus-v1",
@@ -2344,7 +2333,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/carbench-transolver-drivaernetplusplus-v1.json",
-      "sha256": "3bcedf7d0fe469fdfd1f498e474606c15fac3d65088a9405d746f3c735947b7b"
+      "sha256": "1940f228138f09391bd41c0eccbdd30e0888cadb9827075911ddd14e861c6203"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/carbench-transolver-large-drivaernetplusplus-v1",
@@ -2355,7 +2344,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/carbench-transolver-large-drivaernetplusplus-v1.json",
-      "sha256": "f880088e40f7005fa80c8aa9a33ada83bfc965f80c1d854b9a5056131a3c6bf8"
+      "sha256": "b590629d4c11b6ffed39bdd03ed4d6e04d2a575ce387fcafd904b1fa50e86a77"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/carbench-transolver-plus-drivaernetplusplus-v1",
@@ -2366,7 +2355,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/carbench-transolver-plus-drivaernetplusplus-v1.json",
-      "sha256": "0d35733d1f85cf2b40a8ef472da5b28ecb0f7fcbe04902c5ecd4dad595f364a5"
+      "sha256": "ff241b5cb19a6e0876b26376e3bc9cbda3c90b1e9c1ee860b5831e884e696074"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/carbench-tripnet-drivaernetplusplus-v1",
@@ -2377,7 +2366,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/carbench-tripnet-drivaernetplusplus-v1.json",
-      "sha256": "d3509c672477d4aada002e304decb4a8f0c97d981f9894772f6aeb6ff48d6666"
+      "sha256": "70370868f488d642d21e91b73f0dee5580c6491d9dd2cafc7210de19d92ed4ad"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/fluidflow-p8-h128-d12-tta4-v1",
@@ -2388,7 +2377,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/fluidflow-p8-h128-d12-tta4-v1.json",
-      "sha256": "1a38a522406a1ec14e9df15263cfdef1c35fadb8a16a3e95659149bb129ea2b6"
+      "sha256": "091f8e5ba275b87210a8747f8ff9641bf4c89e53ae70e093f5657425cc984410"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/drivaernetplusplus/official_test/ras-drivaernetplusplus-v1",
@@ -2399,7 +2388,7 @@
       "split_id": "official_test",
       "eligible": false,
       "file": "leaderboard/claims/drivaernetplusplus/official_test/ras-drivaernetplusplus-v1.json",
-      "sha256": "1d7fd093f98aa755b990abe558da013abf79805555c0df555014c497434dcc71"
+      "sha256": "8560fa91d498b1fd5930c0d820aed5a31149f799e97bf05afac8f732982e2df1"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/full/physicsnemo-geotransolver-windsorml-full-v1",
@@ -2410,7 +2399,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/full/physicsnemo-geotransolver-windsorml-full-v1.json",
-      "sha256": "bca3ea254def32e6ea96f3be311d631cba3f1376f473d043fe0c0325289bcb39"
+      "sha256": "114e449e794dcd21339349545041aaf8112517a9bffd8581d2b342ab3124af2e"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/full/physicsnemo-globe-windsorml-full-v1",
@@ -2421,7 +2410,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/full/physicsnemo-globe-windsorml-full-v1.json",
-      "sha256": "5f17eb447d819dbd242c0d7f015fb10bd6b62354734e10d71871b1010f017091"
+      "sha256": "dec7ece7404c8775e3a26a4b096a58441703ea39025a1cd21cb4276cca801a49"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/full/physicsnemo-isla-potential-flow-hybrid-windsorml-full-v1",
@@ -2432,7 +2421,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/full/physicsnemo-isla-potential-flow-hybrid-windsorml-full-v1.json",
-      "sha256": "c90535ad70824db985ef79e10253f14cb94508ca0e08aad405c03117be835f15"
+      "sha256": "8047153b86a8f5be1af8b3e85ff8b1eef7ac7edca821b7b777ea9951be78cee5"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/full/physicsnemo-isla-windsorml-full-v1",
@@ -2443,7 +2432,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/full/physicsnemo-isla-windsorml-full-v1.json",
-      "sha256": "4906a4405012d8b498baf06753e5820000cde98eb1ce0dc3c8e8c292c3cc2fbe"
+      "sha256": "f1b9328fa35edfad5c36dbfc50a6d9002a4433404b712aac55ffd3b9e79a2e15"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/full/physicsnemo-transolver-windsorml-full-v1",
@@ -2454,7 +2443,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/full/physicsnemo-transolver-windsorml-full-v1.json",
-      "sha256": "1bad87e2f6654945e09d8f08f86b5aa8fb63a17f1ad8565db4ff6b5ad1c1f807"
+      "sha256": "0cd1d64e3d250cd4f7418ddaf013c709ae909f719a094bccd354ca68fb561d44"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/full/stochos-dimgp-windsorml-full-v1",
@@ -2465,7 +2454,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/full/stochos-dimgp-windsorml-full-v1.json",
-      "sha256": "17354266678af50f9b9703f436e08be3e28f3713f07d7bfadf7d9e0db4eef5ae"
+      "sha256": "6d7ef2bd819168678c009ff2acd71541a2255a43f035ce0e4a0fbe6d43803b9c"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/full/stochos-graph-windsorml-full-v1",
@@ -2476,7 +2465,7 @@
       "split_id": "full",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/full/stochos-graph-windsorml-full-v1.json",
-      "sha256": "9029d0ea02dbc54ede3c4532842d7c1a5f8f71528994509f12724705c7267e6e"
+      "sha256": "cda7d39bd48213c1ce2ab080134633ce743e97cf646cc0afbceba31f5f928d1d"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/geometry/physicsnemo-geotransolver-windsorml-geometry-v1",
@@ -2487,7 +2476,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/geometry/physicsnemo-geotransolver-windsorml-geometry-v1.json",
-      "sha256": "cc99fb58b4f85702ac93b8d62f032697ef13301f42ecb952e286f07e23989c79"
+      "sha256": "84165915756bb49a77c8f3f1670d55e8c5576b5b749242daa5b8b7d126e3eb4f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/geometry/physicsnemo-globe-windsorml-geometry-v1",
@@ -2498,7 +2487,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/geometry/physicsnemo-globe-windsorml-geometry-v1.json",
-      "sha256": "8b5cb937a47704bf4b65428f5929a68a41c39f5d8cbf6ca3cbc30d164ce59320"
+      "sha256": "1c39bfe59e27d1d234bb4a5ad724db02ebbc7fd9fb492a0f70b0fbb1d64ba068"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/geometry/physicsnemo-isla-potential-flow-hybrid-windsorml-geometry-v1",
@@ -2509,7 +2498,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/geometry/physicsnemo-isla-potential-flow-hybrid-windsorml-geometry-v1.json",
-      "sha256": "0d32375d40e49a01c30e374cfcfa5e7feb6153024ceaa1e5988a99cb40583d75"
+      "sha256": "0f4d0211c4b9e49d70b15a5ac56d4bc0970b42fab593e5cc85768851a88904fd"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/geometry/physicsnemo-isla-windsorml-geometry-v1",
@@ -2520,7 +2509,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/geometry/physicsnemo-isla-windsorml-geometry-v1.json",
-      "sha256": "cde275d18423bb4102cca39caf8e869b3f093cbd13a88fd12bf38ddf2084fe2a"
+      "sha256": "dd3b57504c472f1e85d22fe7553fd1d94f493f1f9f9dc8622ce245614b51aea9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/geometry/physicsnemo-transolver-windsorml-geometry-v1",
@@ -2531,7 +2520,7 @@
       "split_id": "geometry",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/geometry/physicsnemo-transolver-windsorml-geometry-v1.json",
-      "sha256": "91c28a03395c9316d0d17bb417f19c90c0a33bd8c86f38f4776d62a12ec012e9"
+      "sha256": "a1da6e8b306a850e9d3c34ab14a1a2034c3012346531c4f3b59660a8dcf5e115"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/high_drag/physicsnemo-geotransolver-windsorml-high-drag-v1",
@@ -2542,7 +2531,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/high_drag/physicsnemo-geotransolver-windsorml-high-drag-v1.json",
-      "sha256": "9b181954e510f22fb48acf83a644c4867d463ea38b4089501333d096ae816e23"
+      "sha256": "909f44f5845bf8c95dd6dce7215c2ec59c126f4c520832ac201fd4d93105a161"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/high_drag/physicsnemo-globe-windsorml-high-drag-v1",
@@ -2553,7 +2542,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/high_drag/physicsnemo-globe-windsorml-high-drag-v1.json",
-      "sha256": "3e393fdd2c59f5943744da85f825fe7f6b858b3fea98474434b10badcfb16905"
+      "sha256": "fe624d87e14bb35e9bd6600fc748b1acd71bbe1dd2c64c1e2eeaafe617625091"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/high_drag/physicsnemo-isla-potential-flow-hybrid-windsorml-high-drag-v1",
@@ -2564,7 +2553,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/high_drag/physicsnemo-isla-potential-flow-hybrid-windsorml-high-drag-v1.json",
-      "sha256": "ef22860a4763da1826514b4b8ef6983007a64eac13e9172c69ec0e4a23a50ee4"
+      "sha256": "5b81a4f840c3f46c25a88df42b05497dd818c986c555f250f328dec3c74be7de"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/high_drag/physicsnemo-isla-windsorml-high-drag-v1",
@@ -2575,7 +2564,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/high_drag/physicsnemo-isla-windsorml-high-drag-v1.json",
-      "sha256": "b38b756456d9ac28c0c6cab4fdf56f42bf5aa185570526d2ff8e5a8d25de3da0"
+      "sha256": "cf2da00bae50d57d51a487aee090da1a86b028fc1a1ce079b8f17de2ab95c526"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/high_drag/physicsnemo-transolver-windsorml-high-drag-v1",
@@ -2586,7 +2575,7 @@
       "split_id": "high_drag",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/high_drag/physicsnemo-transolver-windsorml-high-drag-v1.json",
-      "sha256": "900d3bb56069be84d00a2d09eb0a0e1db8fcd158478f31f4ce27f60fe71a88e3"
+      "sha256": "e9dbeb984f0089ea8125c1c95229e0b5422d6ba435317d99a5dd251334db5cdf"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/image_wake/physicsnemo-geotransolver-windsorml-image-wake-v1",
@@ -2597,7 +2586,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/image_wake/physicsnemo-geotransolver-windsorml-image-wake-v1.json",
-      "sha256": "6469076e189535db158d84b582b969df337e548bca8992ddec37bcd48899f37f"
+      "sha256": "797b108a5f835609f8be65e44ad5a9f1ac3632ebf0b5524ce8ebf1b7b5353aa7"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/image_wake/physicsnemo-globe-windsorml-image-wake-v1",
@@ -2608,7 +2597,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/image_wake/physicsnemo-globe-windsorml-image-wake-v1.json",
-      "sha256": "09a2f79a8e1753d4bd0a7e232e797e865b20186c5e4e1067f4ad4ec0177578de"
+      "sha256": "402363ed2ddffa904e705947c9c40309d457815c429bee6f32c992fb78567ba9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/image_wake/physicsnemo-isla-potential-flow-hybrid-windsorml-image-wake-v1",
@@ -2619,7 +2608,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/image_wake/physicsnemo-isla-potential-flow-hybrid-windsorml-image-wake-v1.json",
-      "sha256": "2598c9f2b94036f7f697b8ca3127667c1c4fee5b897b96b77b2418bf3faae31c"
+      "sha256": "7f31d72d9f704c21010377a8c922da1c74e4a4d4f56bec5341ca11e250068602"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/image_wake/physicsnemo-isla-windsorml-image-wake-v1",
@@ -2630,7 +2619,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/image_wake/physicsnemo-isla-windsorml-image-wake-v1.json",
-      "sha256": "ff83588b7bbc1b11216748bbf62a4c8bb68ed17e95809ad3e5fe5d9b4b853879"
+      "sha256": "5cf3656843cdc9cc5f02fcb306fcdffc9b0cb4c1d594d40311d91431c1aaeb2a"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/image_wake/physicsnemo-transolver-windsorml-image-wake-v1",
@@ -2641,7 +2630,7 @@
       "split_id": "image_wake",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/image_wake/physicsnemo-transolver-windsorml-image-wake-v1.json",
-      "sha256": "2257cf8fdcc4c5dd7003b7ca177cff149b26ea196fab178f30474f90830e0735"
+      "sha256": "49ff60411ad37e0dc9c22e7e3d0a4a4e666ca8387d8238f0959c5094cf169030"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/low_drag/physicsnemo-geotransolver-windsorml-low-drag-v1",
@@ -2652,7 +2641,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/low_drag/physicsnemo-geotransolver-windsorml-low-drag-v1.json",
-      "sha256": "ea10673cc498d873d212513540bad6a6282a43eccbdded27a2fc7c8b33dd11b4"
+      "sha256": "bd4ee0715d84a8fdfcb3090c2b649a132aa4841e03b4d47875606e908b59366e"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/low_drag/physicsnemo-globe-windsorml-low-drag-v1",
@@ -2663,7 +2652,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/low_drag/physicsnemo-globe-windsorml-low-drag-v1.json",
-      "sha256": "25f3d045fd4d55681a6f4ff1e39c29f2c57a4cde4872b68ba35a362ec0f40aff"
+      "sha256": "b9a3b545d48e973ff77592fa10929d59c65173b968227070d9df47debfe14d45"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/low_drag/physicsnemo-isla-potential-flow-hybrid-windsorml-low-drag-v1",
@@ -2674,7 +2663,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/low_drag/physicsnemo-isla-potential-flow-hybrid-windsorml-low-drag-v1.json",
-      "sha256": "4a8959837d4f6ac3f91b95aa3846bb89f7dc2c4e00e79ea0cce0981dc0700b0b"
+      "sha256": "6bac8aaf8128adafb4afc75982f6871fce749302aedc8072674605304f789b36"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/low_drag/physicsnemo-isla-windsorml-low-drag-v1",
@@ -2685,7 +2674,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/low_drag/physicsnemo-isla-windsorml-low-drag-v1.json",
-      "sha256": "fcde937d8e60a6ca06d85510d50d51628213d17e680c64f5dd1a07121a97e460"
+      "sha256": "a50eb8769e1511490cacfa83d24e5f8484b0ef8d1e6e9179da782f2e857a834b"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/low_drag/physicsnemo-transolver-windsorml-low-drag-v1",
@@ -2696,7 +2685,7 @@
       "split_id": "low_drag",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/low_drag/physicsnemo-transolver-windsorml-low-drag-v1.json",
-      "sha256": "00a6d4455b304541040c08e3a5c6d049cddc1c6e9c282d61e0d3b797dd496356"
+      "sha256": "83402062f7cee2735091b8e85aa6e8c6a051659ac75336b4ee24050817683070"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/medium/physicsnemo-geotransolver-windsorml-medium-v1",
@@ -2707,7 +2696,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/medium/physicsnemo-geotransolver-windsorml-medium-v1.json",
-      "sha256": "fb116e6606e9708300ffe602aa80333bba113bff2c5563723a41f26be398cbc8"
+      "sha256": "27b2b9967b675a0871f9f836e4cd1c8971e6e543e84338330e065d443a5ba93e"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/medium/physicsnemo-globe-windsorml-medium-v1",
@@ -2718,7 +2707,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/medium/physicsnemo-globe-windsorml-medium-v1.json",
-      "sha256": "2cf4a7e7717d9efc3096d882187afd628f9f48332c278290f567ea4b46cc2439"
+      "sha256": "b5296a3477170b8277b77cc1dd9bdfee22330c38fecb6fe6e222779a42b2388f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/medium/physicsnemo-isla-potential-flow-hybrid-windsorml-medium-v1",
@@ -2729,7 +2718,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/medium/physicsnemo-isla-potential-flow-hybrid-windsorml-medium-v1.json",
-      "sha256": "585929e830321e006ad61f3309855ccb3b902ee6d52cdcaf0e2a485f1bdeae87"
+      "sha256": "c3fdac783202c6931d5d0773e403d3021056afdfc689cdc4318172d79e4567cb"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/medium/physicsnemo-isla-windsorml-medium-v1",
@@ -2740,7 +2729,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/medium/physicsnemo-isla-windsorml-medium-v1.json",
-      "sha256": "b1274f082d73cbca8c841293149fa66b93d45879e36562a88755831407f709b3"
+      "sha256": "d265b71b7f0817f94f229f76343c64c9dfb52651407218692fd84068fa8267a7"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/medium/physicsnemo-transolver-windsorml-medium-v1",
@@ -2751,7 +2740,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/medium/physicsnemo-transolver-windsorml-medium-v1.json",
-      "sha256": "11fd125c260429a4388dda6ff2b9cd09ceeb72c4ce970392963f7b5e25e91643"
+      "sha256": "4b3866e87ee25fbfed40fa8558920815d0f0e79a7f5b2354bd09cd4811d5ba1d"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/medium/stochos-dimgp-windsorml-medium-v1",
@@ -2762,7 +2751,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/medium/stochos-dimgp-windsorml-medium-v1.json",
-      "sha256": "7621527950aa244db67a4971624be7b863ffd1b12f1e5a41865247468cc8c881"
+      "sha256": "2a0fda1fd206bf1e2810655e3b44aff0a0fa4f7029f73b27b8eaff042aa5ebf0"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/medium/stochos-graph-windsorml-medium-v1",
@@ -2773,7 +2762,7 @@
       "split_id": "medium",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/medium/stochos-graph-windsorml-medium-v1.json",
-      "sha256": "953e16bbc15b26a0955e94a1c325b964b92a3b85a2dd8abcb6d9102f4b48df99"
+      "sha256": "622743fbcb6912287df82e653cf03473316d77dd3f78266478270d5a205e6c1d"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/scarce/physicsnemo-geotransolver-windsorml-scarce-v1",
@@ -2784,7 +2773,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/scarce/physicsnemo-geotransolver-windsorml-scarce-v1.json",
-      "sha256": "94e59bd31b3661180b9feace5c659b0ecb2404e00aa1e7df68c8621b41996030"
+      "sha256": "8413b18e95b091a04e522d47e3f82936481d76c32b273f1bac88512fb1ca73c4"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/scarce/physicsnemo-globe-windsorml-scarce-v1",
@@ -2795,7 +2784,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/scarce/physicsnemo-globe-windsorml-scarce-v1.json",
-      "sha256": "e365dcebfae744a85767242e60525620016767d9a77ab146169f81e7f60c6fe2"
+      "sha256": "8647c91d4234f5b80c9e9920cb10e8219ab2d3d61f4fe7213e7aca882dbd8c80"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/scarce/physicsnemo-isla-potential-flow-hybrid-windsorml-scarce-v1",
@@ -2806,7 +2795,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/scarce/physicsnemo-isla-potential-flow-hybrid-windsorml-scarce-v1.json",
-      "sha256": "1fe62ec04e88ca174fad01fc448fc57489a69931a4319e3760b14648a1328f5f"
+      "sha256": "7e871956721c1d8a03f366d8aeea0bf8a9d914c12575c47012c07bf5aed6e74d"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/scarce/physicsnemo-isla-windsorml-scarce-v1",
@@ -2817,7 +2806,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/scarce/physicsnemo-isla-windsorml-scarce-v1.json",
-      "sha256": "844c9113782a28c120f5b50e499dba5aead3da7161341d1e7491886ca8b95481"
+      "sha256": "22933e4cd26cab46b5560887536368810e3d343cd601eb3a6a44049c53240b9b"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/scarce/physicsnemo-transolver-windsorml-scarce-v1",
@@ -2828,7 +2817,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/scarce/physicsnemo-transolver-windsorml-scarce-v1.json",
-      "sha256": "bc7c0f6d544cd576fae6189b39ef71b5f2767c5e37c6ddf21473d2c4019f4c65"
+      "sha256": "4e7f17b7663d7e2ea75569230558fddfbdd77a4400a30b495c45859ec6dfe794"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/scarce/stochos-dimgp-windsorml-scarce-v1",
@@ -2839,7 +2828,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/scarce/stochos-dimgp-windsorml-scarce-v1.json",
-      "sha256": "3a127d4db47391ba2903b57ff8251a92534323640b5c8efdc280b9728384d327"
+      "sha256": "d00c8d538e3a1b75dfe315cd7a0673913549ca4bea99d3617115cfb5aa559b4d"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/scarce/stochos-graph-windsorml-scarce-v1",
@@ -2850,7 +2839,7 @@
       "split_id": "scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/scarce/stochos-graph-windsorml-scarce-v1.json",
-      "sha256": "e7e5d24dbe471a4429eb9c034069fb1828de3ab9402e6b9c747b5ac1ace0bee2"
+      "sha256": "2fc80af085575c7bc8f1b52d527cbc011a7cb22672fe51a05a9ed581ad2e8647"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/super_scarce/physicsnemo-geotransolver-windsorml-super-scarce-v1",
@@ -2861,7 +2850,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/super_scarce/physicsnemo-geotransolver-windsorml-super-scarce-v1.json",
-      "sha256": "d04d45dc79d6964029abe31dcafbb0fe38ea90dc93ae4b51121322675910b284"
+      "sha256": "8d567d7c9a5632d05236a92b1bcbe389a92206792f62fb5d65bd0dfbdd9a49ad"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/super_scarce/physicsnemo-globe-windsorml-super-scarce-v1",
@@ -2872,7 +2861,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/super_scarce/physicsnemo-globe-windsorml-super-scarce-v1.json",
-      "sha256": "0aa43565e3d01c3f55e06cff29a4cd6d1c01982a0733f2355182afd1161cc84c"
+      "sha256": "7051b653a68dd0a2b9a8102178f9ab2c340ee7f35165443bd76ccd55525acb49"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/super_scarce/physicsnemo-isla-potential-flow-hybrid-windsorml-super-scarce-v1",
@@ -2883,7 +2872,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/super_scarce/physicsnemo-isla-potential-flow-hybrid-windsorml-super-scarce-v1.json",
-      "sha256": "81ae981e0777aada3668178a5196d32cb380baa041dc008e0cf1844df91a1812"
+      "sha256": "8acdf63a80599e604eaa7a90f173c23dc5ba9cbfc10712b80bbce058ad189851"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/super_scarce/physicsnemo-isla-windsorml-super-scarce-v1",
@@ -2894,7 +2883,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/super_scarce/physicsnemo-isla-windsorml-super-scarce-v1.json",
-      "sha256": "d0d126729f53b0816eaaf9f76aa54750ec2ef7f53e7f8ce17997380b2d15838a"
+      "sha256": "d7ce8dadd878710eaef9dc93e59878ecf8015c16bb92cd1a1ab57d84ce8f313f"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/super_scarce/physicsnemo-transolver-windsorml-super-scarce-v1",
@@ -2905,7 +2894,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/super_scarce/physicsnemo-transolver-windsorml-super-scarce-v1.json",
-      "sha256": "436d741a123c8157d8903a101db88dc3630c4948fb4c96dfcbe50dffdb19d7db"
+      "sha256": "89d85fea8797bbcda246e20f360e4c981341fb4b0525363b2787e7ddfee440a4"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/super_scarce/stochos-dimgp-windsorml-super-scarce-v1",
@@ -2916,7 +2905,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/super_scarce/stochos-dimgp-windsorml-super-scarce-v1.json",
-      "sha256": "425358cc3222ea97b64ebda1f00e3eb8398c48bb9f17eda69053a6bc8b8063a1"
+      "sha256": "79368b2a34540540bdfea08a8737f504742dc3b53200c87ba331de53b3442dc9"
     },
     {
       "claim_id": "fluidsbench-dec2026-rehearsal-hytxgczv/windsorml/super_scarce/stochos-graph-windsorml-super-scarce-v1",
@@ -2927,7 +2916,7 @@
       "split_id": "super_scarce",
       "eligible": false,
       "file": "leaderboard/claims/windsorml/super_scarce/stochos-graph-windsorml-super-scarce-v1.json",
-      "sha256": "5a73c9489589d29988db345bb3417605850086f9960a3a411cadd0fd4b55fecf"
+      "sha256": "97189a038ceb66fd6d9895078d81538670dcc736c6ac51383d9e23bc3e72b591"
     }
   ]
 }
