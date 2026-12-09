@@ -79,7 +79,16 @@ def validate(root: Path, phase: str, committee_review: bool = False, dev_intake:
     errors = validate_coming_soon(root)
     index = (root / "index.html").read_text()
     preview_path = root / PUBLIC_PREVIEW
-    if preview_path.exists():
+    if phase == "live":
+        if not preview_path.is_file():
+            errors.append("live site must redirect old leaderboard preview links")
+        else:
+            redirect = preview_path.read_text()
+            if any(marker not in redirect for marker in (
+                'id="leaderboard-preview-redirect"', "window.location.replace", "window.location.search", "window.location.hash"
+            )):
+                errors.append("leaderboard preview redirect must retain the query and fragment")
+    elif preview_path.exists():
         preview = preview_path.read_text()
         errors.extend(validate_native_profile_bindings(preview))
         binding = json.loads((SOURCE / "_data/leaderboard_preview.json").read_text())

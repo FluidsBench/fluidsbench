@@ -88,7 +88,7 @@ compact_masthead: true
     <h3>Evaluate and submit</h3>
     <p>
       Follow the
-      <a href="{{ site.submission_repository_url }}/blob/{{ site.submission_source_ref }}/benchmark-specs/windsorml/QUICKSTART.md">WindsorML resumable participant quickstart</a>.
+      <a href="{{ site.submission_repository_url }}/blob/{{ site.launch.participant_guide_ref | default: site.submission_source_ref }}/benchmark-specs/windsorml/QUICKSTART.md">WindsorML resumable participant quickstart</a>.
       The commands verify the pinned data, package all 16 fixed and relative profiles per case,
       and validate the complete result. Follow the <a href="{{ '/run/' | relative_url }}#windsorml">submission instructions</a> to propose the generated directory for review.
     </p>
