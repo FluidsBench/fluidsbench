@@ -1,0 +1,24 @@
+---
+layout: none
+permalink: /leaderboard-preview/
+title: Leaderboard
+nav: false
+sitemap: false
+live_only: true
+exclude_from_release: true
+---
+
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="{{ '/' | absolute_url }}" />
+    <title>FluidsBench leaderboard</title>
+    <script>
+      window.location.replace({{ '/' | relative_url | jsonify }} + window.location.search + window.location.hash);
+    </script>
+  </head>
+  <body>
+    <p><a id="leaderboard-preview-redirect" href="{{ '/' | relative_url }}">Go to the FluidsBench leaderboard</a></p>
+  </body>
+</html>

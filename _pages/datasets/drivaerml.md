@@ -139,7 +139,7 @@ compact_masthead: true
     <h3>Evaluate and submit</h3>
     <p>
       Follow the
-      <a href="{{ site.submission_repository_url }}/blob/{{ site.submission_source_ref }}/benchmark-specs/drivaerml/QUICKSTART.md">DrivAerML resumable participant quickstart</a>.
+      <a href="{{ site.submission_repository_url }}/blob/{{ site.launch.participant_guide_ref | default: site.submission_source_ref }}/benchmark-specs/drivaerml/QUICKSTART.md">DrivAerML resumable participant quickstart</a>.
       The commands extract fixed and relative profiles from native predictions, compute the complete score set,
       verify checkpoint bytes, and validate the full selected split. Full-field packages contain 40 profile series per case;
       surface-only packages contain eight Cp series and retain the overall-score ceiling of 60.
