@@ -880,14 +880,14 @@
       "provider": "huggingface",
       "repository_id": "andreacenzato/Ground-Wing",
       "url": "https://huggingface.co/datasets/andreacenzato/Ground-Wing",
-      "revision": "d638fc510531cc1ae56c9adb99788b2dbbdbae01",
-      "revision_short": "d638fc5",
-      "revision_url": "https://huggingface.co/datasets/andreacenzato/Ground-Wing/tree/d638fc510531cc1ae56c9adb99788b2dbbdbae01",
-      "checked_on": "2026-11-23",
-      "release": "Hugging Face revision d638fc5",
+      "revision": "f47db91ed778f223d2095ac262fb7b094d3441d4",
+      "revision_short": "f47db91",
+      "revision_url": "https://huggingface.co/datasets/andreacenzato/Ground-Wing/tree/f47db91ed778f223d2095ac262fb7b094d3441d4",
+      "checked_on": "2026-12-11",
+      "release": "Hugging Face revision f47db91",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "availability": "770 cases from 194 geometries at four ride heights; surface meshes of about 1.2M cells and volume meshes of about 28M cells per case",
+      "availability": "770 cases from 194 geometries at four ride heights; surface meshes of about 0.8–1.4M polygons and volume meshes of about 30–38M points per case",
       "contents": "Per-case STL geometry, surface VTP files with cell-centred Cp, total-pressure coefficient CpT and wall shear stress, volume VTU files with Cp, CpT and velocity, and a run_db.csv table of geometric parameters and integrated force coefficients.",
       "image": {
         "path": "/assets/img/datasets/ground-wing-flow.png",
@@ -939,7 +939,7 @@
       ],
       "operating_conditions": "Every case uses a 50 m/s freestream parallel to the centerline chord over a moving ground belt, solved with incompressible RANS and the realizable k-ε model in STAR-CCM+.",
       "sampling": "A Sobol sequence fills the five-dimensional continuous space, infeasible wings are filtered out, and a sensitivity-weighted selection balanced against coverage yields 194 geometries, each simulated at four ride heights.",
-      "coverage": "Three published splits separate a geometry-stratified benchmark, a drag-outlier extrapolation regime and unseen interpolated airfoil profiles. FluidsBench binds prototype case IDs only; public submissions remain closed.",
+      "coverage": "Three published splits separate a geometry-stratified benchmark, a drag-outlier extrapolation regime and unseen interpolated airfoil profiles. FluidsBench binds the published case lists of all three splits; public submissions remain closed.",
       "source_url": "https://arxiv.org/abs/2611.04571",
       "source_label": "Ground-Wing paper and geometry-parameter table"
     },
@@ -947,16 +947,16 @@
       "status": "owner_review_required",
       "status_label": "Coming soon",
       "submissions_open": false,
-      "source_pin": "andreacenzato/Ground-Wing @ d638fc5",
-      "summary": "Coming soon. The candidate contract scores cell-centred surface Cp and wall shear stress with area-weighted relative L2, plus integrated lift and drag coefficient errors, on the stratified, drag-outlier and interpolated splits. Case IDs and profile curves are prototypes until the scoring support is published and approved.",
+      "source_pin": "andreacenzato/Ground-Wing @ f47db91",
+      "summary": "Coming soon. The candidate contract scores native surface Cp and wall shear with area-weighted relative L2, volume velocity and Cp on the points of the training box, lift, drag and pitching-moment R² integrated from the predicted surface, and 158 native profile series per case, on the stratified, drag-outlier and interpolated splits. The caps and weights wait for owner review.",
       "split_ids": ["stratified", "drag_outlier", "interpolated"],
-      "case_id_status": "prototype_generated",
-      "contract_digest": "5016ad918f5395cc64e378d736a3de069b5ff3d6bd349180f922aa1228b148ed"
+      "case_id_status": "official",
+      "contract_digest": "f4573523c0fa5a194fd5ec6a67d0bff29714836bead2f77b50b3a754e3c7e6bf"
     },
     "visual": {
       "inputs": "Wing geometry + ride height",
-      "support": "Native surface cells",
-      "metrics": "Area-weighted surface errors; lift and drag coefficient errors"
+      "support": "Native surface polygons and volume points",
+      "metrics": "Field relative L2; lift, drag and pitching-moment R²; Cp cut and velocity profile R²"
     }
   }
 }

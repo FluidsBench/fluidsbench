@@ -147,6 +147,10 @@
     font-weight: 800;
     font-size: 17px;
   }
+  // Dense guides (for example 39 span stations) label only the selected or hovered station.
+  .location-dense .location-station:not(.is-selected):not(:hover):not(:focus-visible) .location-station-label {
+    display: none;
+  }
   .location-station:focus-visible .location-station-label {
     text-decoration: underline;
   }

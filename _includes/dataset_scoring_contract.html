@@ -94,6 +94,27 @@
             <td>Every cell carrying those velocity components and pressure</td>
             <td>Equal native cell only; the scoring contract does not use cell-volume weights</td>
           </tr>
+          {% when "ground-wing" %}
+          <tr>
+            <td>Three-dimensional wing and endplate boundary</td>
+            <td>
+              <code>runs/&lt;case-id&gt;/boundary_&lt;tag&gt;.vtp</code>; <code>MeanPressureCoefficient</code> and
+              <code>MeanWallShearStress</code> in VTK <code>CellData</code>; matching polygon areas are in
+              <code>boundary_cell_area_&lt;tag&gt;.npy</code> of the scoring support
+            </td>
+            <td>Every polygon of the raw VTP, in raw cell order</td>
+            <td>Area-weighted primary; unweighted polygon (each polygon counts equally) report-only</td>
+          </tr>
+          <tr>
+            <td>Three-dimensional flow volume inside the training box</td>
+            <td>
+              <code>runs/&lt;case-id&gt;/volume_&lt;tag&gt;.vtu</code>; <code>MeanPressureCoefficient</code> and
+              <code>DimensionlessMeanVelocity</code> in VTK <code>PointData</code>; the box mask is
+              <code>volume_box_point_mask_&lt;tag&gt;.npy</code> of the scoring support
+            </td>
+            <td>Every raw point inside x = −2.66 … 7.4571 m, y = −1.5 … 1.5 m, z = −0.001 … 3.0 m, in raw point order</td>
+            <td>Unweighted point (each point counts equally) only</td>
+          </tr>
           {% when "hiliftaeroml" %}
           <tr>
             <td>Three-dimensional aircraft boundary</td>
@@ -221,6 +242,15 @@
       <li>
         Preserve the raw native point order for surface fields and cell order for volume fields. Predict the raw published
         <code>pressureavg</code> values without a new offset or density scaling; its physical units and reference remain under audit.
+      </li>
+      {% elsif include.slug == "ground-wing" %}
+      <li>
+        Ground-Wing uses the area of each native polygon for the primary surface relative L2. The volume fields are point data, and each raw point
+        inside the training box counts equally. A polygon with an area of exactly 0 has weight 0, but it still needs a finite prediction.
+      </li>
+      <li>
+        Keep the raw polygon order for the surface and the raw point order for the volume. Row k of the volume prediction is the k-th raw point
+        inside the box. For a vector field, use the componentwise difference, not the difference of the magnitudes.
       </li>
       {% elsif include.slug == "hiliftaeroml" %}
       <li>

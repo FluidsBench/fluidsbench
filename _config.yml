@@ -21,7 +21,7 @@ leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-
 leaderboard_manifest_sha256: 4498574ec90dfb51184c88018b274cce6298a7b6b153e0b45897265e2ead2eee
 # Participant documentation and contracts are pinned to the official release artifact.
 submission_target_branch: main
-submission_source_ref: 4d9ad4c2b85614b2623a663bb229e69ddd6c393f
+submission_source_ref: cfb7f4e294bbaef030620fe4763786e1326c77bd
 # Public community invite: no expiry or use limit; opens the start-here channel.
 community_discord_url: "https://discord.gg/zVZsXAeVKp"
 leaderboard_preview_enabled: false

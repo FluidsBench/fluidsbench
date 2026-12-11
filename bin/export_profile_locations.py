@@ -7,6 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_REF = "9bb9b1b8a8229bbd333df24a8be7b94219a8b98f"
+# Ground-Wing is defined only in a later submission commit.
+GROUND_WING_SOURCE_REF = "cfb7f4e294bbaef030620fe4763786e1326c77bd"
+GROUND_WING_TRUTH = ROOT / "assets/data/profile-ground-truth/datasets/ground-wing/native-v1/cases"
 
 
 def build(source):
@@ -14,9 +17,9 @@ def build(source):
         raw = (source / relative).read_bytes()
         return json.loads(raw), {"file": relative, "sha256": hashlib.sha256(raw).hexdigest()}
 
-    def envelope(dataset):
+    def envelope(dataset, source_ref=SOURCE_REF):
         return {"schema": "fluidsbench-profile-location-guide-v1", "dataset_id": dataset,
-                "source_repository": "FluidsBench/fluidsbench-submission", "source_ref": SOURCE_REF}
+                "source_repository": "FluidsBench/fluidsbench-submission", "source_ref": source_ref}
 
     ahmed = envelope("ahmedml")
     ahmed["definition"], ahmed["source"] = read("benchmark-specs/ahmedml/profile-definition-v1.json")
@@ -48,7 +51,47 @@ def build(source):
     hilift = envelope("hiliftaeroml")
     manifest, hilift["source"] = read("leaderboard/manifest.json")
     hilift["panels"] = next(d["diagnostic_panels"] for d in manifest["datasets"] if d["slug"] == "hiliftaeroml")
-    return {"ahmedml-v1.json": ahmed, "windsorml-v2.json": windsor, "hiliftaeroml-v1.json": hilift}
+    return {"ahmedml-v1.json": ahmed, "windsorml-v2.json": windsor, "hiliftaeroml-v1.json": hilift,
+            "ground-wing-v1.json": ground_wing(source, read, envelope)}
+
+
+def ground_wing(source, read, envelope):
+    """Per-case landmarks, taken from the plotted native truth so that both always agree."""
+    guide = envelope("ground-wing", GROUND_WING_SOURCE_REF)
+    guide["definition"], guide["source"] = read("benchmark-specs/ground-wing/profile-definition-v1.json")
+    index = json.loads((source / "benchmark-specs/ground-wing/proposal/case-support-index.json").read_text())
+    cases = {}
+    for path in sorted(GROUND_WING_TRUTH.glob("*.json")):
+        (case,) = json.loads(path.read_text())["cases"]
+        digest = index["cases"][case["case_id"]]["files"]["profile-support.json"]["sha256"]
+        if case["profile_support_sha256"] != digest:
+            raise ValueError(f"Ground-Wing location/truth binding mismatch for {case['case_id']}")
+        cases[case["case_id"]] = {
+            "profile_support_sha256": digest,
+            "ride_height_m": case["ride_height_m"],
+            "wake_height_m": case["wake_height_m"],
+            "endplate_te_x_m": case["endplate_te_x_m"],
+            "station_fields": ["y_m", "le_x_m", "le_z_m", "sp_x_m", "sp_z_m", "te_x_m", "te_z_m", "chord_m", "local_aoa_deg"],
+            "stations": [
+                [s["y_m"], s["le_m"][0], s["le_m"][2], s["sp_m"][0], s["sp_m"][2], s["te_m"][0], s["te_m"][2],
+                 s["chord_m"], s["local_aoa_deg"]]
+                for s in case["stations"]
+            ],
+        }
+    if set(cases) != set(index["cases"]):
+        raise ValueError("Ground-Wing location coverage differs from the 211-case native truth")
+    guide["cases"] = cases
+    return guide
+
+
+def encode(name, document):
+    if name.startswith("ground-wing"):
+        # 211 cases of landmark arrays: one line per case keeps the file small and readable.
+        head = {k: v for k, v in document.items() if k != "cases"}
+        body = ",\n".join(f"    {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))}"
+                           for k, v in document["cases"].items())
+        return json.dumps(head, indent=2, ensure_ascii=False)[:-2] + ',\n  "cases": {\n' + body + "\n  }\n}\n"
+    return json.dumps(document, indent=2, ensure_ascii=False) + "\n"
 
 
 def main():
@@ -58,7 +101,7 @@ def main():
     args = parser.parse_args()
     for name, document in build(args.submission_root).items():
         path = ROOT / "assets/data/profile-locations" / name
-        content = json.dumps(document, indent=2, ensure_ascii=False) + "\n"
+        content = encode(name, document)
         if args.check:
             if path.read_text() != content:
                 raise SystemExit(f"Location definitions differ: {path}")

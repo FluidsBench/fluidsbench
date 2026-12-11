@@ -10,8 +10,8 @@ launch:
   dev_intake: false
   # Use the shared Anywhere on Earth deadline and launch date in _data/launch.yml.
 # Pin the blank review feed; this preview does not publish submitted results.
-leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/58e798faccfa378e4ba5a5566cb91385f27209a5/
+leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/cfb7f4e294bbaef030620fe4763786e1326c77bd/
 # Intake documentation and availability retain their matching audited source pin.
-submission_source_ref: 58e798faccfa378e4ba5a5566cb91385f27209a5
+submission_source_ref: cfb7f4e294bbaef030620fe4763786e1326c77bd
 
 launch_empty_preview: true

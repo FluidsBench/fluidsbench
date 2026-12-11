@@ -360,9 +360,146 @@
     };
   }
 
+  function groundWingScene(bundle, selection) {
+    const geometry = bundle.cases?.[selection.caseId];
+    if (!geometry) return { unavailable: "Choose a supported test case to locate its profiles." };
+    if (selection.caseSupportSha256 && selection.caseSupportSha256 !== geometry.profile_support_sha256) {
+      return { unavailable: "The selected case uses different profile support. Its location guide is unavailable." };
+    }
+    const field = (row, name) => row[geometry.station_fields.indexOf(name)];
+    const sections = geometry.stations.map((row) => ({
+      y: field(row, "y_m"),
+      le: [field(row, "le_x_m"), field(row, "le_z_m")],
+      sp: [field(row, "sp_x_m"), field(row, "sp_z_m")],
+      te: [field(row, "te_x_m"), field(row, "te_z_m")],
+      chord: field(row, "chord_m"),
+      aoa: field(row, "local_aoa_deg"),
+    }));
+    const id = (y) => `y${y < 0 ? "m" : "p"}${String(Math.round(Math.abs(y) * 1000)).padStart(4, "0")}`;
+    const signed = (y) => (y > 0 ? "+" : "") + number(y, 3);
+    const xs = sections.flatMap((s) => [s.le[0], s.te[0]]);
+    const [xMin, xMax] = [Math.min(...xs), Math.max(...xs)];
+    const planTop = xMax + 0.25;
+    const wakeY = 1.0075;
+    const wakeX = geometry.endplate_te_x_m;
+    const wakeZ = geometry.wake_height_m;
+    const section = (s) => [s.le, s.te, s.sp, s.le];
+    const velocity = selection.quantity === "velocity";
+    const stations = [];
+    for (const s of sections) {
+      const station = id(s.y);
+      const facts = [detail("y (m)", signed(s.y)), detail("Chord (m)", number(s.chord, 4)), detail("Local AoA (°)", number(s.aoa, 3))];
+      if (!velocity) {
+        stations.push({
+          id: station,
+          label: `Cp cut · y = ${signed(s.y)} m`,
+          short: `y ${signed(s.y)}`,
+          color: colors.cp,
+          paths: { plan: [line([s.y, s.le[0]], [s.y, s.te[0]])], section: [section(s)] },
+          selectedOnlyViews: ["section"],
+          details: [
+            ...facts,
+            detail("LE x, z (m)", `${number(s.le[0], 4)}, ${number(s.le[1], 4)}`),
+            detail("Suction peak x, z (m)", `${number(s.sp[0], 4)}, ${number(s.sp[1], 4)}`),
+            detail("TE x, z (m)", `${number(s.te[0], 4)}, ${number(s.te[1], 4)}`),
+          ],
+        });
+        continue;
+      }
+      for (const [anchor, name, point] of [
+        ["le", "LE", s.le],
+        ["sp", "suction peak", s.sp],
+        ["te", "TE", s.te],
+      ]) {
+        stations.push({
+          id: `${station}_${anchor}`,
+          label: `Ground gap · y = ${signed(s.y)} m · at the ${name}`,
+          short: `${signed(s.y)} ${anchor.toUpperCase()}`,
+          color: colors.vertical,
+          paths: { plan: [[[s.y, point[0]]]], section: [line([point[0], 0], [point[0], point[1]])] },
+          selectedOnlyViews: ["section"],
+          sectionOf: s,
+          details: [...facts, detail("x (m)", number(point[0], 4)), detail("z (m)", pair(0, point[1]))],
+        });
+      }
+    }
+    if (velocity) {
+      for (const [suffix, sign] of [
+        ["m", -1],
+        ["p", 1],
+      ]) {
+        stations.push({
+          id: `wake_${suffix}`,
+          label: `Endplate wake · y = ${sign < 0 ? "−" : "+"}${number(wakeY, 4)} m`,
+          short: `Wake ${sign < 0 ? "−" : "+"}y`,
+          color: colors.lateral,
+          paths: { plan: [line([sign * wakeY, wakeX], [sign * wakeY, planTop])], section: [line([wakeX, wakeZ], [wakeX + 6, wakeZ])] },
+          selectedOnlyViews: ["section"],
+          wake: true,
+          details: [
+            detail("y (m)", `${sign < 0 ? "−" : "+"}${number(wakeY, 4)}`),
+            detail("z (m)", `${number(wakeZ, 4)} (tip TE height)`),
+            detail("x (m)", pair(wakeX, wakeX + 6)),
+          ],
+        });
+      }
+    }
+    const selected = stations.find((station) => station.id === selection.stationId);
+    const tip = sections[sections.length - 1];
+    const shown = selected?.sectionOf || sections.find((s) => id(s.y) === selected?.id) || tip;
+    const wake = Boolean(selected?.wake);
+    const sectionBounds = wake
+      ? [
+          [wakeX - 0.3, wakeX + 6.2],
+          [-0.03, wakeZ + 0.12],
+        ]
+      : [
+          [shown.le[0] - 0.12 * shown.chord, shown.te[0] + 0.12 * shown.chord],
+          [-0.02, Math.max(shown.le[1], shown.te[1]) + 0.05],
+        ];
+    const planform = [...sections.map((s) => [s.y, s.le[0]]), ...sections.map((s) => [s.y, s.te[0]]).reverse()];
+    return {
+      title: "Ground-Wing profile locations",
+      badge: "Per-case landmarks",
+      dense: true,
+      stations,
+      views: [
+        {
+          id: "plan",
+          title: "Plan view",
+          subtitle: "y–x · flow upward",
+          bounds: [
+            [-1.15, 1.15],
+            [xMin - 0.15, planTop],
+          ],
+          outlines: [planform],
+          xLabel: "y (m) → span",
+          yLabel: "x (m)",
+          xTicks: [-1, -0.5, 0, 0.5, 1],
+          yTicks: [Number(xMin.toFixed(2)), Number(xMax.toFixed(2))],
+        },
+        {
+          id: "section",
+          title: wake ? "Wake line" : `Section at y = ${signed(shown.y)} m`,
+          subtitle: "x–z · ground at z = 0",
+          bounds: sectionBounds,
+          outlines: [wake ? section(tip) : section(shown), line([sectionBounds[0][0], 0], [sectionBounds[0][1], 0])],
+          xLabel: "x (m) → downstream",
+          yLabel: "z (m)",
+          xTicks: wake ? [Number(wakeX.toFixed(2)), Number((wakeX + 6).toFixed(2))] : [Number(shown.le[0].toFixed(3)), Number(shown.te[0].toFixed(3))],
+          yTicks: [0, Number(geometry.ride_height_m.toFixed(3))],
+        },
+      ],
+      context: `${selection.caseId} · ride height = ${number(geometry.ride_height_m, 4)} m · ${sections.length} stations`,
+      note: velocity
+        ? "Line positions use this case’s own LE, suction-peak and TE landmarks. The section outline joins the three landmarks and is schematic; the chart uses the native CFD points that the evaluator scores."
+        : "Each cut is the exact plane section of this case’s native surface. The section outline joins the LE, suction-peak and TE landmarks and is schematic; the chart uses the native cell values that the evaluator scores.",
+    };
+  }
+
   function buildScene(definitions, selection) {
     if (definitions.dataset_id !== selection.datasetId) return { unavailable: "Location guide does not match this dataset." };
-    const builders = { ahmedml: ahmedScene, windsorml: windsorScene, hiliftaeroml: hiliftScene };
+    const builders = { ahmedml: ahmedScene, windsorml: windsorScene, hiliftaeroml: hiliftScene, "ground-wing": groundWingScene };
     const scene = builders[selection.datasetId]?.(definitions, selection);
     if (!scene || scene.unavailable) return scene || { unavailable: "Location guide unavailable for this dataset." };
     scene.stations = scene.stations.filter((station) => !selection.stationIds || selection.stationIds.includes(station.id));
@@ -449,7 +586,7 @@
     )}</h3><p>Select a location to display its profile below.</p></div><span class="location-badge">${escape(scene.badge)}</span></div>
       <p class="location-context">${escape(scene.context)}</p><div class="location-views${
         scene.views.length === 1 ? " location-single-view" : ""
-      }">${scene.views.map((view) => diagram(view, scene, prefix)).join("")}</div>
+      }${scene.dense ? " location-dense" : ""}">${scene.views.map((view) => diagram(view, scene, prefix)).join("")}</div>
       <div class="location-station-key" role="group" aria-label="Profile locations">${scene.stations
         .map(
           (station) =>
