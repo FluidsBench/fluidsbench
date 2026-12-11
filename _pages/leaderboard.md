@@ -25,15 +25,20 @@ chart:
       <h1>FluidsBench leaderboard{% if page.leaderboard_preview %} preview{% endif %}</h1>
       <p>Assess physics AI surrogate models across realistic fluid dynamics datasets</p>
     </div>
-    <div class="leaderboard-source-row">
-      <span id="submission-status" class="leaderboard-submit-status"></span>
-      <button
-        id="open-submission-repo"
-        class="leaderboard-submit-button"
-        type="button"
-        aria-describedby="submission-status"
-        disabled
-      >Submissions opening soon</button>
+    <div class="leaderboard-masthead-actions">
+      {% if site.launch.leaderboard_visible and site.release_snapshot != true and page.committee_review != true and page.leaderboard_preview != true %}
+      <a class="leaderboard-data-api-link" href="{{ '/data/' | relative_url }}">Data &amp; API <span aria-hidden="true">→</span></a>
+      {% endif %}
+      <div class="leaderboard-source-row">
+        <span id="submission-status" class="leaderboard-submit-status"></span>
+        <button
+          id="open-submission-repo"
+          class="leaderboard-submit-button"
+          type="button"
+          aria-describedby="submission-status"
+          disabled
+        >Submissions opening soon</button>
+      </div>
     </div>
   </header>
 
