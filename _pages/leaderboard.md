@@ -555,6 +555,7 @@ chart:
 <script defer src="{{ '/assets/js/profile-locations.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/drivaernetplusplus-profiles.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/airfrans-profiles.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/ground-wing-profiles.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/leaderboard.js' | relative_url | bust_file_cache }}"></script>
 
 {% else %}
