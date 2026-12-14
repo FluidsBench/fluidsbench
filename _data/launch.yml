@@ -6,4 +6,4 @@ opens_at: "2026-10-06T15:00:00Z"
 cutoff_at: "2026-12-05T23:59:59-12:00"
 reveal_at: "2026-12-05T23:59:59-12:00"
 # Set only after an official immutable release has passed the release checks.
-release_id: "fluidsbench-dec2026-v1"
+release_id: "fluidsbench-dec2026-v2"

@@ -92,7 +92,7 @@ exclude_from_release: true
 <section class="ux-support-section" aria-labelledby="data-citation-heading">
   <h2 id="data-citation-heading">Cite a result</h2>
   <p>Include the release ID, dataset, split and result permalink. Use the result record to check citation eligibility and trace the score back to its evidence.</p>
-  {% if release.id == 'fluidsbench-dec2026-v1' %}
+  {% if release.id == 'fluidsbench-dec2026-v1' or release.id == 'fluidsbench-dec2026-v2' %}
   <p><a href="{{ example_record }}">Example result record · Transolver on WindsorML Full <span aria-hidden="true">↗</span></a></p>
   {% endif %}
   <p><a href="{{ result_format_url }}">Result package format <span aria-hidden="true">↗</span></a></p>

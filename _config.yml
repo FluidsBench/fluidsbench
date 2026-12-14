@@ -17,11 +17,11 @@ baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
 # Active navigation and contribution links. FluidsBench organisation repositories.
 submission_repository_url: https://github.com/FluidsBench/fluidsbench-submission
 website_repository_url: https://github.com/FluidsBench/fluidsbench
-leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/refs/tags/fluidsbench-dec2026-v1/
-leaderboard_manifest_sha256: 4498574ec90dfb51184c88018b274cce6298a7b6b153e0b45897265e2ead2eee
+leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/refs/tags/fluidsbench-dec2026-v2/
+leaderboard_manifest_sha256: 10e48091f84efbbeaf8cb82d02929423b21f0a2310f9bfd4de1ed4302bfb2708
 # Participant documentation and contracts are pinned to the official release artifact.
 submission_target_branch: main
-submission_source_ref: 4d9ad4c2b85614b2623a663bb229e69ddd6c393f
+submission_source_ref: f82962a3f9c8bd6c48256c23442dbcd1bfc864dc
 # Public community invite: no expiry or use limit; opens the start-here channel.
 community_discord_url: "https://discord.gg/zVZsXAeVKp"
 leaderboard_preview_enabled: false

@@ -1,11 +1,11 @@
 {
-  "source_commit": "4d9ad4c2b85614b2623a663bb229e69ddd6c393f",
-  "manifest_sha256": "4498574ec90dfb51184c88018b274cce6298a7b6b153e0b45897265e2ead2eee",
+  "source_commit": "f82962a3f9c8bd6c48256c23442dbcd1bfc864dc",
+  "manifest_sha256": "10e48091f84efbbeaf8cb82d02929423b21f0a2310f9bfd4de1ed4302bfb2708",
   "release": {
-    "id": "fluidsbench-dec2026-v1",
+    "id": "fluidsbench-dec2026-v2",
     "status": "official",
-    "asset_base_url": "https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/refs/tags/fluidsbench-dec2026-v1/",
-    "archive_url": "https://github.com/FluidsBench/fluidsbench-submission/releases/tag/fluidsbench-dec2026-v1"
+    "asset_base_url": "https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/refs/tags/fluidsbench-dec2026-v2/",
+    "archive_url": "https://github.com/FluidsBench/fluidsbench-submission/releases/tag/fluidsbench-dec2026-v2"
   },
   "datasets": {
     "ahmedml": {
