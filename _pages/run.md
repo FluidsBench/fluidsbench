@@ -13,14 +13,21 @@ hide_header_background: true
 {% assign submission_branch = site.submission_target_branch | default: 'main' %}
 {% assign source_root = site.submission_repository_url | append: '/tree/' | append: source_ref %}
 {% comment %}Current process guidance is separate from the frozen evaluation/data revision.{% endcomment %}
+{% assign participant_guide_ref = site.launch.participant_guide_ref | default: source_ref %}
+{% assign participant_guide_root = site.submission_repository_url | append: '/blob/' | append: participant_guide_ref %}
 {% assign verification_ref = 'main' %}
 {% assign verification_guide_url = site.submission_repository_url | append: '/blob/' | append: verification_ref | append: '/docs/OPTIONAL_VERIFICATION.md' %}
 {% if site.optional_verification_guide_url %}{% assign verification_guide_url = site.optional_verification_guide_url %}{% endif %}
 
 <aside class="ux-page-notice" aria-label="Submission status">
   {% if site.launch.can_submit %}
+    {% if site.launch.phase == 'live' %}
+    <strong>Submissions are open on a rolling basis</strong>
+    <p>Choose an open dataset and follow its participant quickstart. Maintainers review each package, and approved results appear in a subsequent leaderboard release. The December cutoff applied to the first release.</p>
+    {% else %}
     <strong>Submissions are open for the datasets below</strong>
-    <p>Choose a dataset and follow its participant quickstart. {% if site.launch.deadline_passed or site.launch.phase == 'reviewing' or site.launch.phase == 'live' %}New submissions will be considered for subsequent releases.{% else %}Submit a complete package by {{ site.launch.cutoff_at | date: '%-d %B %Y, %H:%M:%S' }} AoE (Anywhere on Earth, UTC−12) for consideration in the first release.{% endif %}</p>
+    <p>Choose a dataset and follow its participant quickstart. {% if site.launch.deadline_passed or site.launch.phase == 'reviewing' %}New submissions will be considered for subsequent releases.{% else %}Submit a complete package by {{ site.launch.cutoff_at | date: '%-d %B %Y, %H:%M:%S' }} AoE (Anywhere on Earth, UTC−12) for consideration in the first release.{% endif %}</p>
+    {% endif %}
   {% else %}
     <strong>Submissions in preparation</strong>
     <p>Explore the tools now. Each dataset opens after its evaluation rules and scoring release are approved.{% if site.launch.phase == 'announced' %} Opening is planned for {{ site.launch.opens_at | date: '%-d %B %Y' }}.{% endif %}</p>
@@ -31,7 +38,7 @@ hide_header_background: true
 
 <aside class="ux-page-notice session-walkthrough-notice" aria-label="Submission walkthrough">
   <strong>See a submission from start to finish</strong>
-  <p><a href="{{ site.open_session.path | relative_url }}?t={{ site.open_session.recording.walkthrough_seconds }}#recording">Watch the 3-minute submission walkthrough <span aria-hidden="true">→</span></a> Follow the DrivAerML example from preparing a result package to the leaderboard preview.</p>
+  <p><a href="{{ site.open_session.path | relative_url }}?t={{ site.open_session.recording.walkthrough_seconds }}#recording">Watch the 3-minute submission walkthrough <span aria-hidden="true">→</span></a> Follow the DrivAerML example to see how to prepare and submit a result package.</p>
 </aside>
 {% elsif site.open_session and site.open_session.phase != 'ended' %}
 
@@ -44,7 +51,7 @@ hide_header_background: true
   <p>Start with one dataset and one supported split. Its guide sets out the required evaluation cases.</p>
   {% if site.leaderboard_preview_enabled %}<p><a href="{{ '/leaderboard-preview/' | relative_url }}">Preview the leaderboard →</a> to inspect metrics, methodology and native CFD profiles. The preview contains no submitted results.</p>{% endif %}
   {% if site.launch.can_submit %}
-  <p class="ux-small-note">For your first result, follow the <a href="{{ source_root }}/SUBMITTING.md#set-up-your-submission-branch">fork and branch setup</a>. Push your result branch to your fork, then on GitHub select <strong>compare across forks</strong>, choose your fork and submission branch, and target <code>{{ site.submission_repository_url | remove: 'https://github.com/' }}:{{ submission_branch }}</code>.</p>
+  <p class="ux-small-note">For your first result, follow the <a href="{{ participant_guide_root }}/SUBMITTING.md#set-up-your-submission-branch">fork and branch setup</a>. Push your result branch to your fork, then on GitHub select <strong>compare across forks</strong>, choose your fork and submission branch, and target <code>{{ site.submission_repository_url | remove: 'https://github.com/' }}:{{ submission_branch }}</code>.</p>
   {% endif %}
   <div class="launch-submission-grid">
     {% for entry in site.data.submission_status.datasets %}{% assign slug = entry[0] %}{% assign availability = entry[1] %}
@@ -61,7 +68,7 @@ hide_header_background: true
         <p>Open splits: {% for split in availability.open_splits %}{{ split.label }}{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
         {% if slug == 'airfrans' %}<p>Reynolds extrapolation is closed. <a href="{{ source_root }}/benchmark-specs/airfrans/RELEASES.md">Support downloads and submission guide ↗</a></p>{% endif %}
         {% endif %}
-        {% if availability.guide %}<p><a href="{{ source_root }}/{{ availability.guide }}">Participant quickstart ↗</a></p>{% endif %}
+        {% if availability.guide %}<p><a href="{{ participant_guide_root }}/{{ availability.guide }}">Participant quickstart ↗</a></p>{% endif %}
         <div class="launch-submit-links"><a href="{{ '/datasets/' | append: slug | append: '/' | relative_url }}">Dataset guide →</a><a href="{{ source_root }}/benchmark-specs/{{ slug }}">Evaluation requirements ↗</a>
         {% if dev_candidate or availability.open and site.launch.accepting_submissions %}<a href="{{ site.submission_repository_url }}/compare">Open a submission PR ↗</a>{% endif %}</div>
         {% endif %}
@@ -102,7 +109,7 @@ python3 -m reference.example_calculation</code></pre>
 </section>
 
 <p>Open a pull request against <code>{{ submission_branch }}</code> containing only your new submission directory.
-Follow <a href="{{ source_root }}/SUBMITTING.md">Submitting a result</a> for the checklist and review process.</p>
+Follow <a href="{{ participant_guide_root }}/SUBMITTING.md">Submitting a result</a> for the checklist and review process.</p>
 
 {% unless site.launch.dev_intake %}
 
@@ -112,18 +119,26 @@ Follow <a href="{{ source_root }}/SUBMITTING.md">Submitting a result</a> for the
   <ul class="launch-date-list">
     <li><span>Submission opening</span><time datetime="{{ site.launch.opens_at }}">{{ site.launch.opens_at | date: '%-d %B %Y, %H:%M' }} UTC</time></li>
     <li><span>First-release cutoff</span><time datetime="{{ site.launch.cutoff_at }}">{{ site.launch.cutoff_at | date: '%-d %B %Y, %H:%M:%S' }} AoE (Anywhere on Earth, UTC−12)</time></li>
+    {% if site.launch.phase == 'live' %}
+    <li><span>First leaderboard publication</span><time datetime="2026-12-09">9 December 2026</time></li>
+    {% else %}
     <li><span>Leaderboard reveal</span><time datetime="{{ site.launch.reveal_at }}">{{ site.launch.reveal_at | date: '%-d %B %Y, %H:%M:%S' }} AoE (Anywhere on Earth, UTC−12)</time></li>
+    {% endif %}
   </ul>
   {% unless site.launch.dates_confirmed %}<p class="ux-small-note">These dates are provisional and will be confirmed before submissions open.</p>{% endunless %}
   </div>
 </details>
 
 <details class="ux-page-disclosure" id="first-release-policy">
-  <summary>How does inclusion in the first release work?</summary>
+  <summary>{% if site.launch.phase == 'live' %}When will my result appear?{% else %}How does inclusion in the first release work?{% endif %}</summary>
   <div>
     <p>For an open dataset, propose one new result directory through a pull request against <code>{{ submission_branch }}</code> in the submission repository. Contributions and reviews are public, including the submitted scores.</p>
+    {% if site.launch.phase == 'live' %}
+    <p>CI checks the package and maintainers record their approval separately. The result will appear when it is included in an official snapshot. Use its versioned link when citing a result.</p>
+    {% else %}
     <p>A complete package must satisfy the published evaluation rules at the first-release cutoff. Maintainers record its exact commit and finish their review before publication. Waiting for a maintainer or an automated check does not by itself make an otherwise complete package late.</p>
     <p>Submission does not guarantee acceptance. Incomplete packages or substantive changes after the cutoff are considered for a later release. The benchmark continues accepting submissions after the first leaderboard is published.</p>
+    {% endif %}
   </div>
 </details>
 

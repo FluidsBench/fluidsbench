@@ -89,7 +89,7 @@ compact_masthead: true
       Each field component scores <code>100 × clip(1 − error / cap, 0, 1)</code>; each force or profile component scores
       <code>100 × clip(R², 0, 1)</code>. The overall score is their weighted sum, as defined by
       <code>airfrans-scoring-v2</code>. Submissions are accepted for Full, Scarce and AoA extrapolation; Reynolds remains closed.
-      <a href="{{ site.submission_repository_url }}/blob/{{ site.submission_source_ref }}/benchmark-specs/airfrans/QUICKSTART.md">Follow the participant quickstart to download support, evaluate and submit.</a>
+      <a href="{{ site.submission_repository_url }}/blob/{{ site.launch.participant_guide_ref | default: site.submission_source_ref }}/benchmark-specs/airfrans/QUICKSTART.md">Follow the participant quickstart to download support, evaluate and submit.</a>
     </p>
   </section>
 

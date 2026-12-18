@@ -37,7 +37,7 @@ module FluidsBench
 
     # Use the real interface with a separately pinned, empty snapshot.
     def add_leaderboard_preview(site)
-      return if site.config["release_snapshot"] == true
+      return if site.config["release_snapshot"] == true || site.config.dig("launch", "leaderboard_visible")
       return unless site.config["leaderboard_preview_enabled"] == true
       preview = site.data.fetch("leaderboard_preview", {})
       reject!("leaderboard preview requires an immutable snapshot") unless
@@ -99,6 +99,9 @@ module FluidsBench
       end
 
       launch["leaderboard_visible"] = live
+      if live && !site.config["release_snapshot"]
+        launch["participant_guide_ref"] = site.config.fetch("submission_target_branch", "main")
+      end
       launch["accepting_submissions"] = %w[collecting reviewing live].include?(phase)
       display = site.data.fetch("leaderboard_display", {})
       launch["open_count"] = status.fetch("datasets", {}).count do |slug, item|
@@ -111,6 +114,7 @@ module FluidsBench
       site.config["launch"] = launch
 
       site.pages.reject! { |page| page.data["exclude_from_release"] } if site.config["release_snapshot"]
+      site.pages.reject! { |page| page.data["live_only"] } unless live
       add_committee_review(site)
       add_leaderboard_preview(site)
       site.pages.each do |page|

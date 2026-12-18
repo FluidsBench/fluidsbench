@@ -146,7 +146,7 @@ compact_masthead: true
     <p>
       Generate native-point pressure predictions for all 1,154 test designs, download the prepared support,
       evaluate with recovery, and package the result using the
-      <a href="{{ site.submission_repository_url }}/blob/{{ site.submission_source_ref }}/benchmark-specs/drivaernetplusplus/QUICKSTART.md">participant quickstart</a>. Follow the <a href="{{ '/run/' | relative_url }}#drivaernetplusplus">submission instructions</a> to propose the generated result directory for review.
+      <a href="{{ site.submission_repository_url }}/blob/{{ site.launch.participant_guide_ref | default: site.submission_source_ref }}/benchmark-specs/drivaernetplusplus/QUICKSTART.md">participant quickstart</a>. Follow the <a href="{{ '/run/' | relative_url }}#drivaernetplusplus">submission instructions</a> to propose the generated result directory for review.
     </p>
   </section>
 
