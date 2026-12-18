@@ -5094,6 +5094,17 @@
     return item;
   }
 
+  function compactModelByline(row) {
+    const institution = String(row.institution ?? "").trim();
+    if (institution) return institution;
+    const [first, ...others] = String(row.submitter ?? "")
+      .split(/[,;]/)
+      .map((name) => name.trim())
+      .filter(Boolean);
+    if (!first) return "Submitter not supplied";
+    return others.length ? `${first} et al.` : first;
+  }
+
   function appendCellContent(cell, submission, column) {
     if (column.key === "compare") {
       const label = document.createElement("label");
@@ -5174,7 +5185,7 @@
       if (state.metricView === "summary") {
         const byline = document.createElement("span");
         byline.className = "ux-model-byline";
-        byline.textContent = submission.submitter || "Submitter not supplied";
+        byline.textContent = compactModelByline(submission);
         cell.appendChild(byline);
       }
       const revision = resultRevision(submission);

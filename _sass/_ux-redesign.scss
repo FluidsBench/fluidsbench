@@ -146,6 +146,29 @@ a {
     margin-top: 6px;
     color: var(--ux-muted);
   }
+  .leaderboard-masthead-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .leaderboard-data-api-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--ux-border);
+    border-radius: 6px;
+    color: var(--ux-accent);
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .leaderboard-data-api-link:hover {
+    background: var(--ux-tint);
+    text-decoration: none;
+  }
   .leaderboard-source-row {
     max-width: none;
   }
@@ -919,6 +942,12 @@ html[data-theme="dark"] .ux-leaderboard .leaderboard-data-warning {
   }
   .ux-leaderboard .leaderboard-masthead-copy > p:last-child {
     font-size: 12px;
+  }
+  .ux-leaderboard .leaderboard-masthead-actions {
+    justify-content: flex-start;
+  }
+  .ux-leaderboard .leaderboard-data-api-link {
+    margin-top: 8px;
   }
   .ux-eyebrow {
     font-size: 8px !important;

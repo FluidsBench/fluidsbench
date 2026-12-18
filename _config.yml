@@ -17,8 +17,8 @@ baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
 # Active navigation and contribution links. FluidsBench organisation repositories.
 submission_repository_url: https://github.com/FluidsBench/fluidsbench-submission
 website_repository_url: https://github.com/FluidsBench/fluidsbench
-leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/refs/tags/fluidsbench-dec2026-v1/
-leaderboard_manifest_sha256: 4498574ec90dfb51184c88018b274cce6298a7b6b153e0b45897265e2ead2eee
+leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/refs/tags/fluidsbench-dec2026-v2/
+leaderboard_manifest_sha256: 10e48091f84efbbeaf8cb82d02929423b21f0a2310f9bfd4de1ed4302bfb2708
 # Participant documentation and contracts are pinned to the official release artifact.
 submission_target_branch: main
 submission_source_ref: cfb7f4e294bbaef030620fe4763786e1326c77bd

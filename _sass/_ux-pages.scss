@@ -446,6 +446,66 @@ footer.ux-site-footer a[aria-current] {
   color: var(--ux-accent);
   margin-bottom: 17px;
 }
+.ux-data-release {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--ux-border);
+  border-radius: 10px;
+  background: var(--ux-tint);
+}
+.ux-data-release .ux-page-eyebrow {
+  margin-bottom: 4px;
+}
+.ux-data-release code {
+  padding: 0;
+  color: var(--ux-ink);
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+.ux-data-release-links,
+.ux-data-datasets ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.ux-data-release-links a,
+.ux-data-datasets a {
+  font-size: 13px;
+}
+.ux-data-downloads .ux-feature-grid {
+  margin-top: 16px;
+}
+.ux-data-datasets ul {
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+.ux-data-datasets a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  min-height: 38px;
+  border: 1px solid var(--ux-border);
+  border-radius: 6px;
+}
+.ux-data-datasets a:hover {
+  background: var(--ux-tint);
+  text-decoration: none;
+}
+.ux-data-datasets a > span {
+  color: var(--ux-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+.ux-data-example .ux-code-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .ux-page-notice {
   display: flex;
   align-items: baseline;
