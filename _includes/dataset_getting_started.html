@@ -129,6 +129,38 @@ print(surface.point_data.keys())</code></pre>
   cases.
 </p>
 
+{% when "ground-wing" %}
+<div class="dataset-start-grid">
+  <div>
+    <h4>1. Inspect the metadata and splits</h4>
+    <pre><code>python3 -m pip install -U huggingface_hub hf_xet
+hf download andreacenzato/Ground-Wing \
+  --repo-type dataset \
+  --revision {{ dataset.source.revision }} \
+  --include "README.md" \
+  --include "dataset_composition/**" \
+  --local-dir ./ground-wing \
+  --dry-run</code></pre>
+  </div>
+  <div>
+    <h4>2. Download one surface case</h4>
+    <pre><code>hf download andreacenzato/Ground-Wing \
+  --repo-type dataset \
+  --revision {{ dataset.source.revision }} \
+  --include "runs/run_0151_3030/boundary_0151_3030.vtp" \
+  --local-dir ./ground-wing</code></pre>
+  </div>
+</div>
+<pre><code>import pyvista as pv
+
+surface = pv.read("ground-wing/runs/run_0151_3030/boundary_0151_3030.vtp")
+print(surface.n_cells, surface.cell_data.keys())</code></pre>
+<p class="dataset-download-note">
+  Remove <code>--dry-run</code> to download the metadata. The surface fields are cell data on the raw VTP polygons, and a prediction must keep that
+  raw order. The <code>dataset_composition/split_*.yaml</code> files list the train, validation and test runs of each split. A volume file is about
+  2.3 GB, so download one case before you plan a full transfer.
+</p>
+
 {% when "hiliftaeroml" %}
 <div class="dataset-start-grid">
   <div>

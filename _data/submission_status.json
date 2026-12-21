@@ -1,11 +1,11 @@
 {
-  "source_commit": "f82962a3f9c8bd6c48256c23442dbcd1bfc864dc",
-  "manifest_sha256": "10e48091f84efbbeaf8cb82d02929423b21f0a2310f9bfd4de1ed4302bfb2708",
+  "source_commit": "27288b2ad4cf0c94fe46723bf0219ccf7ced65fa",
+  "manifest_sha256": "2a936ad1de182d54b7db97caf6916bbf8e494e28f7a9e4cc0bfda7da4d6b5c9a",
   "release": {
-    "id": "fluidsbench-dec2026-v2",
-    "status": "official",
-    "asset_base_url": "https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/refs/tags/fluidsbench-dec2026-v2/",
-    "archive_url": "https://github.com/FluidsBench/fluidsbench-submission/releases/tag/fluidsbench-dec2026-v2"
+    "id": "fluidsbench-2026-unreleased",
+    "status": "unreleased",
+    "asset_base_url": "https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/main/",
+    "archive_url": null
   },
   "datasets": {
     "ahmedml": {
@@ -148,7 +148,7 @@
       "open": false,
       "dev_candidate": false,
       "guide": null,
-      "specification_sha256": "98a27f0bb7d543bb29685077978b18d4ceb053465812f917cdff3d81bef4b397",
+      "specification_sha256": "3888688f801c8b30bcc388d84f739aa5be6a2287b8e5a365aa892f3f51e61736",
       "scoring_release_id": null,
       "open_splits": []
     },
@@ -200,8 +200,8 @@
     "ground-wing": {
       "open": false,
       "dev_candidate": false,
-      "guide": null,
-      "specification_sha256": "44a78e0fb13ae88a6a608b80710e68b9c95bd078e601fca6143292138c655e99",
+      "guide": "benchmark-specs/ground-wing/QUICKSTART.md",
+      "specification_sha256": "ebfe714906d33e1e10d4bec0d7fdad9128cc03c0bf273d07ee957b47e92b1b97",
       "scoring_release_id": null,
       "open_splits": []
     }

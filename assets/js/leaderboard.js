@@ -13,6 +13,7 @@
   const drivaernetplusplusProfiles = window.FluidsBenchDrivaernetplusplusNativeProfiles
     ? window.FluidsBenchDrivaernetplusplusProfiles.createLoader(window.FluidsBenchDrivaernetplusplusNativeProfiles)
     : null;
+  const groundWingProfiles = window.FluidsBenchGroundWingProfiles || null;
   const palette = [
     "#0072b2",
     "#d55e00",
@@ -2878,6 +2879,14 @@
     if (windsorDataset !== windsorNativeTruth) {
       throw new Error(`${datasetName} cannot use legacy, analytical, or another dataset's WindsorML truth index`);
     }
+    const groundWingDataset = datasetName === "Ground-Wing" || dataset?.id === "ground-wing";
+    const groundWingNativeTruth = Boolean(groundWingProfiles) && cached.data?.schema === groundWingProfiles.schemas.split;
+    if (groundWingDataset !== groundWingNativeTruth) {
+      throw new Error(`${datasetName} cannot use legacy, analytical, or another dataset's Ground-Wing truth index`);
+    }
+    if (groundWingNativeTruth) {
+      groundWingProfiles.validateIndex(cached.data, { split, caseSet, declaration: dataset?.native_profile_truth });
+    }
     if (windsorNativeTruth) {
       const declaration = dataset?.native_profile_truth;
       const releaseId = declaration?.release_id;
@@ -3244,6 +3253,7 @@
       hiLiftCompactTruth,
       ahmedNativeTruth,
       windsorNativeTruth,
+      groundWingNativeTruth,
     };
   }
 
@@ -3350,6 +3360,7 @@
       }
       validateWindsorNativeCase(cached.data.cases[0]);
     }
+    if (context.groundWingNativeTruth) groundWingProfiles.validateCase(cached.data, caseId);
     if (context.hiLiftCompactTruth) {
       if (
         cached.data?.schema !== hiLiftCompactTruthSchemas.chunk ||
@@ -3484,6 +3495,7 @@
       _fluidsbenchHiLiftCompactPrediction: Boolean(context.hiLiftCompactPrediction),
       _fluidsbenchAhmedNativeProfileTruth: Boolean(context.ahmedNativeTruth),
       _fluidsbenchWindsorNativeProfileTruth: Boolean(context.windsorNativeTruth),
+      _fluidsbenchGroundWingNativeProfileTruth: Boolean(context.groundWingNativeTruth),
       _fluidsbenchWindsorPrediction: Boolean(context.windsorPrediction),
       _fluidsbenchHiLiftIndex: context.hiLiftCompactTruth ? context.index : null,
       _fluidsbenchArtifactBaseUrl: context.hiLiftCompactTruth || context.hiLiftCompactPrediction ? new URL(".", context.indexUrl).href : baseUrl,
@@ -6952,7 +6964,11 @@
       datasetId,
       caseId: state.profileCase,
       bodyHeight: truth?._fluidsbenchWindsorNativeProfileTruth ? truth.body_height_m : null,
-      caseSupportSha256: truth?._fluidsbenchAhmedNativeProfileTruth ? truth.lineage?.case_support_sha256 : null,
+      caseSupportSha256: truth?._fluidsbenchAhmedNativeProfileTruth
+        ? truth.lineage?.case_support_sha256
+        : truth?._fluidsbenchGroundWingNativeProfileTruth
+          ? truth.profile_support_sha256
+          : null,
       placement: family?.placementMode,
       quantity: panel.id === "velocity_profiles" ? "velocity" : "cp",
       stationId: panelSelection(panel).station,

@@ -9,6 +9,7 @@ const readGuide = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, `../
 const ahmed = readGuide("ahmedml-v1");
 const windsor = readGuide("windsorml-v2");
 const hilift = readGuide("hiliftaeroml-v1");
+const groundWing = readGuide("ground-wing-v1");
 
 const payload = fs.readFileSync(path.join(__dirname, "../assets/data/profile-locations/drivaerml-v9.json"));
 const definitions = JSON.parse(payload);
@@ -260,4 +261,26 @@ test("SVG and button activation send the exact station; delayed loads keep the l
     global.fetch = oldFetch;
     global.document = oldDocument;
   }
+});
+
+test("Ground-Wing guide covers each test case with its own 39 span stations", () => {
+  assert.equal(Object.keys(groundWing.cases).length, 211);
+  const caseId = "run_0208_7575";
+  const cp = buildScene(groundWing, { datasetId: "ground-wing", caseId, quantity: "cp", stationId: "yp0000" });
+  assert.equal(cp.stations.length, 39);
+  assert.equal(cp.selected.label, "Cp cut · y = 0 m");
+  assert.ok(cp.dense);
+  const row = groundWing.cases[caseId].stations[19];
+  assert.deepEqual(cp.selected.paths.section[0][0], [row[1], row[2]]);
+  const velocity = buildScene(groundWing, { datasetId: "ground-wing", caseId, quantity: "velocity", stationId: "wake_m" });
+  assert.equal(velocity.stations.length, 119);
+  assert.equal(velocity.views[1].title, "Wake line");
+  const gap = buildScene(groundWing, { datasetId: "ground-wing", caseId, quantity: "velocity", stationId: "ym0950_sp" });
+  const [[bottom, top]] = gap.selected.paths.section;
+  assert.equal(bottom[1], 0);
+  assert.equal(top[1], groundWing.cases[caseId].stations[0][4]);
+  assert.ok(buildScene(groundWing, { datasetId: "ground-wing", caseId: "run_9999_0000", quantity: "cp", stationId: "yp0000" }).unavailable);
+  assert.ok(
+    buildScene(groundWing, { datasetId: "ground-wing", caseId, caseSupportSha256: "0".repeat(64), quantity: "cp", stationId: "yp0000" }).unavailable
+  );
 });

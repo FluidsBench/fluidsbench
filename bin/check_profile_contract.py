@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from export_windsorml_native_profile_truth import bundle_errors as windsorml_native_bundle_errors
+from export_ground_wing_native_profile_truth import bundle_errors as ground_wing_native_bundle_errors
 from profile_truth_publication import publication_errors
 
 
@@ -4067,6 +4068,10 @@ def check(submission_root: Path, *, schema_root: Path | None = None) -> list[str
             continue
         if dataset_id == "windsorml":
             errors.extend(windsorml_native_bundle_errors(GROUND_TRUTH_ROOT, ground_truth_dataset, submission_root))
+            continue
+        if dataset_id == "ground-wing":
+            # Ground-Wing panels list families, not station IDs, so the generic path does not apply.
+            errors.extend(ground_wing_native_bundle_errors(GROUND_TRUTH_ROOT, ground_truth_dataset, submission_root))
             continue
         spec_splits = {split["id"]: split for split in spec["splits"]}
         ground_truth_splits = {

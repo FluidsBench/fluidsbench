@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "data_release": {
-    "id": "fluidsbench-profile-ground-truth-ground-wing-v1",
+    "id": "fluidsbench-profile-ground-truth-ground-wing-v2",
     "status": "prototype_dummy_data",
-    "generated_at": "2026-11-23T12:00:00Z",
+    "generated_at": "2026-12-11T12:00:00Z",
     "source_repository": "https://github.com/FluidsBench/fluidsbench",
-    "source_ref": "profile-truth-publication-v3",
+    "source_ref": "profile-truth-publication-v4",
     "source_commit": null
   },
   "status": "prototype_dummy_data",
@@ -737,19 +737,19 @@
       "splits": [
         {
           "id": "stratified",
-          "label": "stratified",
+          "label": "Stratified",
           "case_set_id": "stratified",
           "case_count": 71
         },
         {
           "id": "drag_outlier",
-          "label": "drag_outlier",
+          "label": "Drag outlier",
           "case_set_id": "drag_outlier",
           "case_count": 64
         },
         {
           "id": "interpolated",
-          "label": "interpolated",
+          "label": "Interpolated",
           "case_set_id": "interpolated",
           "case_count": 80
         }
@@ -757,26 +757,44 @@
       "case_sets": [
         {
           "id": "stratified",
-          "index_file": "datasets/ground-wing/stratified/index.json",
-          "index_sha256": "bf234f6a3e623658f3d293d31e0bdc78976effb7e4f104f694523a0c2528c405",
+          "index_file": "datasets/ground-wing/native-v1/splits/stratified.json",
+          "index_sha256": "12fb06e419a811b67773dee3274b86a9b0d5a2f2b716f8fb0861b9c367fd1547",
           "case_count": 71,
-          "case_id_status": "prototype_generated"
+          "case_id_status": "official"
         },
         {
           "id": "drag_outlier",
-          "index_file": "datasets/ground-wing/drag_outlier/index.json",
-          "index_sha256": "d1f6db36db4e03930520546db02139781f52ad57518319671fc3c2545206d4f4",
+          "index_file": "datasets/ground-wing/native-v1/splits/drag_outlier.json",
+          "index_sha256": "c7fdc54ce87ea4831af993f5507dfdd2be5b4dac7b2500bd4e767a55aec28ba7",
           "case_count": 64,
-          "case_id_status": "prototype_generated"
+          "case_id_status": "official"
         },
         {
           "id": "interpolated",
-          "index_file": "datasets/ground-wing/interpolated/index.json",
-          "index_sha256": "6e3c3323d15eb5c9df2b96146dd4aa6866e5ccdb5b42b938f7ba0807a34da255",
+          "index_file": "datasets/ground-wing/native-v1/splits/interpolated.json",
+          "index_sha256": "a37dda83b2da64ed7e5c78411fd1cf5f640e15dd361fabde1cb75dfa6d82b6ca",
           "case_count": 80,
-          "case_id_status": "prototype_generated"
+          "case_id_status": "official"
         }
-      ]
+      ],
+      "native_profile_truth": {
+        "schema_version": "1.0",
+        "release_id": "ground-wing-native-profile-truth-v1",
+        "dataset_id": "ground-wing",
+        "dataset_revision": "f47db91ed778f223d2095ac262fb7b094d3441d4",
+        "case_support_index_sha256": "a70c1cc6fb75d6a6f99ccf342ae8c3e1945afe92692df5bca43a38817d73321d",
+        "native_source_pin_sha256": "9f37773a892b79276169e0b733cf9dd0c1fac0c62e968b40ee75b5bc0b0590a1",
+        "profile_definition_sha256": "b17ce50726c679f6f600b6f756fa760aa96291850f43e367e9bdcddc13403dcb",
+        "source_kind": "native_cfd",
+        "analytical_dummy": false,
+        "status": "candidate_owner_review_required",
+        "usage": "browser_visualization_only_not_metric_recomputation",
+        "series_per_case": 158,
+        "case_count": 211,
+        "case_set_count": 3,
+        "master_index_file": "datasets/ground-wing/native-v1/index.json",
+        "master_index_sha256": "3d97fce4d5a29f59337b5c8dbe5b22d8d6f6b071eecc2915a8376d3006bbb6f2"
+      }
     }
   ]
 }

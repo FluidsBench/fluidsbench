@@ -547,7 +547,8 @@ chart:
     drivaerml: {{ '/assets/data/profile-locations/drivaerml-v9.json' | relative_url | jsonify }},
     ahmedml: {{ '/assets/data/profile-locations/ahmedml-v1.json' | relative_url | jsonify }},
     windsorml: {{ '/assets/data/profile-locations/windsorml-v2.json' | relative_url | jsonify }},
-    hiliftaeroml: {{ '/assets/data/profile-locations/hiliftaeroml-v1.json' | relative_url | jsonify }}
+    hiliftaeroml: {{ '/assets/data/profile-locations/hiliftaeroml-v1.json' | relative_url | jsonify }},
+    "ground-wing": {{ '/assets/data/profile-locations/ground-wing-v1.json' | relative_url | jsonify }}
   };
   window.FluidsBenchProfileGroundTruthBaseUrl =
     new URL("{{ '/assets/data/profile-ground-truth/' | relative_url }}", window.location.origin).href;
@@ -559,6 +560,7 @@ chart:
 <script defer src="{{ '/assets/js/profile-locations.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/drivaernetplusplus-profiles.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/airfrans-profiles.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/ground-wing-profiles.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/leaderboard.js' | relative_url | bust_file_cache }}"></script>
 
 {% else %}
