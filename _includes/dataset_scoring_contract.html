@@ -98,9 +98,8 @@
           <tr>
             <td>Three-dimensional wing and endplate boundary</td>
             <td>
-              <code>runs/&lt;case-id&gt;/boundary_&lt;tag&gt;.vtp</code>; <code>MeanPressureCoefficient</code> and
-              <code>MeanWallShearStress</code> in VTK <code>CellData</code>; matching polygon areas are in
-              <code>boundary_cell_area_&lt;tag&gt;.npy</code> of the scoring support
+              <code>runs/&lt;case-id&gt;/boundary_&lt;tag&gt;.vtp</code>; <code>MeanPressureCoefficient</code> and <code>MeanWallShearStress</code> in
+              VTK <code>CellData</code>; matching polygon areas are in <code>boundary_cell_area_&lt;tag&gt;.npy</code> of the scoring support
             </td>
             <td>Every polygon of the raw VTP, in raw cell order</td>
             <td>Area-weighted primary; unweighted polygon (each polygon counts equally) report-only</td>
@@ -249,8 +248,8 @@
         inside the training box counts equally. A polygon with an area of exactly 0 has weight 0, but it still needs a finite prediction.
       </li>
       <li>
-        Keep the raw polygon order for the surface and the raw point order for the volume. Row k of the volume prediction is the k-th raw point
-        inside the box. For a vector field, use the componentwise difference, not the difference of the magnitudes.
+        Keep the raw polygon order for the surface and the raw point order for the volume. Row k of the volume prediction is the k-th raw point inside
+        the box. For a vector field, use the componentwise difference, not the difference of the magnitudes.
       </li>
       {% elsif include.slug == "hiliftaeroml" %}
       <li>

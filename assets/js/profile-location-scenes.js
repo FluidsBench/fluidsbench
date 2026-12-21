@@ -486,7 +486,9 @@
           outlines: [wake ? section(tip) : section(shown), line([sectionBounds[0][0], 0], [sectionBounds[0][1], 0])],
           xLabel: "x (m) → downstream",
           yLabel: "z (m)",
-          xTicks: wake ? [Number(wakeX.toFixed(2)), Number((wakeX + 6).toFixed(2))] : [Number(shown.le[0].toFixed(3)), Number(shown.te[0].toFixed(3))],
+          xTicks: wake
+            ? [Number(wakeX.toFixed(2)), Number((wakeX + 6).toFixed(2))]
+            : [Number(shown.le[0].toFixed(3)), Number(shown.te[0].toFixed(3))],
           yTicks: [0, Number(geometry.ride_height_m.toFixed(3))],
         },
       ],
@@ -584,9 +586,9 @@
     return `<div class="location-heading"><div><h3>${escape(
       scene.title
     )}</h3><p>Select a location to display its profile below.</p></div><span class="location-badge">${escape(scene.badge)}</span></div>
-      <p class="location-context">${escape(scene.context)}</p><div class="location-views${
-        scene.views.length === 1 ? " location-single-view" : ""
-      }${scene.dense ? " location-dense" : ""}">${scene.views.map((view) => diagram(view, scene, prefix)).join("")}</div>
+      <p class="location-context">${escape(scene.context)}</p><div class="location-views${scene.views.length === 1 ? " location-single-view" : ""}${
+        scene.dense ? " location-dense" : ""
+      }">${scene.views.map((view) => diagram(view, scene, prefix)).join("")}</div>
       <div class="location-station-key" role="group" aria-label="Profile locations">${scene.stations
         .map(
           (station) =>
