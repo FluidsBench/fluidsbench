@@ -56,11 +56,11 @@
     "coming_soon": true,
     "headline_metric_ids": [
       "overall_score",
-      "groundwing_cp_area_rel_l2",
-      "groundwing_wss_area_rel_l2",
-      "groundwing_cl_rel_error",
-      "groundwing_cd_rel_error"
+      "surface_pressure_rel_l2",
+      "surface_wall_shear_rel_l2",
+      "volume_velocity_rel_l2",
+      "cl_r2"
     ],
-    "radar_metric_ids": ["groundwing_cp_area_rel_l2", "groundwing_wss_area_rel_l2", "groundwing_cl_rel_error", "groundwing_cd_rel_error"]
+    "radar_metric_ids": ["surface_pressure_rel_l2", "surface_wall_shear_rel_l2", "volume_velocity_rel_l2", "cl_r2"]
   }
 }

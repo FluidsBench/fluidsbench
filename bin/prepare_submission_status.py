@@ -16,6 +16,7 @@ DEV_GUIDES = {
     "drivaerml": "benchmark-specs/drivaerml/QUICKSTART.md",
     "drivaernetplusplus": "benchmark-specs/drivaernetplusplus/QUICKSTART.md",
     "airfrans": "benchmark-specs/airfrans/QUICKSTART.md",
+    "ground-wing": "benchmark-specs/ground-wing/QUICKSTART.md",
 }
 
 
