@@ -18,17 +18,27 @@ compact_masthead: true
   {% include dataset_intro.html slug="hiliftaeroml" %}
 
   <section class="dataset-panel">
-    <h3>Current benchmark status</h3>
+    <h3>Choose a prediction scope</h3>
     <p>
-      HiLiftAeroML is a <strong>closed schema-v3 candidate</strong>. All fourteen official evaluation labels are bound to eight exact ordered
-      case sets, covering 1,355 unique cases. The evaluator is frozen at
-      <a href="https://github.com/neilashton/fluidsbench-submission/tree/68899f780d96b70f2badb5658971c87af0b17172">revision 68899f7</a>
-      for local candidate dry runs. Public submissions remain closed pending the final source-content pins, scoring-support publication and
-      benchmark-owner approval.
+      All 14 splits accept native v3 results. The splits share eight evaluation case sets covering 1,355 distinct cases.
+      Choose the split that matches your training regime, then select one scope for the entire run.
+    </p>
+    <div class="dataset-table-wrap">
+      <table class="dataset-table compact">
+        <thead><tr><th>Scope</th><th>Required predictions</th><th>Maximum score</th></tr></thead>
+        <tbody>
+          <tr><td>Surface only</td><td>Surface pressure and three-component wall shear</td><td>60/100</td></tr>
+          <tr><td>Surface and volume</td><td>Both surface fields, plus volume pressure and three-component velocity</td><td>100/100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <a href="{{ site.submission_repository_url }}/blob/{{ site.submission_source_ref }}/{{ site.data.submission_status.datasets.hiliftaeroml.guide }}">Start with the participant quickstart ↗</a>
+      or <a href="#submit-hiliftaeroml">review the submission steps</a>.
     </p>
     <p>
-      Public Cp and velocity plot truth covers all 1,355 cases; that plotting
-      derivative omits scoring weights and cannot replace the evaluator's separate scoring-truth release.
+      The <a href="{{ site.submission_repository_url }}/tree/249e111dd24c7b4e88e97269059d3bad536b2efa/reference/hiliftaeroml/pilot">official evaluator v0.3.0</a>
+      uses the scoring profiles specified in the quickstart. Browser plots show reference data for visual comparison only.
     </p>
   </section>
 
@@ -89,7 +99,7 @@ compact_masthead: true
       for the exact old and new values, method, and hashes.
     </p>
     <p>
-      These tables document source provenance. The candidate evaluator obtains both prediction and truth loads by integrating the corresponding
+      These tables document source provenance. The evaluator obtains both prediction and truth loads by integrating the corresponding
       complete native surface fields with the same convention. It does not substitute the corrected CSV values for the scored truth loads.
     </p>
   </section>
@@ -299,7 +309,7 @@ compact_masthead: true
   <section class="dataset-panel">
     <h3>Velocity stations</h3>
     <p>
-      The candidate uses exactly five HLPW-5 locations: <strong>B.2, B.3, C.1, C.2 and C.3</strong>. Each station has 801 requested rows on
+      For combined predictions the evaluator uses five HLPW-5 locations, <strong>B.2, B.3, C.1, C.2 and C.3</strong>. Each station has 801 requested rows on
       evaluator-owned support, with an authoritative validity mask and explicit gaps. Profiles compare velocity magnitude
       <code>|U| / |U_inf|</code>. The display uses full-scale coordinates in inches and <code>z_offset_in = z - z_surface</code>.
       The source station geometry is documented in the
@@ -321,7 +331,7 @@ compact_masthead: true
     </div>
     <p>
       Preserve the evaluator's valid rows and segment boundaries. Invalid rows carry zero scoring weight; do not fill them or create integration
-      edges across gaps. Evaluator support retains invalid rows explicitly, while the sole participant format, compact-v2, stores only the evaluator-selected valid predictions.
+      edges across gaps. Use the native v3 packager to preserve the profile ordering and validity masks.
     </p>
   </section>
 
@@ -420,10 +430,12 @@ compact_masthead: true
   </section>
 
   <section class="dataset-panel">
-    <h3>Candidate overall score</h3>
+    <h3>Overall score</h3>
     <p>
-      The closed candidate computes a bounded 0–100 score with 50% field, 25% force and 25% profile weight. These preview values are not official
-      leaderboard claims. Each field error <code>E_q</code> below is a relative-L2 percentage on the stated nondimensional basis.
+      The overall score assigns 50% to fields, 25% to forces and 25% to profiles. For <code>surface_only</code>,
+      volume velocity, volume pressure and velocity profiles contribute zero points. The remaining weights stay fixed.
+      Omit the unavailable raw metrics. A <code>surface_and_volume</code> result must cover both domains for every case.
+      Each field error <code>E_q</code> below is a relative-L2 percentage on the stated nondimensional basis.
     </p>
     <p>
       Relative L1, dimensional MAE/RMSE and pitching-moment MAE are supplementary diagnostics. Complete regional reports may also be included at zero
@@ -496,7 +508,7 @@ S_overall  = sum(weight_q * S_q)</code></pre>
       <li><a href="https://huggingface.co/datasets/nvidia/HiLiftAeroML/blob/bbec30bcfc6103309c1375c5228b3ad0a586bfaf/splits/README.md">HiLiftAeroML split README</a></li>
       <li><a href="https://aiaa-hlpw.org/HLPW/index-workshop5.html">HLPW-5 workshop archive and submission templates</a></li>
       <li><a href="https://ntrs.nasa.gov/citations/20240014255">NASA HLPW-5 workshop summary</a></li>
-      <li><a href="{{ '/' | relative_url }}?dataset=hiliftaeroml">CFD leaderboard prototype</a></li>
+      <li><a href="{{ '/' | relative_url }}?dataset=hiliftaeroml">HiLiftAeroML leaderboard</a></li>
     </ul>
   </section>
 </div>

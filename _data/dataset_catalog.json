@@ -535,16 +535,16 @@
       ],
       "operating_conditions": "Each geometry is simulated at ten angles of attack from 4° to 22° in 2° steps, at Mach 0.2 and chord Reynolds number 1.6 × 10⁶.",
       "sampling": "Latin hypercube sampling supplies 180 geometry variants, crossed with the ten-angle sweep for 1,800 CFD cases.",
-      "coverage": "Fourteen official split labels distinguish data efficiency, unseen geometry, single-angle tasks, angle extrapolation, high-deflection geometry, and stall behaviour. FluidsBench binds eight exact ordered evaluation case sets covering 1,355 unique cases; public submissions remain closed.",
+      "coverage": "Fourteen official split labels distinguish data efficiency, unseen geometry, single-angle tasks, angle extrapolation, high-deflection geometry, and stall behaviour. FluidsBench binds eight exact ordered evaluation case sets covering 1,355 unique cases.",
       "source_url": "https://arxiv.org/abs/2605.19565",
       "source_label": "HiLiftAeroML paper and parameter-range table"
     },
     "benchmark": {
-      "status": "owner_review_required",
-      "status_label": "Coming soon",
-      "submissions_open": false,
-      "source_pin": "nvidia/HiLiftAeroML @ bbec30b; closed-candidate evaluator @ 68899f7",
-      "summary": "Coming soon. The candidate evaluator binds fourteen official split labels, complete native surface and retained valid volume fields, integrated loads, ten Cp rows and five velocity stations. Public submissions remain closed while final scoring support and approval are prepared. Plot-only CFD truth cannot replace the scoring-truth release.",
+      "status": "official",
+      "status_label": "Open for submissions",
+      "submissions_open": true,
+      "source_pin": "nvidia/HiLiftAeroML @ bbec30b · hlpw6-aiml-evaluator-v0.3.0 @ 249e111",
+      "summary": "Choose one of 14 official splits. Surface-only predictions can earn up to 60 points. Combined surface and volume predictions can earn all 100 points. Both use the same scoring weights.",
       "split_ids": [
         "full",
         "medium",
@@ -562,12 +562,12 @@
         "stall"
       ],
       "case_id_status": "official",
-      "contract_digest": "a622719206c50ed1d0c25c97295a34c927b9a99620a33173c4aa4e7ddc485561"
+      "contract_digest": "02425e017ac324f57b3c8ea68a171eb16b50db4c622ca030a5527eb798aa55dc"
     },
     "visual": {
       "inputs": "CRM-HL geometry + angle of attack",
-      "support": "Native aircraft boundary and retained valid volume points",
-      "metrics": "Native field errors, integrated loads, ten Cp rows and five velocity stations"
+      "support": "Native surface points for both scopes, plus valid volume points for combined predictions",
+      "metrics": "Surface errors, integrated loads and ten Cp rows. Combined predictions also include volume errors and five velocity profiles."
     }
   },
   "airfrans": {

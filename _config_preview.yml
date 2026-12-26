@@ -12,6 +12,7 @@ launch:
 # Pin the blank review feed; this preview does not publish submitted results.
 leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/58e798faccfa378e4ba5a5566cb91385f27209a5/
 # Intake documentation and availability retain their matching audited source pin.
+leaderboard_source_ref: 58e798faccfa378e4ba5a5566cb91385f27209a5
 submission_source_ref: 58e798faccfa378e4ba5a5566cb91385f27209a5
 
 launch_empty_preview: true

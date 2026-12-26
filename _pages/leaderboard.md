@@ -54,6 +54,7 @@ chart:
   <aside id="leaderboard-data-warning" class="leaderboard-data-warning" role="note" aria-label="Leaderboard data status">
     <strong id="leaderboard-data-warning-title">Loading release status:</strong>
     <span id="leaderboard-data-warning-text">checking the selected leaderboard data release.</span>
+    <a id="empty-submission-guide" hidden>Participant quickstart ↗</a>
   </aside>
 
   <div id="leaderboard-release-warning" class="leaderboard-profile-warning" role="alert" hidden></div>
@@ -526,6 +527,7 @@ chart:
   window.FluidsBenchSubmissionSourceRef =
     {% if site.launch.dev_intake %}"dev"{% else %}{{ site.submission_source_ref | default: "main" | jsonify }}{% endif %};
   window.FluidsBenchDevIntake = {{ site.launch.dev_intake | default: false | jsonify }};
+  window.FluidsBenchAcceptingSubmissions = {{ site.launch.accepting_submissions | jsonify }};
   window.FluidsBenchSubmissionAvailability = {{ site.data.submission_status.datasets | jsonify }};
   window.FluidsBenchDrivaernetplusplusNativeProfiles = {{ site.data.drivaernetplusplus_native_profiles | jsonify }};
   window.FluidsBenchDrivaernetplusplusNativeProfiles.manifest_url = new URL(

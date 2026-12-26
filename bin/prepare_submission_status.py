@@ -10,7 +10,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEV_GUIDES = {
+DEV_CANDIDATES = {"ahmedml", "windsorml", "drivaerml", "drivaernetplusplus"}
+GUIDES = {
+    "hiliftaeroml": "benchmark-specs/hiliftaeroml/QUICKSTART.md",
     "ahmedml": "benchmark-specs/ahmedml/QUICKSTART.md",
     "windsorml": "benchmark-specs/windsorml/QUICKSTART.md",
     "drivaerml": "benchmark-specs/drivaerml/QUICKSTART.md",
@@ -19,9 +21,15 @@ DEV_GUIDES = {
 }
 
 
-def snapshot(source: Path, catalog: dict, display: dict) -> dict:
-    commit = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
-    manifest_bytes = (source / "leaderboard/manifest.json").read_bytes()
+def revision(root: Path) -> str:
+    return subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+
+
+def snapshot(source: Path, catalog: dict, display: dict, release_root: Path | None = None) -> dict:
+    # Archived builds use a single checkout. The live site can take new entries
+    # while continuing to serve a previously published, immutable release.
+    release_root = release_root or source
+    manifest_bytes = (release_root / "leaderboard/manifest.json").read_bytes()
     manifest = json.loads(manifest_bytes)
     release = manifest["data_release"]
     datasets = {}
@@ -38,19 +46,20 @@ def snapshot(source: Path, catalog: dict, display: dict) -> dict:
                    and support.get("submissions_open") is True and owner_approved)
         datasets[slug] = {
             "open": bool(is_open),
-            "dev_candidate": bool(slug in DEV_GUIDES and slug != "airfrans"
+            "dev_candidate": bool(slug in DEV_CANDIDATES
                                   and release.get("source_ref") == "dev"
                                   and release.get("status") == "prototype_dummy_data"
                                   and spec.get("status") in {"candidate_native_support", "candidate_scoring_contract"}
                                   and support.get("candidate_manifest", {}).get("manifest_sha256")),
-            "guide": DEV_GUIDES.get(slug),
+            "guide": GUIDES.get(slug),
             "specification_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "scoring_release_id": support.get("release_id"),
             "open_splits": [{"id": split["id"], "label": split["label"]}
                             for split in spec.get("splits", [])] if is_open else [],
         }
     return {
-        "source_commit": commit,
+        "source_commit": revision(source),
+        "release_commit": revision(release_root),
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
         "release": {k: release.get(k) for k in ("id", "status", "asset_base_url", "archive_url")},
         "datasets": datasets,
@@ -60,12 +69,13 @@ def snapshot(source: Path, catalog: dict, display: dict) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--submission-root", required=True, type=Path)
+    parser.add_argument("--release-root", type=Path, help="published results checkout, defaults to the submission checkout")
     parser.add_argument("--output", type=Path, default=ROOT / "_data/submission_status.json")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--check-contracts", action="store_true", help="compare dataset availability with current main, ignoring feed/commit changes")
     args = parser.parse_args()
     result = snapshot(args.submission_root, json.loads((ROOT / "_data/dataset_catalog.json").read_text()),
-                      json.loads((ROOT / "_data/leaderboard_display.json").read_text()))
+                      json.loads((ROOT / "_data/leaderboard_display.json").read_text()), args.release_root)
     if args.check_contracts:
         if not args.output.is_file() or json.loads(args.output.read_text()).get("datasets") != result["datasets"]:
             parser.error("dataset availability differs from current main; update the website snapshot")

@@ -45,21 +45,19 @@ npm ci
 bundle check
 ```
 
-With `fluidsbench-submission` cloned alongside this repository, run the website and leaderboard checks. To reproduce CI, check out the immutable submission revision pinned in `.github/workflows/profile-contract.yml`; use that same checkout for both data and schemas. CI also validates current submission `main` separately for compatibility with newly accepted packages and contracts.
+Use two checkouts of `FluidsBench/fluidsbench-submission` alongside this repository. In `_config.yml`, `leaderboard_source_ref` identifies the published results checkout (`../fluidsbench-submission`). The `submission_source_ref` identifies the approved participant instructions, schemas and eligibility rules (`../intake`). For a new submission opening, update the latter pin and regenerate the availability file by running the preparation command without `--check`. Keep the leaderboard artifact, digest and archive intact until publishing a new release.
 
 ```bash
 npx prettier . --check
 node bin/check_leaderboard_claim_ui.js
 python3 -m unittest discover -s tests -p "test_*.py"
-python3 bin/check_dataset_pages.py \
-  --submission-root ../fluidsbench-submission
-python3 bin/check_profile_contract.py \
-  --submission-root ../fluidsbench-submission \
-  --schema-root ../fluidsbench-submission
-python3 bin/prepare_submission_status.py \
-  --submission-root ../fluidsbench-submission --check
+python3 bin/check_dataset_pages.py --submission-root ../intake
+python3 bin/check_pressure_references.py --submission-root ../intake
+python3 bin/check_profile_contract.py --submission-root ../fluidsbench-submission --schema-root ../intake
+python3 bin/prepare_submission_status.py --submission-root ../intake --release-root ../fluidsbench-submission --check
 ruby bin/check_launch_contract.rb
-node --test tests/test_launch.js tests/test_leaderboard_compute.js tests/test_leaderboard_scores.js
+node --test tests/*.js
+FLUIDSBENCH_SUBMISSION_ROOT=../intake node --test tests/test_official_profile_publication.js
 JEKYLL_ENV=production bundle exec jekyll build --lsi
 ```
 

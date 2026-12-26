@@ -20,6 +20,7 @@ const binding = manifest.data_release.profile_ground_truth_publication || {
   manifest_sha256: sha(fs.readFileSync(path.join(root, "assets/data/profile-ground-truth/profile-truth-publication-v1/manifest.json"))),
 };
 const publicationPath = path.join(root, "assets/data/profile-ground-truth", binding.release_id, "manifest.json");
+assert.equal(sha(fs.readFileSync(publicationPath)), binding.manifest_sha256, "pinned publication bytes match the selected manifest");
 
 function runtime(mutate = null) {
   const selected = structuredClone(manifest);
@@ -35,7 +36,7 @@ function runtime(mutate = null) {
     const url = new URL(value);
     const marker = "/assets/";
     const offset = url.pathname.indexOf(marker);
-    const target = path.resolve(root, offset >= 0 ? url.pathname.slice(offset + 1) : "absent");
+    const target = url.href === binding.manifest_url ? publicationPath : path.resolve(root, offset >= 0 ? url.pathname.slice(offset + 1) : "absent");
     const exists = target.startsWith(root + path.sep) && fs.existsSync(target);
     const bytes = target === publicationPath ? publicationBytes : exists ? fs.readFileSync(target) : Buffer.alloc(0);
     return {
@@ -117,11 +118,25 @@ test("official publication loads native CFD reference indices for every open dat
       truth.release_id,
       dataset.slug === "airfrans"
         ? "airfrans-native-profile-truth-v1"
-        : (manifest.data_release.profile_ground_truth_overrides?.[dataset.slug] || manifest.data_release.profile_ground_truth).release_id
+        : dataset.slug === "hiliftaeroml"
+          ? dataset.profile_definition.profile_ground_truth.release_id
+          : (manifest.data_release.profile_ground_truth_overrides?.[dataset.slug] || manifest.data_release.profile_ground_truth).release_id
     );
     assert.ok(index.caseSetId || index.index, dataset.slug);
   }
-  assert.equal(api.publicationDataset({ dataset_id: "hiliftaeroml" }), undefined, "closed dataset is not promoted");
+  const hilift = manifest.datasets.find((entry) => entry.slug === "hiliftaeroml");
+  const published = api.publicationDataset({ dataset_id: "hiliftaeroml" });
+  if (hilift.scoring_support.status === "official") {
+    assert.equal(published.browser_profile_truth.dataset.compact_profile_truth.plot_only, true);
+    assert.equal(published.submission_profile_ground_truth.manifest_sha256, hilift.profile_definition.profile_ground_truth.manifest_sha256);
+    for (const mutate of [
+      (entry) => (entry.browser_profile_truth.dataset.compact_profile_truth.plot_only = false),
+      (entry) => (entry.submission_profile_ground_truth = entry.browser_profile_truth.dataset.compact_profile_truth),
+    ]) {
+      const invalid = runtime((p) => mutate(p.datasets.find((entry) => entry.id === hilift.slug)));
+      await assert.rejects(invalid.ensureGroundTruthManifest(), /publication/);
+    }
+  } else assert.equal(published, undefined, "historical releases retain their original official datasets");
 });
 
 test("official publication rejects changed references even when their manifest checksum is updated", async () => {

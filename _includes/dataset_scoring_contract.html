@@ -102,7 +102,7 @@
               pressure <code>PROJ(AVG(P))</code> and wall shear <code>AVG(TAU_WALL(0))</code>, <code>AVG(TAU_WALL(1))</code>,
               <code>AVG(TAU_WALL(2))</code>. The public <code>boundary_dual_area_*.npy</code> uses the identical native-point order.
             </td>
-            <td>Every native boundary point, preserving raw point IDs and order</td>
+            <td>Both scopes require every native boundary point, preserving raw point IDs and order</td>
             <td>Area-weighted primary; unweighted point (each point counts equally) secondary</td>
           </tr>
           <tr>
@@ -111,7 +111,7 @@
               <code>geo_LHC&lt;id&gt;_AoA_&lt;angle&gt;/volume_geo_LHC&lt;id&gt;_AoA_&lt;angle&gt;.vtu.tgz</code>, VTK <code>PointData</code>:
               pressure <code>avg(P)</code> and three-component velocity <code>avg(u)</code>
             </td>
-            <td>Every native point retained by raw Float32 <code>avg(P) != 0.0</code>, before normalization</td>
+            <td>Combined scope only. Include every native point retained by raw Float32 <code>avg(P) != 0.0</code>, before normalization</td>
             <td>One equal weight per retained valid point; no volume-weighted secondary metric</td>
           </tr>
           {% when "drivaernetplusplus" %}
@@ -225,7 +225,7 @@
       {% elsif include.slug == "hiliftaeroml" %}
       <li>
         Use the published native nodal dual area for primary surface relative L2, and retain equal-node surface relative L2 as a secondary diagnostic.
-        Each retained valid volume point contributes one unit weight; this candidate has no dual-volume weighting requirement.
+        For combined predictions, each retained valid volume point contributes one unit weight.
       </li>
       <li>
         Score relative errors on <code>(P-p_inf)/q_inf</code>, <code>tau_wall/q_inf</code> and <code>U/|U_inf|</code>. For vector relative L2, one
