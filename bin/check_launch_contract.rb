@@ -33,6 +33,7 @@ def site_for(phase = "announced")
   }
   config = {
     "launch" => { "phase" => phase }, "url" => "https://fluidsbench.org",
+    "leaderboard_source_ref" => data["submission_status"]["release_commit"],
     "submission_source_ref" => data["submission_status"]["source_commit"],
     "preview_mode" => true
   }
@@ -138,6 +139,10 @@ check(site.config["launch"]["leaderboard_visible"], "official pinned release can
 site.config["leaderboard_manifest_sha256"] = "0" * 64
 rejected(site, "wrong release digest was accepted")
 
+site = site_for("live")
+site.config["leaderboard_source_ref"] = "0" * 40
+rejected(site, "wrong release artifact commit was accepted")
+
 # Opening dev intake cannot change the production launch or redirect PRs to main.
 site = site_for("collecting")
 site.config.merge!({ "baseurl" => "/review-x4n7q9m2vk6p", "submission_target_branch" => "dev" })
@@ -156,6 +161,7 @@ end
 site = site_for("collecting")
 site.config.merge!(YAML.load_file(File.join(ROOT, "_config_preview.yml")))
 # The development preview pins its own availability source independently of production.
+site.data["submission_status"]["release_commit"] = site.config["leaderboard_source_ref"]
 site.data["submission_status"]["source_commit"] = site.config["submission_source_ref"]
 site.time = Time.iso8601(site.data["launch"].merge(site.config["launch"]).fetch("reveal_at"))
 check(site.time == Time.utc(2026, 12, 6, 11, 59, 59), "AoE deadline has the wrong UTC instant")

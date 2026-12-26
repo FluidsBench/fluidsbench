@@ -225,6 +225,7 @@ const context = {
     addEventListener() {},
     clearTimeout,
     crypto: webcrypto,
+    FluidsBenchAcceptingSubmissions: true,
     location: { href: "https://fluidsbench.org/", hostname: "fluidsbench.org" },
     setTimeout,
   },
@@ -269,7 +270,6 @@ assert.equal(api.decimalHalfUp(-91.4564999999999, 3), -91.456);
   api.state.manifest = manifest;
   api.state.metrics = new Map(manifest.metric_definitions.map((definition) => [definition.id, definition]));
   // Exercise component rendering with an in-memory fixture, keeping the public feed empty.
-  displayConfig.hiliftaeroml.coming_soon = false;
   api.state.dataset = "HiLiftAeroML";
   const dataset = manifest.datasets.find((item) => item.name === api.state.dataset);
   const entry = { model: "Synthetic UI fixture", dataset: "HiLiftAeroML", metric_values: {} };
@@ -285,7 +285,6 @@ assert.equal(api.decimalHalfUp(-91.4564999999999, 3), -91.456);
   assert.match(html, /Matches the recorded overall score/);
   assert.match(api.scoreNumberHtml(0.734567891, 3), /data-precise="0.734567891"/);
   assert.match(api.scoreNumberHtml(15, 2, "%"), />15%<\/span>/);
-  displayConfig.hiliftaeroml.coming_soon = true;
   api.state.dataset = "DrivAerML";
   const scopeHtml = api.scoreBreakdownHtml({ model: "Scope test", prediction_scope: "surface_only", metric_values: {} });
   assert.match(scopeHtml, /Unavailable for this scope/);
@@ -2446,6 +2445,8 @@ function verifyDatasetSubmissionAvailability() {
     ],
   };
   api.state.dataset = "Pending";
+  api.state.split = "Full";
+  api.state.manifest.datasets[0].splits = [{ id: "full", name: "Full" }];
   api.renderSubmissionAvailability();
   assert.equal(elements.get("open-submission-repo").disabled, true);
   assert.equal(elements.get("open-submission-repo").hidden, true);
@@ -2455,6 +2456,11 @@ function verifyDatasetSubmissionAvailability() {
     status: "official",
     release_id: "pending-scoring-v1",
     submissions_open: true,
+  };
+  api.renderSubmissionAvailability();
+  assert.equal(elements.get("open-submission-repo").disabled, true, "an official release cannot authorize new submissions by itself");
+  context.window.FluidsBenchSubmissionAvailability = {
+    pending: { open: true, scoring_release_id: "pending-scoring-v1", guide: "QUICKSTART.md", open_splits: [{ id: "full" }] },
   };
   api.renderSubmissionAvailability();
   assert.equal(elements.get("open-submission-repo").disabled, false);
@@ -2782,8 +2788,8 @@ async function verifyComingSoonSelection() {
     assert.equal(api.viewSearchParams().get("dataset"), "drivaernetplusplus", "new shared links use the canonical dataset ID");
     assert.deepEqual(
       Array.from(api.datasetEntries(), (dataset) => dataset.slug).sort(),
-      ["ahmedml", "airfrans", "drivaerml", "drivaernetplusplus", "windsorml"],
-      "only the five open datasets may expose leaderboard results"
+      ["ahmedml", "airfrans", "drivaerml", "drivaernetplusplus", "hiliftaeroml", "windsorml"],
+      "only the six open datasets may expose leaderboard results"
     );
     const options = api.datasetOptions();
     assert.equal(options.length, 10);
@@ -2792,7 +2798,7 @@ async function verifyComingSoonSelection() {
         options.filter((option) => option.disabled),
         (option) => option.value
       ).sort(),
-      ["BlendedNet", "Ground-Wing", "HiLiftAeroML", "Rotor37", "VKI-LS59"]
+      ["BlendedNet", "Ground-Wing", "Rotor37", "VKI-LS59"]
     );
     assert.ok(options.filter((option) => option.disabled).every((option) => option.label.endsWith(" — Coming soon")));
     context.document.createElement = () => ({});
@@ -2806,7 +2812,7 @@ async function verifyComingSoonSelection() {
       },
     };
     api.populateSelect(select, options, "Rotor37");
-    assert.equal(select.children.filter((option) => option.disabled).length, 5, "upcoming options must be natively disabled");
+    assert.equal(select.children.filter((option) => option.disabled).length, 4, "upcoming options must be natively disabled");
     assert.notEqual(select.value, "Rotor37", "a disabled dataset cannot become the default");
     api.state.manifest = { ...manifest, datasets: manifest.datasets.filter((dataset) => !displayConfig[dataset.slug]?.coming_soon) };
     assert.equal(api.datasetOptions().length, 10, "coming-soon labels must not depend on published result feeds");
@@ -2926,6 +2932,28 @@ async function verifyOpenDatasetAndClosedSplitStates() {
       api.renderSubmissionAvailability();
       assert.equal(elements.get("submission-status").textContent, "Submissions open");
     }
+    const hilift = api.state.manifest.datasets.find((dataset) => dataset.slug === "hiliftaeroml");
+    assert.equal(hilift.splits.length, 14);
+    const guideLink = {};
+    elements.set("empty-submission-guide", guideLink);
+    api.state.dataset = hilift.name;
+    for (const split of hilift.splits) {
+      api.state.split = split.name;
+      api.renderSubmissionAvailability();
+      assert.equal(elements.get("submission-status").textContent, "Submissions open");
+      assert.equal(elements.get("open-submission-repo").hidden, false);
+    }
+    api.renderReleaseMetadata();
+    assert.equal(guideLink.hidden, false);
+    assert.match(guideLink.href, /benchmark-specs\/hiliftaeroml\/QUICKSTART.md$/);
+    const availability = context.window.FluidsBenchSubmissionAvailability.hiliftaeroml;
+    availability.open = false;
+    api.renderReleaseMetadata();
+    assert.equal(guideLink.hidden, true);
+    assert.equal(elements.get("open-submission-repo").hidden, true);
+    availability.open = true;
+    api.state.dataset = "AirfRANS";
+    api.state.split = "Full";
     // Isolate display-state scenarios from the selected release's actual rows.
     api.state.manifest.datasets.forEach((dataset) => {
       dataset.submission_count = 0;
@@ -3011,15 +3039,9 @@ verifyNativeProfilesOnMain()
   .then(() => verifyNativeV3CpDisplayCoordinates())
   .then(() => verifyCurrentRun419ProfileFixture())
   .then(() => verifyRetainedNativeRun419Bundle())
-  .then(() => {
-    displayConfig.hiliftaeroml.coming_soon = false;
-  })
   .then(() => verifyHiLiftVelocityStorageDecoder())
   .then(() => verifyHiLiftCompactProfileOverlay())
-  .then(() => {
-    displayConfig.hiliftaeroml.coming_soon = true;
-    return verifyGeneratedClaimRecords();
-  })
+  .then(() => verifyGeneratedClaimRecords())
   .then(() => {
     verifyPredictionEvidenceLabels();
     verifyDatasetSubmissionAvailability();

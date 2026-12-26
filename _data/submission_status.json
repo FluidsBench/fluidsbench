@@ -1,5 +1,6 @@
 {
-  "source_commit": "f82962a3f9c8bd6c48256c23442dbcd1bfc864dc",
+  "source_commit": "bcc97f9867ff45014e61a0c633a3cc75c770323d",
+  "release_commit": "f82962a3f9c8bd6c48256c23442dbcd1bfc864dc",
   "manifest_sha256": "10e48091f84efbbeaf8cb82d02929423b21f0a2310f9bfd4de1ed4302bfb2708",
   "release": {
     "id": "fluidsbench-dec2026-v2",
@@ -145,12 +146,69 @@
       ]
     },
     "hiliftaeroml": {
-      "open": false,
+      "open": true,
       "dev_candidate": false,
-      "guide": null,
-      "specification_sha256": "98a27f0bb7d543bb29685077978b18d4ceb053465812f917cdff3d81bef4b397",
-      "scoring_release_id": null,
-      "open_splits": []
+      "guide": "benchmark-specs/hiliftaeroml/QUICKSTART.md",
+      "specification_sha256": "60e2e16ecfd565441274aaa21a3611033d2e82b2a8a95af9558c0302bfe5d283",
+      "scoring_release_id": "hiliftaeroml-native-all-splits-support-v1",
+      "open_splits": [
+        {
+          "id": "full",
+          "label": "Full"
+        },
+        {
+          "id": "medium",
+          "label": "Medium"
+        },
+        {
+          "id": "scarce",
+          "label": "Scarce"
+        },
+        {
+          "id": "super_scarce",
+          "label": "Super scarce"
+        },
+        {
+          "id": "geometry",
+          "label": "Geometry"
+        },
+        {
+          "id": "geometry_medium",
+          "label": "Geometry medium"
+        },
+        {
+          "id": "geometry_scarce",
+          "label": "Geometry scarce"
+        },
+        {
+          "id": "geometry_super_scarce",
+          "label": "Geometry super scarce"
+        },
+        {
+          "id": "single_aoa_4",
+          "label": "AoA 4"
+        },
+        {
+          "id": "single_aoa_12",
+          "label": "AoA 12"
+        },
+        {
+          "id": "single_aoa_22",
+          "label": "AoA 22"
+        },
+        {
+          "id": "aoa",
+          "label": "AoA extrapolation"
+        },
+        {
+          "id": "deflection",
+          "label": "Deflection"
+        },
+        {
+          "id": "stall",
+          "label": "Stall"
+        }
+      ]
     },
     "airfrans": {
       "open": true,

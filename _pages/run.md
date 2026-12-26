@@ -59,9 +59,10 @@ hide_header_background: true
         <h3>{{ site.data.dataset_catalog[slug].name }} <span>{% if dev_candidate %}Accepting for preview{% elsif availability.open and site.launch.accepting_submissions %}Open for submissions{% elsif availability.open %}Ready for opening{% else %}Coming soon{% endif %}</span></h3>
         {% if availability.open and site.launch.accepting_submissions %}
         <p>Open splits: {% for split in availability.open_splits %}{{ split.label }}{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
+        {% if slug == 'hiliftaeroml' %}<p>Native v3 accepts surface only (up to 60/100) or surface and volume (up to 100/100). Use the quickstart to install scoring profiles before validation.</p>{% endif %}
         {% if slug == 'airfrans' %}<p>Reynolds extrapolation is closed. <a href="{{ source_root }}/benchmark-specs/airfrans/RELEASES.md">Support downloads and submission guide ↗</a></p>{% endif %}
         {% endif %}
-        {% if availability.guide %}<p><a href="{{ source_root }}/{{ availability.guide }}">Participant quickstart ↗</a></p>{% endif %}
+        {% if availability.guide %}<p><a href="{{ site.submission_repository_url }}/blob/{{ source_ref }}/{{ availability.guide }}">Participant quickstart ↗</a></p>{% endif %}
         <div class="launch-submit-links"><a href="{{ '/datasets/' | append: slug | append: '/' | relative_url }}">Dataset guide →</a><a href="{{ source_root }}/benchmark-specs/{{ slug }}">Evaluation requirements ↗</a>
         {% if dev_candidate or availability.open and site.launch.accepting_submissions %}<a href="{{ site.submission_repository_url }}/compare">Open a submission PR ↗</a>{% endif %}</div>
         {% endif %}
@@ -97,7 +98,7 @@ python3 -m reference.example_calculation</code></pre>
     <li><div><h3>Generate predictions</h3><p>Run your model on the specified evaluation cases. Map predictions onto every required scoring location, even if your model uses a different mesh or representation.</p><a href="{{ source_root }}/benchmark-specs">Dataset specifications <span aria-hidden="true">↗</span></a></div></li>
     <li><div><h3>Evaluate and package the evidence</h3><p>Use the reference tools and dataset instructions to calculate metrics, extract profiles and record your model, evaluation and spatial coverage.</p><a href="{{ source_root }}/examples/v3-template">Result package template <span aria-hidden="true">↗</span></a><span class="ux-link-separator" aria-hidden="true">·</span><a href="{{ source_root }}/METHODOLOGY.md">Methodology guide <span aria-hidden="true">↗</span></a></div></li>
     <li><div><h3>Validate your package</h3><p>Validate the generated result directory before opening a pull request. Replace the placeholders with your dataset and submission IDs.</p><pre class="ux-inline-code"><code>python3 scripts/validate_submission.py {% if site.launch.dev_intake %}--dev-intake {% endif %}--contributor-stage \
-  submissions/&lt;dataset-id&gt;/&lt;submission-id&gt;</code></pre><p class="ux-small-note">Use this command for a dataset currently accepting submissions above. Maintainers review the package before publication.</p></div></li>
+  submissions/&lt;dataset-id&gt;/&lt;submission-id&gt;</code></pre><p class="ux-small-note">For HiLiftAeroML, set <code>FLUIDSBENCH_HILIFT_PROFILES</code> to the scoring profiles used for packaging. See the <a href="#hiliftaeroml">HiLiftAeroML quickstart</a> for the full command. Maintainers review the package before publication.</p></div></li>
   </ol>
 </section>
 

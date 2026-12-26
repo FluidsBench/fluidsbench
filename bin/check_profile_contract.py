@@ -3942,9 +3942,15 @@ def check(submission_root: Path, *, schema_root: Path | None = None) -> list[str
         try:
             payload = publication_path.read_bytes()
             errors.extend(publication_errors(payload, publication_binding, submission_manifest, catalog=ground_truth_manifest))
-            if payload != (submission_root / "benchmark-specs" / f"{publication_binding['release_id']}.json").read_bytes():
+            name = publication_binding["release_id"]
+            source = submission_root / "benchmark-specs" / name / "manifest.json"
+            if not source.is_file():
+                source = submission_root / "benchmark-specs" / f"{name}.json"
+            if payload != source.read_bytes():
                 errors.append("website and submission profile truth publication manifests differ")
-            if (ROOT / "bin/profile_truth_publication.py").read_bytes() != (submission_root / "scripts/profile_truth_publication.py").read_bytes():
+            # The validator follows the current schemas and also checks historical publications.
+            validator = (schema_root or submission_root) / "scripts/profile_truth_publication.py"
+            if (ROOT / "bin/profile_truth_publication.py").read_bytes() != validator.read_bytes():
                 errors.append("website and submission profile truth publication validators differ")
             for dataset in json.loads(payload)["datasets"]:
                 browser = dataset["browser_profile_truth"]

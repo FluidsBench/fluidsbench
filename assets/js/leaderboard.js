@@ -2614,6 +2614,22 @@
       : null;
   }
 
+  function validHiLiftPlotDeclaration(truth) {
+    return (
+      truth?.source_kind === "native_cfd" &&
+      truth.analytical_dummy === false &&
+      truth.plot_only === true &&
+      truth.release_id === hiLiftCompactTruthReleaseId &&
+      truth.format === hiLiftCompactTruthSchemas.format &&
+      truth.profile_contract_id === hiLiftCompactProfileContractId &&
+      truth.profile_contract_sha256 === hiLiftCompactProfileContractSha256 &&
+      truth.case_count === hiLiftCompactTruthCaseCount &&
+      truth.case_set_count === hiLiftCompactTruthCaseSetCount &&
+      truth.master_index_file === "datasets/hiliftaeroml/compact-all1355-v1/index.json" &&
+      truth.master_index_sha256 === "5473aca0d923b8801ddd6e4788fe3597c748370b20668b780fe5dea749ea57a2"
+    );
+  }
+
   function validateTruthPublication(publication, catalog, binding) {
     const release = publication?.data_release || {};
     if (
@@ -2656,11 +2672,17 @@
       }
       let expectedSubmission = dataRelease().profile_ground_truth_overrides?.[dataset.slug] || dataRelease().profile_ground_truth;
       if (browser.kind === "catalog_dataset") {
+        // The compact HiLift curves are a visual reference. Only the native v3
+        // scoring profiles can be used to verify a submitted result.
+        const hilift = dataset.slug === "hiliftaeroml";
+        if (hilift) expectedSubmission = dataset.profile_definition?.profile_ground_truth;
         const native = browser.dataset?.native_profile_truth;
+        const validReference = hilift
+          ? !native && validHiLiftPlotDeclaration(browser.dataset?.compact_profile_truth)
+          : native?.source_kind === "native_cfd" && native.analytical_dummy === false;
         if (
           browser.dataset?.id !== dataset.slug ||
-          native?.source_kind !== "native_cfd" ||
-          native.analytical_dummy !== false ||
+          !validReference ||
           !jsonStructuresEqual(
             browser.dataset,
             catalog.datasets?.find((candidate) => candidate.id === dataset.slug)
@@ -3042,18 +3064,7 @@
       const indexedIds = caseIds(cached.data);
       const indexedChunks = cached.data?.chunks || [];
       const masterIndexUrl = fileUrl(declaration?.master_index_file, state.groundTruthManifestProvenance?.base_url || groundTruthBaseUrl);
-      if (
-        declaration?.source_kind !== "native_cfd" ||
-        declaration?.analytical_dummy !== false ||
-        declaration?.plot_only !== true ||
-        declaration?.release_id !== hiLiftCompactTruthReleaseId ||
-        declaration?.format !== hiLiftCompactTruthSchemas.format ||
-        declaration?.profile_contract_id !== hiLiftCompactProfileContractId ||
-        declaration?.profile_contract_sha256 !== hiLiftCompactProfileContractSha256 ||
-        declaration?.case_count !== hiLiftCompactTruthCaseCount ||
-        declaration?.case_set_count !== hiLiftCompactTruthCaseSetCount ||
-        !validSha256(declaration?.master_index_sha256)
-      ) {
+      if (!validHiLiftPlotDeclaration(declaration)) {
         throw new Error(`${datasetName} compact Native CFD truth lacks its exact public plot-release declaration`);
       }
       if (!state.groundTruthIndexes.has(masterIndexUrl)) {
@@ -3901,15 +3912,21 @@
 
   function renderSubmissionAvailability() {
     const dataset = activeDataset();
-    const support = record(dataset?.scoring_support);
-    const supportStatus = String(firstValue(support.status, dataset?.scoring_support_status, "not_published"));
-    const workflowOpen = support.submissions_open === true;
-    const availability = window.FluidsBenchSubmissionAvailability?.[activeDatasetSlug()] || {};
-    const devCandidate = window.FluidsBenchDevIntake === true && dataRelease().source_ref === "dev" && availability.dev_candidate === true;
-    const splitId = activeSplitDefinition()?.id;
+    const availability = window.FluidsBenchSubmissionAvailability?.[activeDatasetSlug()];
+    const devCandidate = window.FluidsBenchDevIntake === true && dataRelease().source_ref === "dev" && availability?.dev_candidate === true;
+    const split = activeSplitDefinition();
+    // Live intake can open or close independently of the immutable results.
     const open =
       devCandidate ||
-      (supportStatus === "official" && workflowOpen && (!availability.open_splits || availability.open_splits.some((split) => split.id === splitId)));
+      Boolean(
+        window.FluidsBenchAcceptingSubmissions &&
+          availability?.open === true &&
+          availability.scoring_release_id &&
+          availability.guide &&
+          split &&
+          !splitIsClosed(split, dataset) &&
+          Array.isArray(availability.open_splits)
+      );
     const status = element("submission-status");
     const button = element("open-submission-repo");
     if (status) {
@@ -3918,7 +3935,7 @@
       status.title = devCandidate
         ? "Submit a result for review and preview display."
         : open
-          ? `${dataset.name} submissions use ${support.release_id || "the official scoring-support release"}.`
+          ? `${dataset.name} submissions use ${availability.scoring_release_id}.`
           : "Submissions are closed for this selection.";
     }
     if (button) {
@@ -3926,45 +3943,58 @@
       button.hidden = !open;
       button.textContent = "Submit a result";
     }
+    const destination = open ? submissionGuideUrl() : "";
     const mobileLink = element("mobile-submit-result");
     if (mobileLink) {
-      const destination = open ? submissionGuideUrl() : "";
       mobileLink.href = destination;
       mobileLink.hidden = !destination;
     }
+    return destination;
   }
 
   function renderReleaseMetadata() {
     const release = dataRelease();
-    renderSubmissionAvailability();
+    const guide = renderSubmissionAvailability();
     const dataWarning = element("leaderboard-data-warning");
     const dataWarningTitle = element("leaderboard-data-warning-title");
     const dataWarningText = element("leaderboard-data-warning-text");
     const officialRelease = release.status === "official";
     const emptyRelease = state.manifest?.datasets?.every((dataset) => dataset.submission_count === 0) === true;
+    const hiLiftEmpty = activeDatasetSlug() === "hiliftaeroml" && activeDataset()?.submission_count === 0;
     const windsorTruthOnly = activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0;
     if (dataWarning) {
-      const standardReleaseNotice = officialRelease && !emptyRelease && !windsorTruthOnly;
+      const standardReleaseNotice = officialRelease && !emptyRelease && !windsorTruthOnly && !hiLiftEmpty;
       dataWarning.className = `leaderboard-data-warning${officialRelease ? " is-official" : ""}${
         standardReleaseNotice ? " has-official-results" : ""
       }`;
     }
+    const guideLink = element("empty-submission-guide");
+    if (guideLink) {
+      guideLink.hidden = !hiLiftEmpty || !guide;
+      guideLink.href = guideLink.hidden ? "" : guide;
+    }
     if (dataWarningTitle)
-      dataWarningTitle.textContent = emptyRelease
-        ? "No results yet"
-        : windsorTruthOnly
-          ? "Native CFD ground truth"
-          : officialRelease
-            ? "Official release"
-            : "Prototype results";
+      dataWarningTitle.textContent = hiLiftEmpty
+        ? guide
+          ? "HiLiftAeroML is open for submissions."
+          : "HiLiftAeroML"
+        : emptyRelease
+          ? "No results yet"
+          : windsorTruthOnly
+            ? "Native CFD ground truth"
+            : officialRelease
+              ? "Official release"
+              : "Prototype results";
     if (dataWarningText) {
-      dataWarningText.textContent = emptyRelease
-        ? " — the leaderboard is ready for its first reviewed model submissions."
-        : windsorTruthOnly
-          ? " — reference profiles for all eight WindsorML splits are available below. No model results have been published for this dataset yet."
-          : officialRelease
-            ? " — submitted packages are validated and maintainer-approved."
-            : " — dev preview containing retained examples and reviewed results; not citable or suitable for official leaderboard claims.";
+      dataWarningText.textContent = hiLiftEmpty
+        ? "No model results have been published yet."
+        : emptyRelease
+          ? " — the leaderboard is ready for its first reviewed model submissions."
+          : windsorTruthOnly
+            ? " — reference profiles for all eight WindsorML splits are available below. No model results have been published for this dataset yet."
+            : officialRelease
+              ? " — submitted packages are validated and maintainer-approved."
+              : " — dev preview containing retained examples and reviewed results; not citable or suitable for official leaderboard claims.";
     }
     element("leaderboard-release-id").textContent = release.id || "Unversioned";
     const details = [];
@@ -5221,11 +5251,13 @@
       cell.colSpan = Math.max(1, activeColumns().length);
       cell.className = "leaderboard-empty";
       cell.textContent =
-        state.manifest?.datasets?.every((dataset) => dataset.submission_count === 0) === true
-          ? "No model results have been published yet."
-          : activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0
-            ? "No WindsorML model results yet. Explore native CFD ground-truth profiles below."
-            : "No leaderboard rows match this dataset, split, and model type.";
+        activeDatasetSlug() === "hiliftaeroml" && activeDataset()?.submission_count === 0
+          ? "No HiLiftAeroML results published yet."
+          : state.manifest?.datasets?.every((dataset) => dataset.submission_count === 0) === true
+            ? "No model results have been published yet."
+            : activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0
+              ? "No WindsorML model results yet. Explore native CFD ground-truth profiles below."
+              : "No leaderboard rows match this dataset, split, and model type.";
       row.appendChild(cell);
       body.appendChild(row);
       return;
@@ -10734,7 +10766,7 @@
     renderScatterChart();
     void prepareRegionalExplorer();
     void refreshProfileContext();
-    const truthOnly = activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0;
+    const truthOnly = ["windsorml", "hiliftaeroml"].includes(activeDatasetSlug()) && activeDataset()?.submission_count === 0;
     element("leaderboard-radar-panel").hidden = truthOnly;
     element("comparison-model-description").closest("fieldset").hidden = truthOnly;
     renderProfileExplorer();

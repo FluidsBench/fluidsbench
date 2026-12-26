@@ -19,9 +19,10 @@ submission_repository_url: https://github.com/FluidsBench/fluidsbench-submission
 website_repository_url: https://github.com/FluidsBench/fluidsbench
 leaderboard_base_url: https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/refs/tags/fluidsbench-dec2026-v2/
 leaderboard_manifest_sha256: 10e48091f84efbbeaf8cb82d02929423b21f0a2310f9bfd4de1ed4302bfb2708
-# Participant documentation and contracts are pinned to the official release artifact.
+# Published results and current submission instructions advance independently.
+leaderboard_source_ref: f82962a3f9c8bd6c48256c23442dbcd1bfc864dc
 submission_target_branch: main
-submission_source_ref: f82962a3f9c8bd6c48256c23442dbcd1bfc864dc
+submission_source_ref: bcc97f9867ff45014e61a0c633a3cc75c770323d
 # Public community invite: no expiry or use limit; opens the start-here channel.
 community_discord_url: "https://discord.gg/zVZsXAeVKp"
 leaderboard_preview_enabled: false

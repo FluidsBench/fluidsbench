@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: fluidsbench
-      - name: Read the website's pinned submission commit
+      - name: Read the pinned submission and leaderboard commits
         id: submission
         run: |
           SOURCE_REF=$(ruby -ryaml -e 'puts YAML.load_file("fluidsbench/_config.yml").fetch("submission_source_ref")')
@@ -23,24 +23,45 @@ jobs:
             echo "submission_source_ref must be a full Git commit SHA" >&2
             exit 1
           fi
+          RELEASE_REF=$(ruby -ryaml -e 'puts YAML.load_file("fluidsbench/_config.yml").fetch("leaderboard_source_ref")')
+          [[ "$RELEASE_REF" =~ ^[0-9a-f]{40}$ ]] || exit 1
           echo "ref=$SOURCE_REF" >> "$GITHUB_OUTPUT"
+          echo "release=$RELEASE_REF" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: FluidsBench/fluidsbench-submission
           ref: ${{ steps.submission.outputs.ref }}
+          path: intake
+          sparse-checkout: |
+            benchmark-specs
+            docs
+            leaderboard
+            schemas
+            scripts
+      - uses: actions/checkout@v4
+        with:
+          repository: FluidsBench/fluidsbench-submission
+          ref: ${{ steps.submission.outputs.release }}
           path: fluidsbench-submission
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python fluidsbench/bin/check_dataset_pages.py --submission-root fluidsbench-submission
-      - run: python fluidsbench/bin/check_pressure_references.py
+      - run: python fluidsbench/bin/check_dataset_pages.py --submission-root intake
+      - run: python fluidsbench/bin/check_pressure_references.py --submission-root intake
       - run: python fluidsbench/bin/export_profile_locations.py --submission-root fluidsbench-submission --check
-      - run: python fluidsbench/bin/check_profile_contract.py --submission-root fluidsbench-submission --schema-root fluidsbench-submission
-      - run: python fluidsbench/bin/prepare_submission_status.py --submission-root fluidsbench-submission --check
+      - run: python fluidsbench/bin/check_profile_contract.py --submission-root fluidsbench-submission --schema-root intake
+      - run: python fluidsbench/bin/prepare_submission_status.py --submission-root intake --release-root fluidsbench-submission --check
+      - name: Verify the current scoring and browser profile references
+        run: |
+          python fluidsbench/bin/check_release_snapshot.py check-profile-truth \
+            --manifest intake/leaderboard/manifest.json \
+            --ground-truth fluidsbench/assets/data/profile-ground-truth/manifest.json \
+            --publication fluidsbench/assets/data/profile-ground-truth/profile-truth-publication-v4/manifest.json
       - run: ruby fluidsbench/bin/check_launch_contract.rb
       - run: node --test fluidsbench/tests/test_display_replacements.js fluidsbench/tests/test_launch.js fluidsbench/tests/test_open_session.js fluidsbench/tests/test_session_recording.js fluidsbench/tests/test_leaderboard_compute.js fluidsbench/tests/test_compute_chart.js fluidsbench/tests/test_leaderboard_scores.js fluidsbench/tests/test_leaderboard_verification.js fluidsbench/tests/test_profile_locations.js fluidsbench/tests/test_drivaernetplusplus_profiles.js
       - run: node fluidsbench/bin/check_leaderboard_claim_ui.js
       - run: node --test fluidsbench/tests/test_official_profile_publication.js
+      - run: FLUIDSBENCH_SUBMISSION_ROOT="$GITHUB_WORKSPACE/intake" node --test fluidsbench/tests/test_official_profile_publication.js
       - run: python -m unittest discover -s fluidsbench/tests -p "test_*.py"
       - name: Checkout current main leaderboard data
         if: github.base_ref == 'main' || github.ref_name == 'main'
