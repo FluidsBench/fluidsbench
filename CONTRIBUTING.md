@@ -26,7 +26,7 @@ Open <http://localhost:8080>. Changes are rebuilt automatically.
 
 ### Native Jekyll
 
-With Ruby 3.2, Bundler, Python, and Jupyter available:
+Install Ruby 3.2, Bundler, Python and ImageMagick with WebP support. Jekyll uses the `convert` command to generate responsive images.
 
 ```bash
 bundle install
