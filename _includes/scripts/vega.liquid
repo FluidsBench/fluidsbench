@@ -1,4 +1,5 @@
-{% if page.chart and page.chart.vega_lite %}
+{% if page.chart.vega_lite or page.chart.vega_export %}
+  {% capture vega_scripts %}
   <script
     defer
     src="https://cdn.jsdelivr.net/npm/vega@{{ site.vega.version }}/build/vega.min.js"
@@ -18,30 +19,36 @@
     crossorigin="anonymous"
   ></script>
 
-  <script>
-    let theme = determineComputedTheme();
+  {% endcapture %}
+  {% if page.chart.vega_export %}
+    <template id="figure-export-scripts">{{ vega_scripts }}</template>
+  {% else %}
+    {{ vega_scripts }}
+    <script>
+      let theme = determineComputedTheme();
 
-    /* Create vega lite chart as another node and hide the code block, appending the vega lite node after it
+      /* Create vega lite chart as another node and hide the code block, appending the vega lite node after it
        this is done to enable retrieving the code again when changing theme between light/dark */
-    document.onreadystatechange = () => {
-      if (document.readyState === 'complete') {
-        document.querySelectorAll('pre>code.language-vega_lite').forEach((elem) => {
-          const jsonData = elem.textContent;
-          const backup = elem.parentElement;
-          backup.classList.add('unloaded');
-          /* create vega lite node */
-          let chartElement = document.createElement('div');
-          chartElement.classList.add('vega-lite');
-          backup.after(chartElement);
+      document.onreadystatechange = () => {
+        if (document.readyState === 'complete') {
+          document.querySelectorAll('pre>code.language-vega_lite').forEach((elem) => {
+            const jsonData = elem.textContent;
+            const backup = elem.parentElement;
+            backup.classList.add('unloaded');
+            /* create vega lite node */
+            let chartElement = document.createElement('div');
+            chartElement.classList.add('vega-lite');
+            backup.after(chartElement);
 
-          /* Embed the visualization in the container */
-          if (theme === 'dark') {
-            vegaEmbed(chartElement, JSON.parse(jsonData), { theme: 'dark' });
-          } else {
-            vegaEmbed(chartElement, JSON.parse(jsonData));
-          }
-        });
-      }
-    };
-  </script>
+            /* Embed the visualization in the container */
+            if (theme === 'dark') {
+              vegaEmbed(chartElement, JSON.parse(jsonData), { theme: 'dark' });
+            } else {
+              vegaEmbed(chartElement, JSON.parse(jsonData));
+            }
+          });
+        }
+      };
+    </script>
+  {% endif %}
 {% endif %}

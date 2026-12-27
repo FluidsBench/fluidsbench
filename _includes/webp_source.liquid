@@ -1,0 +1,9 @@
+{% assign extension = include.path | split: '.' | last | prepend: '.' %}
+{% if site.imagemagick.enabled and site.imagemagick.input_formats contains extension %}
+  {% assign stem = include.path | remove: extension | relative_url %}
+  <source
+    type="image/webp"
+    sizes="{{ include.sizes }}"
+    srcset="{% for width in site.imagemagick.widths %}{{ stem }}-{{ width }}.webp {{ width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+  >
+{% endif %}

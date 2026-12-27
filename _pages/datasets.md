@@ -24,14 +24,16 @@ wide: true
     {% unless site.data.leaderboard_display[slug].hidden %}
     {% assign coming_soon = site.data.leaderboard_display[slug].coming_soon %}
     <article class="dataset-card{% if coming_soon %} dataset-coming-soon{% endif %}" data-dataset-id="{{ slug }}"{% if coming_soon %} data-dataset-status="coming-soon"{% endif %}>
+      {% capture thumbnail %}
+        <picture>
+          {% include webp_source.liquid path=dataset.source.image.path sizes="(max-width: 680px) 94vw, (max-width: 1280px) 46vw, 610px" %}
+          <img src="{{ dataset.source.image.path | relative_url }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
+        </picture>
+      {% endcapture %}
       {% if coming_soon %}
-      <div class="dataset-card-image">
-        <img src="{{ dataset.source.image.path | relative_url }}" alt="" loading="lazy" decoding="async">
-      </div>
+      <div class="dataset-card-image">{{ thumbnail }}</div>
       {% else %}
-      <a class="dataset-card-image" href="{{ '/datasets/' | append: slug | append: '/' | relative_url }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ dataset.source.image.path | relative_url }}" alt="" loading="lazy" decoding="async">
-      </a>
+      <a class="dataset-card-image" href="{{ '/datasets/' | append: slug | append: '/' | relative_url }}" tabindex="-1" aria-hidden="true">{{ thumbnail }}</a>
       {% endif %}
       <div class="dataset-card-copy">
         <p class="dataset-kicker">{{ dataset.category }}</p>

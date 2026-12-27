@@ -22,9 +22,26 @@
       {%- endif %}
       {% if site.enable_darkmode %}
         <button id="light-toggle" class="ux-theme-toggle" type="button" title="Change theme" aria-label="Change theme">
-          <i class="ti ti-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
-          <i class="ti ti-moon-filled" id="light-toggle-dark" aria-hidden="true"></i>
-          <i class="ti ti-sun-filled" id="light-toggle-light" aria-hidden="true"></i>
+          <svg
+            id="light-toggle-system"
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M3 21 21 3M6 3v1M2 7h1M4 14l1-1M11 3l-1 1M7 13a4 4 0 0 1 6-6M8 16a8 8 0 0 0 13-2 8 8 0 0 1-10-1"/>
+          </svg>
+          <svg id="light-toggle-dark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/>
+          </svg>
+          <svg id="light-toggle-light" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="5"/>
+            <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+          </svg>
         </button>
       {% endif %}
       <details class="ux-mobile-menu">

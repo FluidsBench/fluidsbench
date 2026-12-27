@@ -70,6 +70,7 @@ jobs:
             --publication fluidsbench/assets/data/profile-ground-truth/profile-truth-publication-v4/manifest.json
       - run: ruby fluidsbench/bin/check_launch_contract.rb
       - run: node --test fluidsbench/tests/test_display_replacements.js fluidsbench/tests/test_launch.js fluidsbench/tests/test_open_session.js fluidsbench/tests/test_session_recording.js fluidsbench/tests/test_leaderboard_compute.js fluidsbench/tests/test_compute_chart.js fluidsbench/tests/test_leaderboard_scores.js fluidsbench/tests/test_leaderboard_verification.js fluidsbench/tests/test_profile_locations.js fluidsbench/tests/test_drivaernetplusplus_profiles.js
+      - run: node --test fluidsbench/tests/test_leaderboard_bundle.js
       - run: node fluidsbench/bin/check_leaderboard_claim_ui.js
       - run: node --test fluidsbench/tests/test_official_profile_publication.js
       - run: FLUIDSBENCH_SUBMISSION_ROOT="$GITHUB_WORKSPACE/intake" node --test fluidsbench/tests/test_official_profile_publication.js

@@ -58,8 +58,13 @@ python3 bin/prepare_submission_status.py --submission-root ../intake --release-r
 ruby bin/check_launch_contract.rb
 node --test tests/*.js
 FLUIDSBENCH_SUBMISSION_ROOT=../intake node --test tests/test_official_profile_publication.js
+python3 bin/pack_leaderboard.py --release-root ../fluidsbench-submission
 JEKYLL_ENV=production bundle exec jekyll build --lsi
 ```
+
+The optional packing step combines the four verified leaderboard files into one download for production.
+It writes ignored files under `assets/data/leaderboard/` and `_data/`. The browser checks the original
+release hashes after unpacking. Localhost, previews and builds without a matching bundle use the original URLs.
 
 The dataset-page check verifies source snapshots, visual assets, getting-started guides, split status, and scientific-contract digests.
 The score-display check compares every feed row with the pinned submission repository's Python reference scorer. Set `FLUIDSBENCH_SUBMISSION_ROOT` if that checkout is not at `../fluidsbench-submission`.

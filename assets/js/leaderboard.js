@@ -324,6 +324,8 @@
     loadedManifestSha256: null,
     manifestPinVerified: false,
     groundTruthManifest: null,
+    groundTruthManifestPromise: null,
+    pendingAnalysis: new Set(),
     groundTruthPublication: null,
     groundTruthPublicationProvenance: null,
     groundTruthIndexes: new Map(),
@@ -951,11 +953,42 @@
     return nativeProfileTruthVersion(index, "split") !== null;
   }
 
+  // The bundle only changes transport. Each original file still goes through
+  // its normal digest, release binding and schema checks before it is used.
+  const bundledFiles = new Map();
+
+  async function loadLeaderboardBundle() {
+    const bundle = window.FluidsBenchLeaderboardBundle;
+    if (!bundle || !expectedManifestSha256 || isLocalUrl(baseUrl) || window.FluidsBenchLeaderboardPreviewMode) return;
+    if (typeof DecompressionStream !== "function") return;
+    try {
+      const response = await fetch(bundle.url, { integrity: bundle.integrity });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+      const { lines, files } = await new Response(stream).json();
+      for (const [name, { indices, indents }] of Object.entries(files)) {
+        // Expand one file at a time, so unpacking and parsing can share the same string.
+        bundledFiles.set(fileUrl(name, baseUrl), () => indices.map((id, i) => " ".repeat(indents[i]) + lines[id]).join("\n"));
+      }
+    } catch (error) {
+      bundledFiles.clear();
+      console.warn("Using original leaderboard files because the compressed download was unavailable.", error);
+    }
+  }
+
   async function fetchJsonWithProvenance(url, label) {
-    const response = await fetch(url, { cache: "no-store" });
-    if (!response.ok) throw new Error(`${label} returned HTTP ${response.status}`);
-    const bytes = await response.arrayBuffer();
-    const text = new TextDecoder("utf-8").decode(bytes);
+    const unpack = bundledFiles.get(url);
+    let text, bytes;
+    if (unpack) {
+      bundledFiles.delete(url);
+      text = unpack();
+      bytes = new TextEncoder().encode(text);
+    } else {
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) throw new Error(`${label} returned HTTP ${response.status}`);
+      bytes = await response.arrayBuffer();
+      text = new TextDecoder("utf-8").decode(bytes);
+    }
     return { data: JSON.parse(text), text, sha256: await sha256Hex(bytes) };
   }
 
@@ -2721,6 +2754,15 @@
 
   async function ensureGroundTruthManifest() {
     if (state.groundTruthManifest) return state.groundTruthManifest;
+    if (!state.groundTruthManifestPromise) {
+      state.groundTruthManifestPromise = loadGroundTruthManifest().finally(() => {
+        state.groundTruthManifestPromise = null;
+      });
+    }
+    return state.groundTruthManifestPromise;
+  }
+
+  async function loadGroundTruthManifest() {
     const expected = dataRelease().profile_ground_truth;
     const selectedManifestUrl = releaseGroundTruthManifestUrl();
     if (!selectedManifestUrl) throw new Error("the selected release does not declare a profile ground-truth manifest URL");
@@ -5430,15 +5472,19 @@
     if (hint) hint.textContent = topThree ? "Top 3 selected for comparison" : "Select models to compare";
   }
 
-  function updateFigureSelection() {
-    renderComparisonModelPicker();
+  function renderComparisonCharts() {
     renderRadarChart();
-    renderTable();
     renderComparisonChart();
     renderScatterChart();
+  }
+
+  function updateFigureSelection() {
+    renderComparisonModelPicker();
+    renderTable();
+    renderComparisonCharts();
     renderCompute();
-    void prepareRegionalExplorer();
-    void refreshProfileContext();
+    invalidateAnalysisData();
+    loadVisibleAnalysis();
     updateUrl();
   }
 
@@ -5706,7 +5752,34 @@
     };
   }
 
+  const scriptLoads = new Map();
+
+  function loadScripts(templateId) {
+    if (scriptLoads.has(templateId)) return scriptLoads.get(templateId);
+    const sources = element(templateId).content.querySelectorAll("script");
+    const loading = Promise.all(
+      Array.from(
+        sources,
+        (source) =>
+          new Promise((resolve, reject) => {
+            const script = document.importNode(source, true);
+            // Download in parallel but execute dependencies in template order.
+            script.async = false;
+            script.onload = resolve;
+            script.onerror = () => reject(new Error(`Could not load ${script.src}`));
+            document.head.appendChild(script);
+          })
+      )
+    ).catch((error) => {
+      scriptLoads.delete(templateId);
+      throw error;
+    });
+    scriptLoads.set(templateId, loading);
+    return loading;
+  }
+
   async function withVegaView(spec, callback) {
+    if (typeof window.vegaEmbed !== "function") await loadScripts("figure-export-scripts");
     if (typeof window.vegaEmbed !== "function") throw new Error("The vector export library is not available");
     const host = document.createElement("div");
     host.style.cssText = "left:-10000px;position:fixed;top:0;width:960px;";
@@ -9392,12 +9465,18 @@
       wrapper.append(summary, description);
       list.appendChild(wrapper);
     });
-    const typeset = () => {
-      const result = window.MathJax?.typesetPromise?.([list]);
-      result?.catch((error) => console.error("Could not typeset metrics", error));
-    };
-    if (window.MathJax?.typesetPromise) typeset();
-    else element("MathJax-script")?.addEventListener("load", typeset, { once: true });
+  }
+
+  async function typesetMetricDefinitions() {
+    const list = element("metric-definitions-list");
+    if (!element("metric-equation-scripts") || !list.querySelector(".leaderboard-metric-equation")) return;
+    try {
+      await loadScripts("metric-equation-scripts");
+      await window.MathJax.startup.promise;
+      await window.MathJax.typesetPromise([list]);
+    } catch (error) {
+      console.error("Could not typeset metrics", error);
+    }
   }
 
   function definitionStatus(text) {
@@ -10759,17 +10838,14 @@
     renderComparisonModelPicker();
     renderComparisonControls();
     renderScatterControls();
-    renderDiagnosticPanels();
+    invalidateAnalysisData();
     renderDefinitions();
-    renderRadarChart();
-    renderComparisonChart();
-    renderScatterChart();
-    void prepareRegionalExplorer();
-    void refreshProfileContext();
+    renderComparisonCharts();
+    // Citation eligibility needs the verified manifests even without opening Profiles.
+    void ensureGroundTruthManifest().catch(showProfileWarning);
     const truthOnly = ["windsorml", "hiliftaeroml"].includes(activeDatasetSlug()) && activeDataset()?.submission_count === 0;
     element("leaderboard-radar-panel").hidden = truthOnly;
     element("comparison-model-description").closest("fieldset").hidden = truthOnly;
-    renderProfileExplorer();
     compactFigureActions();
     activateAnalysisTab(state.analysisView);
     activateWorkspace(state.workspaceView, false);
@@ -10778,6 +10854,26 @@
 
   function resizeVisibleCharts() {
     Object.values(state.charts).forEach((chart) => chart?.resize?.());
+  }
+
+  function invalidateAnalysisData() {
+    // Ignore outstanding responses for the previous split or model selection.
+    state.profileLoadVersion++;
+    state.regionalLoadVersion++;
+    setGroundTruthComparisonHealth(false);
+    state.pendingAnalysis = new Set(["profiles", "regional"]);
+  }
+
+  function loadVisibleAnalysis() {
+    if (state.workspaceView !== "compare" || !state.pendingAnalysis.delete(state.analysisView)) return;
+    if (state.analysisView === "profiles") {
+      renderDiagnosticPanels();
+      renderProfileExplorer();
+      compactFigureActions();
+      void refreshProfileContext();
+    } else if (state.analysisView === "regional") {
+      void prepareRegionalExplorer();
+    }
   }
 
   function activateAnalysisTab(name) {
@@ -10792,7 +10888,7 @@
       panel.hidden = panel.dataset.analysisPanel !== activeName;
     });
     window.requestAnimationFrame(resizeVisibleCharts);
-    if (activeName === "regional") void prepareRegionalExplorer();
+    loadVisibleAnalysis();
   }
 
   function showError(error, message = "Could not load leaderboard data") {
@@ -11387,6 +11483,8 @@
       panel.hidden = panel.dataset.workspacePanel !== state.workspaceView;
     });
     if (state.workspaceView === "compute") renderCompute();
+    if (state.workspaceView === "compare") loadVisibleAnalysis();
+    if (state.workspaceView === "methodology") void typesetMetricDefinitions();
     window.requestAnimationFrame(resizeVisibleCharts);
     if (persist) updateUrl();
   }
@@ -11550,6 +11648,17 @@
 
   function configureEvents() {
     configureUxEvents();
+    // A cached release can finish before the deferred chart library. Keep
+    // rankings usable while it loads, then draw the current selection.
+    element("chartjs-script")?.addEventListener("load", () => {
+      if (!state.dataset) return;
+      renderComparisonCharts();
+      renderCompute();
+      if (!state.pendingAnalysis.has("regional")) void prepareRegionalExplorer();
+      if (state.profileReadyVersion === state.profileLoadVersion) {
+        activeDataset().diagnostic_panels.forEach((_, index) => renderProfileChart(index));
+      }
+    });
     element("open-submission-repo")?.addEventListener("click", (event) => {
       if (event.currentTarget.disabled) return;
       const destination = submissionGuideUrl();
@@ -11769,6 +11878,7 @@
     if (redirectComingSoonDataset(restored.dataset)) return;
     configureEvents();
     try {
+      await loadLeaderboardBundle();
       const loadedManifest = await fetchJsonWithProvenance(manifestUrl, "leaderboard manifest");
       const manifestCheck = verifyManifestSha256(loadedManifest.sha256);
       state.loadedManifestSha256 = loadedManifest.sha256;

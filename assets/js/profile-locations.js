@@ -367,16 +367,26 @@
       }</p>`;
   }
 
+  // Velocity and pressure panels use the same versioned dataset definitions.
+  const definitionsByUrl = new Map();
+
+  function loadDefinitions(url) {
+    if (!definitionsByUrl.has(url)) {
+      const request = fetch(url, { cache: "no-store" }).then((response) => {
+        if (!response.ok) throw new Error("location definitions could not be loaded");
+        return response.json();
+      });
+      definitionsByUrl.set(url, request);
+      request.catch(() => definitionsByUrl.delete(url));
+    }
+    return definitionsByUrl.get(url);
+  }
+
   class ProfileLocationGuide {
     constructor(container, { definitionsUrl, onSelect, onFixed }) {
       this.container = container;
       this.version = 0;
-      this.definitions = fetch(definitionsUrl, { cache: "no-store" }).then((response) => {
-        if (!response.ok) throw new Error("location definitions could not be loaded");
-        return response.json();
-      });
-      // Handle a load failure even if no imported result triggers the first update.
-      this.definitions.catch(() => {});
+      this.definitions = loadDefinitions(definitionsUrl);
       container.addEventListener("click", (event) => {
         const station = event.target.closest("[data-location-station]");
         if (station) onSelect(station.dataset.locationStation);

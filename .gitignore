@@ -11,3 +11,5 @@ Gemfile.lock
 node_modules/
 vendor
 __pycache__/
+_data/leaderboard_bundle.json
+assets/data/leaderboard/*.gz

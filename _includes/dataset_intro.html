@@ -24,7 +24,10 @@
   <div class="dataset-hero-grid">
     <figure class="dataset-source-figure">
       <a href="{{ dataset.source.image.source_url }}">
-        <img src="{{ dataset.source.image.path | relative_url }}" alt="{{ dataset.source.image.alt }}" width="1200" height="675" decoding="async" />
+        <picture>
+          {% include webp_source.liquid path=dataset.source.image.path sizes="(max-width: 780px) 94vw, (max-width: 1100px) 60vw, 660px" %}
+          <img src="{{ dataset.source.image.path | relative_url }}" alt="{{ dataset.source.image.alt }}" width="1200" height="675" decoding="async" />
+        </picture>
       </a>
       <figcaption>
         {{ dataset.source.image.caption }}

@@ -27,6 +27,7 @@ jobs:
       - name: Build production website
         run: |
           pip3 install --upgrade jupyter
+          python3 bin/pack_leaderboard.py
           JEKYLL_ENV=production bundle exec jekyll build --lsi
       - name: Verify native scientific assets
         run: |
