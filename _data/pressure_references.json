@@ -355,7 +355,7 @@
         },
         {
           "path": "scripts/validate_submission.py",
-          "sha256": "861bddcdf41ffb370fd36ebd66d7b7140ee4aaeac475cb682bf788909f73957a",
+          "sha256": "1cdf078db958c5d6250a459b3b977ea6e873ad86502297c5a1e18edb0f0b0332",
           "finding": "Validates the dataset-specific pressure, SI export, submitted evidence bindings and eligibility requirements."
         }
       ]

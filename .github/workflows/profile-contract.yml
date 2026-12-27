@@ -77,7 +77,7 @@ jobs:
         run: python -m pip install -r fluidsbench-submission-current/requirements.txt
       - name: Validate current main submissions and generated feeds
         if: github.base_ref == 'main' || github.ref_name == 'main'
-        run: python fluidsbench-submission-current/scripts/manage_leaderboard.py check
+        run: python fluidsbench-submission-current/scripts/manage_leaderboard.py check --workers 4
       - name: Check website scores against current main results
         if: github.base_ref == 'main' || github.ref_name == 'main'
         env:
