@@ -47,16 +47,13 @@ jobs:
           repository: FluidsBench/fluidsbench-submission
           ref: ${{ steps.submission.outputs.release }}
           path: fluidsbench-submission
-          # Contract inputs only. The parallel job checks every current package.
+          # Keep source submissions, evidence and index files for the claim UI.
+          # Exclude only the published bulk chunks. Current packages are checked in full.
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            benchmark-specs
-            docs
-            examples
-            leaderboard
-            reference
-            schemas
-            scripts
-            tests
+            /*
+            !/submissions/*/*/profiles/chunk-*.json
+            /submissions/drivaernetplusplus/*/profiles/chunk-*.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
