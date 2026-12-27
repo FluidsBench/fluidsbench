@@ -9,7 +9,8 @@ hide_header_background: true
 wide: true
 chart:
   chartjs: true
-  vega_lite: true
+  vega_export: true
+math_on_demand: true
 ---
 
 {% if site.launch.leaderboard_visible or page.committee_review or page.leaderboard_preview %}
@@ -523,6 +524,13 @@ chart:
   window.FluidsBenchLeaderboardEmptyPreview = {{ page.leaderboard_preview | default: false | jsonify }};
   window.FluidsBenchLeaderboardManifestSha256 =
     {% if page.leaderboard_preview %}{{ site.data.leaderboard_preview.manifest_sha256 | jsonify }}{% else %}{{ site.leaderboard_manifest_sha256 | default: "" | jsonify }}{% endif %};
+  {% assign bundle = site.data.leaderboard_bundle %}
+  {% if bundle and bundle.manifest_sha256 == site.leaderboard_manifest_sha256 and site.launch.leaderboard_visible %}
+  window.FluidsBenchLeaderboardBundle = {
+    url: {{ bundle.path | relative_url | jsonify }},
+    integrity: {{ bundle.integrity | jsonify }}
+  };
+  {% endif %}
   window.FluidsBenchSubmissionRepositoryUrl = {{ site.submission_repository_url | jsonify }};
   window.FluidsBenchSubmissionSourceRef =
     {% if site.launch.dev_intake %}"dev"{% else %}{{ site.submission_source_ref | default: "main" | jsonify }}{% endif %};

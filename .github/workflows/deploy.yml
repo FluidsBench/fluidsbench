@@ -26,7 +26,10 @@ jobs:
           bundler-cache: true
       - name: Build production website
         run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick
           pip3 install --upgrade jupyter
+          python3 bin/pack_leaderboard.py
           JEKYLL_ENV=production bundle exec jekyll build --lsi
       - name: Verify native scientific assets
         run: |

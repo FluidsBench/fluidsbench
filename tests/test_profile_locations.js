@@ -238,6 +238,8 @@ test("SVG and button activation send the exact station; delayed loads keep the l
       },
     };
     const guide = new ProfileLocationGuide(container, { definitionsUrl: "guide.json", onSelect: (id) => selected.push(id), onFixed: () => {} });
+    const otherPanel = new ProfileLocationGuide({ addEventListener() {} }, { definitionsUrl: "guide.json" });
+    assert.equal(guide.definitions, otherPanel.definitions, "panels must share the in-flight request");
     const station = { dataset: { locationStation: "pressure_belt_j" } };
     events.click({ target: { closest: (selector) => (selector === "[data-location-station]" ? station : null) } });
     let prevented = false;
