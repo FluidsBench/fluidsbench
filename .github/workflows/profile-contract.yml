@@ -62,6 +62,7 @@ jobs:
       - run: python fluidsbench/bin/export_profile_locations.py --submission-root fluidsbench-submission --check
       - run: python fluidsbench/bin/check_profile_contract.py --submission-root fluidsbench-submission --schema-root intake
       - run: python fluidsbench/bin/prepare_submission_status.py --submission-root intake --release-root fluidsbench-submission --check
+      - run: python fluidsbench/bin/prepare_rankings.py --release-root fluidsbench-submission --check
       - name: Verify the current scoring and browser profile references
         run: |
           python fluidsbench/bin/check_release_snapshot.py check-profile-truth \

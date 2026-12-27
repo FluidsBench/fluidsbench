@@ -1,0 +1,120 @@
+{
+  "manifest_sha256": "10e48091f84efbbeaf8cb82d02929423b21f0a2310f9bfd4de1ed4302bfb2708",
+  "published_at": "2026-12-14T19:14:00Z",
+  "datasets": {
+    "ahmedml": {
+      "name": "AhmedML",
+      "splits": {
+        "full": "Full",
+        "medium": "Medium",
+        "scarce": "Scarce",
+        "super_scarce": "Super scarce",
+        "geometry": "Geometry",
+        "high_drag": "High drag",
+        "low_drag": "Low drag",
+        "image_wake": "Image wake"
+      }
+    },
+    "airfrans": {
+      "name": "AirfRANS",
+      "splits": {
+        "full": "Full",
+        "scarce": "Scarce",
+        "reynolds_extrapolation": "Reynolds extrapolation",
+        "aoa_extrapolation": "AoA extrapolation"
+      }
+    },
+    "drivaerml": {
+      "name": "DrivAerML",
+      "splits": {
+        "full": "Full",
+        "medium": "Medium",
+        "scarce": "Scarce",
+        "super_scarce": "Super scarce",
+        "geometry": "Geometry",
+        "high_drag": "High drag",
+        "low_drag": "Low drag",
+        "rear_separation": "Rear separation"
+      }
+    },
+    "drivaernetplusplus": {
+      "name": "DrivAerNet++",
+      "splits": {
+        "official_test": "Official test"
+      }
+    },
+    "hiliftaeroml": {
+      "name": "HiLiftAeroML",
+      "splits": {
+        "full": "Full",
+        "medium": "Medium",
+        "scarce": "Scarce",
+        "super_scarce": "Super scarce",
+        "geometry": "Geometry",
+        "geometry_medium": "Geometry medium",
+        "geometry_scarce": "Geometry scarce",
+        "geometry_super_scarce": "Geometry super scarce",
+        "single_aoa_4": "AoA 4",
+        "single_aoa_12": "AoA 12",
+        "single_aoa_22": "AoA 22",
+        "aoa": "AoA extrapolation",
+        "deflection": "Deflection",
+        "stall": "Stall"
+      }
+    },
+    "windsorml": {
+      "name": "WindsorML",
+      "splits": {
+        "full": "Full",
+        "medium": "Medium",
+        "scarce": "Scarce",
+        "super_scarce": "Super scarce",
+        "geometry": "Geometry OOD",
+        "high_drag": "High drag",
+        "low_drag": "Low drag",
+        "image_wake": "Image wake"
+      }
+    },
+    "vki-ls59": {
+      "name": "VKI-LS59",
+      "splits": {
+        "train": "train",
+        "train_500": "train_500",
+        "train_250": "train_250",
+        "train_125": "train_125",
+        "train_64": "train_64",
+        "train_32": "train_32",
+        "train_16": "train_16",
+        "train_8": "train_8"
+      }
+    },
+    "rotor37": {
+      "name": "Rotor37",
+      "splits": {
+        "train_1000": "train_1000",
+        "train_500": "train_500",
+        "train_250": "train_250",
+        "train_125": "train_125",
+        "train_64": "train_64",
+        "train_32": "train_32",
+        "train_16": "train_16",
+        "train_8": "train_8"
+      }
+    },
+    "blendednet": {
+      "name": "BlendedNet",
+      "splits": {
+        "geometry_holdout": "geometry_holdout"
+      }
+    },
+    "ground-wing": {
+      "name": "Ground-Wing",
+      "splits": {
+        "stratified": "stratified",
+        "drag_outlier": "drag_outlier",
+        "interpolated": "interpolated"
+      }
+    }
+  },
+  "rankings_sha256": "850da4f3a966bf2baa64b224aae534f6b4765e03be50ef8687dee05332b9d6a2"
+}
