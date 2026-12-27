@@ -11,8 +11,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-production
-  cancel-in-progress: false
+  # PR builds never take the production deployment slot.
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.number) || 'pages-production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -42,6 +43,7 @@ jobs:
       - name: Test the complete release snapshot build
         run: python3 bin/check_release_build.py
       - name: Preserve published immutable release snapshots
+        if: github.event_name != 'pull_request' && vars.PUBLISH_SITE == 'true'
         run: |
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
             git fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
@@ -50,6 +52,7 @@ jobs:
             fi
           fi
       - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && vars.PUBLISH_SITE == 'true'
         with:
           path: _site
 
