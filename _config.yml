@@ -267,6 +267,10 @@ jekyll-minifier:
   # JavaScript uses modern syntax that Uglifier 4 cannot parse safely.
   exclude:
     - "robots.txt"
+    # Keep API JSON line-oriented for web readers and preserve CSV record boundaries.
+    - "api/v1/*.json"
+    - "api/v1/*.csv"
+    - "llms.txt"
     - "assets/data/profile-ground-truth/*.json"
     - "assets/data/*-native-profiles/*.json"
     - "assets/js/*-profiles.js"

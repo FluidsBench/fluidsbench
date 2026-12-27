@@ -1039,3 +1039,93 @@ a.dataset-coming-soon,
     gap: 4px;
   }
 }
+
+.ux-ranking-guide code {
+  color: var(--ux-ink);
+  background: var(--ux-tint);
+}
+.ux-ranking-guide a code {
+  color: inherit;
+}
+
+.ux-ranking-group {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  border-top: 1px solid var(--ux-border);
+  h3 {
+    margin: 0 0 3px;
+  }
+  span {
+    font-size: 13px;
+    color: var(--ux-muted);
+  }
+  .ux-data-datasets {
+    grid-column: 1 / -1;
+    ul {
+      margin: 0;
+      gap: 8px;
+    }
+  }
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ux-ranking-table {
+  margin-top: 24px;
+  width: 100%;
+  color: var(--ux-ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  caption {
+    caption-side: top;
+    color: var(--ux-muted);
+    font-size: 13px;
+  }
+  th,
+  td {
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--ux-border);
+    vertical-align: middle;
+  }
+  thead th {
+    background: var(--ux-tint);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  th:nth-child(2) {
+    width: 65%;
+    overflow-wrap: anywhere;
+    span {
+      display: block;
+      font-weight: 400;
+      color: var(--ux-muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+  }
+  :is(th, td):nth-child(n + 3) {
+    text-align: right;
+  }
+  td:nth-child(3) {
+    font-weight: 650;
+  }
+  tbody tr:hover {
+    background: var(--ux-tint);
+  }
+  @media (max-width: 640px) {
+    th,
+    td {
+      padding: 11px 5px;
+    }
+    th:nth-child(2) {
+      width: auto;
+    }
+    thead th {
+      font-size: 12px;
+    }
+  }
+}

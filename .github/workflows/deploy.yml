@@ -43,6 +43,9 @@ jobs:
           python3 bin/refresh_css_hashes.py _site --check
           LAUNCH_PHASE=$(ruby -ryaml -e 'puts YAML.load_file("_data/launch.yml")["phase"]')
           python3 bin/check_launch_build.py _site --phase "$LAUNCH_PHASE"
+          if [ "$LAUNCH_PHASE" = live ]; then
+            python3 bin/check_ranking_build.py _site
+          fi
       - name: Test the complete release snapshot build
         run: python3 bin/check_release_build.py
       - name: Preserve published immutable release snapshots

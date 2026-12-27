@@ -55,11 +55,13 @@ python3 bin/check_dataset_pages.py --submission-root ../intake
 python3 bin/check_pressure_references.py --submission-root ../intake
 python3 bin/check_profile_contract.py --submission-root ../fluidsbench-submission --schema-root ../intake
 python3 bin/prepare_submission_status.py --submission-root ../intake --release-root ../fluidsbench-submission --check
+python3 bin/prepare_rankings.py --release-root ../fluidsbench-submission --check
 ruby bin/check_launch_contract.rb
 node --test tests/*.js
 FLUIDSBENCH_SUBMISSION_ROOT=../intake node --test tests/test_official_profile_publication.js
 python3 bin/pack_leaderboard.py --release-root ../fluidsbench-submission
 JEKYLL_ENV=production bundle exec jekyll build --lsi
+python3 bin/check_ranking_build.py _site
 ```
 
 The optional packing step combines the four verified leaderboard files into one download for production.
@@ -69,6 +71,18 @@ release hashes after unpacking. Localhost, previews and builds without a matchin
 The dataset-page check verifies source snapshots, visual assets, getting-started guides, split status, and scientific-contract digests.
 The score-display check compares every feed row with the pinned submission repository's Python reference scorer. Set `FLUIDSBENCH_SUBMISSION_ROOT` if that checkout is not at `../fluidsbench-submission`.
 For a development build without production settings, use `bundle exec jekyll build --lsi`.
+
+### Publishing rankings
+
+When selecting a new official release, refresh the release pins and submission status first. Run
+`python3 bin/prepare_rankings.py --release-root ../fluidsbench-submission` against the published checkout.
+It checks the manifest, full feed, claim index and each result record, creates the compact rankings file for a
+new release and refreshes `_data/ranking_index.json`. Commit both files with the release change. The command
+rejects changes to existing compact rankings. Submission guidance updates alone need no ranking changes.
+
+Jekyll generates `/llms.txt`, `/api/v1/latest.json`, dataset and split JSON and CSV files, and HTML tables for
+populated splits during a live build. Previews and archived releases omit these resources. The build check reads
+the rendered tables and downloads back and compares every result to the compact rankings.
 
 When refreshing a source dataset description or image, also run the live revision audit:
 

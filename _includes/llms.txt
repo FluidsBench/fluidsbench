@@ -1,0 +1,29 @@
+# FluidsBench
+
+> Benchmarks for machine learning models in fluid dynamics. The latest published release is {{ site.data.public_rankings.release_id }}. Results and submission availability update independently.
+
+## Results
+
+- [Latest release and download index]({{ '/api/v1/latest.json' | absolute_url }}) — start here for the release ID, result counts and dataset and split URLs. No key is required.
+- [Static tables and data guide]({{ '/data/' | absolute_url }}) — readable without JavaScript.
+- [All rankings]({{ site.data.public_rankings.rankings_url }}) — compact results for this release.
+- [Metric definitions and ranking rules]({{ site.data.public_rankings.source_manifest_url }})
+- [Individual result index]({{ site.data.public_rankings.claims_url }})
+
+## Rankings by dataset
+{% for dataset in site.data.public_rankings.datasets %}
+- [{{ dataset.name }}]({{ dataset.json_url }}) — {{ dataset.result_count }} published results
+{%- endfor %}
+
+## How to read a result
+
+Choose a dataset_id and split_id from the index. Follow json_url for results, csv_url for a spreadsheet or html_url for a populated table. An empty results array means no published entries for that selection.
+Compare ranks only within the same release, dataset and split. Use rank and display_value as published. Keep ties. Sorting by the unrounded value can break ties incorrectly. Scores are not percentages of accuracy.
+Cite release_id, dataset_id, split_id and result_url. Use claim_record_url to check eligibility and evidence. A published result does not imply independent metric verification.
+For detailed metrics, follow the dataset's full_results_url. For reproducible analyses pin the release and check source_feed_sha256 against the full release feed.
+
+## Benchmark guides
+
+- [Dataset sources, downloads and evaluation]({{ '/datasets/' | absolute_url }})
+- [Submission availability and instructions]({{ '/run/' | absolute_url }})
+- [Interactive leaderboard]({{ '/' | absolute_url }}) — requires JavaScript.

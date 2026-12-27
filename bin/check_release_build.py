@@ -53,6 +53,9 @@ def main():
             raise SystemExit(result.stdout[-6000:])
         errors = validate_build(destination, config, manifest, manifest_sha,
                                 release['id'], artifact_commit, website_commit)
+        for resource in ("llms.txt", "api/v1", "data"):
+            if (destination / resource).exists():
+                errors.append(f"release snapshot must omit current results at {resource}")
         if (destination / 'leaderboard-preview').exists():
             errors.append('release snapshot must not contain the empty prelaunch preview')
         if (destination / 'organisers').exists():
