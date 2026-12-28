@@ -131,50 +131,45 @@
       <a href="{{ '/datasets/' | relative_url }}">All datasets <span aria-hidden="true">→</span></a>
     </div>
     <div class="launch-dataset-grid">
-      {% assign featured = 'airfrans,drivaerml,drivaernetplusplus,ahmedml,windsorml,hiliftaeroml,blendednet,rotor37,vki-ls59,ground-wing'
-        | split: ','
-      %}
-      {% for slug in featured %}
+      {% for slug in site.launch.dataset_order %}
         {% assign dataset = site.data.dataset_catalog[slug] %}
         {% assign coming_soon = site.data.leaderboard_display[slug].coming_soon %}
-        {% unless site.data.leaderboard_display[slug].hidden %}
+        {% if coming_soon %}
+          <article class="launch-dataset-card dataset-coming-soon" data-dataset-id="{{ slug }}" data-dataset-status="coming-soon">
+        {% else %}
+          <a class="launch-dataset-card" data-dataset-id="{{ slug }}" href="{{ '/datasets/' | append: slug | append: '/' | relative_url }}">
+        {% endif %}
+        <div class="launch-dataset-image">
+          <img
+            src="{{ dataset.source.image.path | relative_url }}"
+            alt="{{ dataset.source.image.alt | escape }}"
+            loading="lazy"
+            width="480"
+            height="240"
+          >
+        </div>
+        <div class="launch-dataset-copy">
+          <span class="launch-dataset-category">{{ dataset.category }}</span>
+          <h3>
+            {{ dataset.name -}}
+            {%- unless coming_soon -%}
+              <span aria-hidden="true">↗</span>
+            {%- endunless %}
+          </h3>
           {% if coming_soon %}
-            <article class="launch-dataset-card dataset-coming-soon" data-dataset-id="{{ slug }}" data-dataset-status="coming-soon">
+            <span class="launch-dataset-badge">Coming soon</span>
+          {% elsif site.data.submission_status.datasets[slug].open and site.launch.accepting_submissions %}
+            <span class="launch-dataset-badge is-open">Open for submissions</span>
+          {% elsif site.data.submission_status.datasets[slug].open %}
+            <span class="launch-dataset-badge">Ready for opening</span>
           {% else %}
-            <a class="launch-dataset-card" data-dataset-id="{{ slug }}" href="{{ '/datasets/' | append: slug | append: '/' | relative_url }}">
+            <span class="launch-dataset-badge">Submissions closed</span>
           {% endif %}
-          <div class="launch-dataset-image">
-            <img
-              src="{{ dataset.source.image.path | relative_url }}"
-              alt="{{ dataset.source.image.alt | escape }}"
-              loading="lazy"
-              width="480"
-              height="240"
-            >
-          </div>
-          <div class="launch-dataset-copy">
-            <span class="launch-dataset-category">{{ dataset.category }}</span>
-            <h3>
-              {{ dataset.name -}}
-              {%- unless coming_soon -%}
-                <span aria-hidden="true">↗</span>
-              {%- endunless %}
-            </h3>
-            {% if coming_soon %}
-              <span class="launch-dataset-badge">Coming soon</span>
-            {% elsif site.data.submission_status.datasets[slug].open and site.launch.accepting_submissions %}
-              <span class="launch-dataset-badge is-open">Open for submissions</span>
-            {% elsif site.data.submission_status.datasets[slug].open %}
-              <span class="launch-dataset-badge">Ready for opening</span>
-            {% else %}
-              <span class="launch-dataset-badge">Submissions closed</span>
-            {% endif %}
-            {% unless coming_soon %}
-              <p>Dataset, test splits and evaluation metrics</p>
-            {% endunless %}
-          </div>
-          {% if coming_soon %}</article>{% else %}</a>{% endif %}
-        {% endunless %}
+          {% unless coming_soon %}
+            <p>Dataset, test splits and evaluation metrics</p>
+          {% endunless %}
+        </div>
+        {% if coming_soon %}</article>{% else %}</a>{% endif %}
       {% endfor %}
     </div>
   </section>

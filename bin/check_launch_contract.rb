@@ -66,6 +66,20 @@ end
   check(site.pages.length == 1, "normal build generated a committee review page")
 end
 
+# Moving a dataset out of Coming soon must update every catalog view, without
+# changing the order of its peers or exposing hidden entries.
+site = site_for("collecting")
+site.data["dataset_catalog"] = %w[first upcoming hidden newly_open last].to_h { |slug| [slug, {}] }
+site.data["leaderboard_display"] = {
+  "upcoming" => { "coming_soon" => true }, "hidden" => { "hidden" => true },
+  "newly_open" => { "coming_soon" => true }
+}
+FluidsBench::Launch.new.generate(site)
+check(site.config["launch"]["dataset_order"] == %w[first last upcoming newly_open], "dataset order must group visible entries")
+site.data["leaderboard_display"]["newly_open"].delete("coming_soon")
+FluidsBench::Launch.new.generate(site)
+check(site.config["launch"]["dataset_order"] == %w[first newly_open last upcoming], "newly opened dataset is out of order")
+
 # Coming-soon entries cannot become submittable merely because a source contract opens.
 site = site_for("collecting")
 site.data["submission_status"]["datasets"].each do |slug, item|

@@ -19,15 +19,12 @@ hide_header_background: true
   <h2 id="dataset-teams-title">Dataset and software contributors</h2>
   <p>FluidsBench builds on the work of the original dataset authors and maintainers. Each dataset guide links to its source project and publications.</p>
   <div class="ux-dataset-credits">
-    {% assign dataset_order = 'ahmedml,drivaerml,drivaernetplusplus,windsorml,hiliftaeroml,airfrans,ground-wing,blendednet,vki-ls59,rotor37' | split: ',' %}
-    {% for slug in dataset_order %}
-      {% unless site.data.leaderboard_display[slug].hidden %}
-        {% if site.data.leaderboard_display[slug].coming_soon %}
-        <span class="dataset-coming-soon dataset-credit-coming-soon" data-dataset-id="{{ slug }}" data-dataset-status="coming-soon">{{ site.data.dataset_catalog[slug].name }} <span class="dataset-coming-soon-badge">Coming soon</span></span>
-        {% else %}
-        <a href="{{ '/datasets/' | append: slug | append: '/' | relative_url }}">{{ site.data.dataset_catalog[slug].name }} <span aria-hidden="true">↗</span></a>
-        {% endif %}
-      {% endunless %}
+    {% for slug in site.launch.dataset_order %}
+      {% if site.data.leaderboard_display[slug].coming_soon %}
+      <span class="dataset-coming-soon dataset-credit-coming-soon" data-dataset-id="{{ slug }}" data-dataset-status="coming-soon">{{ site.data.dataset_catalog[slug].name }} <span class="dataset-coming-soon-badge">Coming soon</span></span>
+      {% else %}
+      <a href="{{ '/datasets/' | append: slug | append: '/' | relative_url }}">{{ site.data.dataset_catalog[slug].name }} <span aria-hidden="true">↗</span></a>
+      {% endif %}
     {% endfor %}
   </div>
   <p class="ux-small-note">Explore the contribution history for the <a href="{{ site.submission_repository_url }}/graphs/contributors">evaluation tools</a> and the <a href="{{ site.website_repository_url }}/graphs/contributors">website</a>.</p>

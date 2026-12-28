@@ -47,8 +47,8 @@ hide_header_background: true
   <p class="ux-small-note">For your first result, follow the <a href="{{ source_root }}/SUBMITTING.md#set-up-your-submission-branch">fork and branch setup</a>. Push your result branch to your fork, then on GitHub select <strong>compare across forks</strong>, choose your fork and submission branch, and target <code>{{ site.submission_repository_url | remove: 'https://github.com/' }}:{{ submission_branch }}</code>.</p>
   {% endif %}
   <div class="launch-submission-grid">
-    {% for entry in site.data.submission_status.datasets %}{% assign slug = entry[0] %}{% assign availability = entry[1] %}
-      {% unless site.data.leaderboard_display[slug].hidden %}
+    {% for slug in site.launch.dataset_order %}
+      {% assign availability = site.data.submission_status.datasets[slug] %}
       {% assign coming_soon = site.data.leaderboard_display[slug].coming_soon %}
       {% assign dev_candidate = false %}{% if site.launch.dev_intake and availability.dev_candidate %}{% assign dev_candidate = true %}{% endif %}
       <article class="launch-submission-card{% if coming_soon %} dataset-coming-soon{% endif %}" id="{{ slug }}" data-dataset-id="{{ slug }}"{% if coming_soon %} data-dataset-status="coming-soon"{% endif %}>
@@ -67,7 +67,6 @@ hide_header_background: true
         {% if dev_candidate or availability.open and site.launch.accepting_submissions %}<a href="{{ site.submission_repository_url }}/compare">Open a submission PR ↗</a>{% endif %}</div>
         {% endif %}
       </article>
-      {% endunless %}
     {% endfor %}
   </div>
 </section>

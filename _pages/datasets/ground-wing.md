@@ -26,7 +26,7 @@ compact_masthead: true
       </div>
       <div>
         <dt>Cases</dt>
-        <dd>770 runs: 194 geometry variants, each at four ride heights. The three test sets have 211 unique runs.</dd>
+        <dd>The 770 runs cover 194 wing geometries. The benchmark includes four ride heights for 188 geometries and three for the remaining six. The three test sets contain 211 unique runs in total.</dd>
       </div>
       <div>
         <dt>Solver</dt>
