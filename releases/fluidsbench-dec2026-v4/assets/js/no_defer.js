@@ -1,0 +1,1 @@
+document.querySelectorAll("table").forEach(e=>{e.classList.toggle("table-dark","dark"===determineComputedTheme()),e.closest('[class*="news"], [class*="card"], code')||(e.dataset.toggle="table",e.classList.add("table-hover"))});
