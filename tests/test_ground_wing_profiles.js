@@ -126,3 +126,38 @@ test("published curves must cover all samples without bridging gaps", () => {
     assert.throws(() => groundWing.validateCase(doc, firstCaseId), /complete, finite native series/);
   }
 });
+
+test("prediction overlays preserve the verified station geometry and use only model values", () => {
+  const truth = groundWing.validateCase(read(caseFile(firstCaseId)), firstCaseId);
+  for (const scope of ["surface_only", "surface_and_volume"]) {
+    const series = truth.series
+      .filter((s) => scope === "surface_and_volume" || s.panel_id === "pressure_profiles")
+      .map(({ panel_id, station_id, quantity_id, coordinate }) => ({
+        panel_id,
+        station_id,
+        quantity_id,
+        coordinate: [...coordinate],
+        prediction: coordinate.map(() => 0.125),
+      }));
+    const submission = { case_id: firstCaseId, series: series.reverse() };
+    const result = groundWing.bindPrediction(submission, truth, scope);
+    assert.equal(result.series.length, scope === "surface_only" ? 39 : 158);
+    for (const [i, s] of result.series.entries()) {
+      assert.equal(s.value, undefined);
+      assert.equal(s.support_identity_sha256, truth.series[i].support_identity_sha256);
+      assert.deepEqual(s.segments, truth.series[i].segments);
+      assert.ok(s.prediction.every((v) => v === 0.125));
+    }
+    for (const mutate of [
+      (c) => (c.case_id = "run_0000_0000"),
+      (c) => c.series.pop(),
+      (c) => (c.series[1] = c.series[0]),
+      (c) => (c.series[0].coordinate[0] += 0.001),
+      (c) => (c.series[0].prediction[0] = NaN),
+    ]) {
+      const invalid = clone(submission);
+      mutate(invalid);
+      assert.throws(() => groundWing.bindPrediction(invalid, truth, scope));
+    }
+  }
+});

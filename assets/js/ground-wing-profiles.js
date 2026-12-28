@@ -148,7 +148,41 @@
     return profileCase;
   }
 
-  const api = { binding, schemas, caseSets, caseCount, stationIds, validateDeclaration, validateIndex, validateCase };
+  // Submitted series carry predictions and coordinates. Inherit station
+  // geometry only from the verified native case after an exact sample match.
+  function bindPrediction(predicted, truth, scope) {
+    if (
+      !truth?.case_id ||
+      predicted?.case_id !== truth.case_id ||
+      !["surface_only", "surface_and_volume"].includes(scope) ||
+      !Array.isArray(predicted.series)
+    ) {
+      fail("prediction case or scope differs from the Ground-Wing contract");
+    }
+    const wanted = truth.series.filter((s) => scope === "surface_and_volume" || s.panel_id === "pressure_profiles");
+    const key = (s) => JSON.stringify([s.panel_id, s.station_id, s.quantity_id]);
+    const byStation = new Map(predicted.series.map((s) => [key(s), s]));
+    if (predicted.series.length !== wanted.length || byStation.size !== wanted.length) {
+      fail("prediction has missing, extra or repeated stations");
+    }
+    const series = wanted.map((reference) => {
+      const submitted = byStation.get(key(reference));
+      const n = reference.sample_count;
+      if (
+        !submitted ||
+        !finiteArray(submitted.prediction, n) ||
+        !finiteArray(submitted.coordinate, n) ||
+        submitted.coordinate.some((x, i) => x !== reference.coordinate[i])
+      ) {
+        fail(`prediction differs from native support at ${reference.station_id}`);
+      }
+      const { value, ...geometry } = reference;
+      return { ...geometry, prediction: submitted.prediction };
+    });
+    return { ...predicted, series, _fluidsbenchGroundWingNativeProfilePrediction: true };
+  }
+
+  const api = { binding, schemas, caseSets, caseCount, stationIds, validateDeclaration, validateIndex, validateCase, bindPrediction };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FluidsBenchGroundWingProfiles = api;
 })(typeof window !== "undefined" ? window : globalThis);

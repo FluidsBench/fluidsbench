@@ -8258,7 +8258,7 @@
     const label = `${source?.case_id || "profile case"}/${panel.id}/${expectedFamily || "legacy"}/${stationId}/${quantity.id}`;
     if (matches.length !== 1) throw new Error(`${label} is ambiguous because ${matches.length} matching series were supplied`);
     const selected = matches[0];
-    if (source?._fluidsbenchGroundWingNativeProfileTruth) {
+    if (source?._fluidsbenchGroundWingNativeProfileTruth || source?._fluidsbenchGroundWingNativeProfilePrediction) {
       const parsed = legacyProfileSeries(selected);
       // Preserve each published segment. No line may bridge unsupported samples.
       const chartPoints = [];
@@ -8279,8 +8279,8 @@
         ...parsed,
         chartPoints,
         legacy: false,
-        nativeTruth: true,
-        nativeTruthSource: groundWingProfiles.binding,
+        nativeTruth: Boolean(source._fluidsbenchGroundWingNativeProfileTruth),
+        nativeTruthSource: source._fluidsbenchGroundWingNativeProfileTruth ? groundWingProfiles.binding : null,
         nativeDatasetRevision: groundWingProfiles.binding.dataset_revision,
         representation: "materialized",
         familyId: selected.family_id,
@@ -8634,6 +8634,10 @@
           try {
             if (groundTruthCase?._fluidsbenchDrivaernetplusplusNativeProfileTruth) {
               window.FluidsBenchDrivaernetplusplusProfiles.validatePrediction(value, groundTruthCase, row);
+            }
+            if (row.dataset_id === "ground-wing") {
+              if (!groundTruthCase?._fluidsbenchGroundWingNativeProfileTruth) throw new Error("Ground-Wing requires verified native profiles");
+              return { id, value: groundWingProfiles.bindPrediction(value, groundTruthCase, row.prediction_scope), error: null };
             }
             const decoded = await materializeHiLiftCompactPrediction(value, groundTruthCase, rowLabel(row));
             return { id, value: materializeWindsorPrediction(decoded, groundTruthCase, rowLabel(row)), error: null };
