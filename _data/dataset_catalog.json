@@ -875,7 +875,7 @@
   "ground-wing": {
     "name": "Ground-Wing",
     "category": "Ground Effect Aerodynamics",
-    "summary": "A 770-case steady RANS dataset comprised of 194 geometry variants of a 3D wing running in ground effect, each simulated at 4 different ride heights, with native surface and volume fields, STL geometry and integrated force coefficients. Each geometry features changes in sweep angle, chord, taper ratio, angle of attack, tip twist, and airfoil profile.",
+    "summary": "The benchmark covers 770 steady RANS simulations of 194 wing geometries in ground effect, with three or four ride heights per geometry. The wings vary in sweep angle, chord, taper ratio, angle of attack, tip twist and airfoil profile. Each case includes native surface and volume fields, STL geometry and integrated force coefficients.",
     "source": {
       "provider": "huggingface",
       "repository_id": "andreacenzato/Ground-Wing",
@@ -887,7 +887,7 @@
       "release": "Hugging Face revision f47db91",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "availability": "770 cases from 194 geometries at four ride heights; approximately 1.84 TB for the complete pinned repository",
+      "availability": "770 benchmark cases across 194 wing geometries. The complete pinned repository is approximately 1.84 TB.",
       "contents": "Per-case STL geometry, surface VTP files with cell-centred Cp, total-pressure coefficient CpT and wall shear stress, volume VTU files with Cp, CpT and velocity, and a run_db.csv table of geometric parameters and integrated force coefficients.",
       "image": {
         "path": "/assets/img/datasets/ground-wing-flow.png",
@@ -938,7 +938,7 @@
         }
       ],
       "operating_conditions": "Every case uses a 50 m/s freestream parallel to the centerline chord in a 30 m × 40 m × 80 m domain (height × width × length). Below the wing, a 3 m × 10 m area of the floor moves at 50 m/s with a no-slip condition, as the moving belt of a wind tunnel. The rest of the floor has a slip condition. The solver is STAR-CCM+ with incompressible RANS and the realizable k-ε model.",
-      "sampling": "A Sobol sequence fills the five-dimensional continuous space, infeasible wings are filtered out, and a sensitivity-weighted selection balanced against coverage yields 194 geometries, each simulated at four ride heights.",
+      "sampling": "A Sobol sequence samples the five continuous parameters. After filtering out infeasible wings, the selection balances sensitivity and coverage. The benchmark includes all four ride heights for 188 geometries and three heights for the remaining six.",
       "coverage": "Three published splits separate a geometry-stratified benchmark, a drag-outlier extrapolation regime and unseen interpolated airfoil profiles. All three prescribed splits are open for submissions.",
       "source_url": "https://arxiv.org/abs/2611.04571",
       "source_label": "Ground-Wing paper and geometry-parameter table"

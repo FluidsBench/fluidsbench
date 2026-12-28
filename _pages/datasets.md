@@ -17,11 +17,8 @@ wide: true
     <a href="{{ '/run/' | relative_url }}">How to run a benchmark <span aria-hidden="true">→</span></a>
   </div>
 
-{% assign dataset_order = "ahmedml,drivaerml,drivaernetplusplus,windsorml,hiliftaeroml,airfrans,ground-wing,blendednet,vki-ls59,rotor37" | split: "," %}
-
   <section class="dataset-list" aria-label="Benchmark datasets">
-    {% for slug in dataset_order %} {% assign dataset = site.data.dataset_catalog[slug] %}
-    {% unless site.data.leaderboard_display[slug].hidden %}
+    {% for slug in site.launch.dataset_order %} {% assign dataset = site.data.dataset_catalog[slug] %}
     {% assign coming_soon = site.data.leaderboard_display[slug].coming_soon %}
     <article class="dataset-card{% if coming_soon %} dataset-coming-soon{% endif %}" data-dataset-id="{{ slug }}"{% if coming_soon %} data-dataset-status="coming-soon"{% endif %}>
       {% capture thumbnail %}
@@ -49,7 +46,6 @@ wide: true
         {% endif %}
       </div>
     </article>
-    {% endunless %}
     {% endfor %}
   </section>
 </div>

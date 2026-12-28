@@ -103,6 +103,10 @@ module FluidsBench
       launch["leaderboard_visible"] = live
       launch["accepting_submissions"] = %w[collecting reviewing live].include?(phase)
       display = site.data.fetch("leaderboard_display", {})
+      # Keep catalog order within each group when a dataset goes live.
+      visible = site.data.fetch("dataset_catalog", {}).keys.reject { |slug| display.dig(slug, "hidden") }
+      available, upcoming = visible.partition { |slug| !display.dig(slug, "coming_soon") }
+      launch["dataset_order"] = available + upcoming
       launch["open_count"] = status.fetch("datasets", {}).count do |slug, item|
         (item["open"] == true || (launch["dev_intake"] == true && item["dev_candidate"] == true)) &&
           !display.fetch(slug, {})["hidden"] && !display.fetch(slug, {})["coming_soon"]

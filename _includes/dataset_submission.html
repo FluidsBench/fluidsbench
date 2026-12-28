@@ -10,11 +10,10 @@
       <strong
         ><a href="{{ '/run/' | relative_url }}#{{ include.slug }}">Check this dataset's submission availability</a> before preparing a result.</strong
       >
-      {% if site.launch.dev_intake and availability.dev_candidate %} {{ include.dataset }} results are accepted for review and preview display.
-      Contributors propose one result directory {% else %} Contributions are accepted only while its exact scoring-support release is marked
-      <code>official</code> and open. For an open dataset, contributors propose one result directory {% endif %} at
-      <code>submissions/{{ include.slug }}/&lt;submission-id&gt;/</code> in the
-      <a href="{{ site.submission_repository_url }}">FluidsBench submission repository</a>. The planned result package contains:
+      {% if site.launch.dev_intake and availability.dev_candidate %} {{ include.dataset }} results are accepted for review and preview display. {%
+      else %} The scoring-support release for your submission must be marked <code>official</code> and open. {% endif %} Submit one result directory
+      at <code>submissions/{{ include.slug }}/&lt;submission-id&gt;/</code> in the
+      <a href="{{ site.submission_repository_url }}">FluidsBench submission repository</a>. Include these files in your result package.
     </p>
     {% if site.launch.dev_intake and availability.guide %}
     <p>
@@ -40,14 +39,14 @@
     </ul>
     <p>
       FluidsBench uses an <strong>open reproducibility track</strong>. The declared evaluation partition, scored case lists, and ground truth are
-      public. Evaluation cases must not be used for fitting, hyperparameter selection, or preprocessing statistics. Contributors will calculate the
-      metrics and extract the profiles from their own predictions. Each dataset specification fixes the locations, IDs, weights, targets, and coverage
-      used for final scoring. A model may infer on a different point set, mesh, or grid, but its final predictions must be mapped onto every required
-      entity in the release-bound public field files before the reference evaluator calculates the errors. Large cases may be processed in chunks, but
-      contributors must sum the sufficient statistics across all chunks before calculating a case metric; chunk-level L2 values are never averaged.
-      Leaderboard field errors are calculated on the declared evaluation/test cases, not on the training cases. Full meshes and volume fields are not
-      committed to the submission repository. Contributors may optionally publish example cases or the complete scored predictions in a public,
-      immutable external repository and link that artifact from the submission. Use the
+      public. Evaluation cases must not be used for fitting, hyperparameter selection, or preprocessing statistics. Use the reference evaluator to
+      calculate metrics and extract profiles from your predictions. Each dataset specification fixes the locations, IDs, weights, targets, and
+      coverage used for final scoring. A model may infer on a different point set, mesh, or grid, but its final predictions must be mapped onto every
+      required entity in the release-bound public field files before the reference evaluator calculates the errors. Large cases may be processed in
+      chunks, but contributors must sum the sufficient statistics across all chunks before calculating a case metric; chunk-level L2 values are never
+      averaged. Leaderboard field errors are calculated on the declared evaluation/test cases, not on the training cases. Full meshes and volume
+      fields are not committed to the submission repository. Contributors may optionally publish example cases or the complete scored predictions in a
+      public, immutable external repository and link that artifact from the submission. Use the
       <a href="{{ site.submission_repository_url }}/tree/{{ submission_source_ref }}/benchmark-specs/{{ include.slug }}"
         >{{ include.dataset }} benchmark specification</a
       >
