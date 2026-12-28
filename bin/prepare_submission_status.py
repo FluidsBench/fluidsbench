@@ -18,6 +18,7 @@ GUIDES = {
     "drivaerml": "benchmark-specs/drivaerml/QUICKSTART.md",
     "drivaernetplusplus": "benchmark-specs/drivaernetplusplus/QUICKSTART.md",
     "airfrans": "benchmark-specs/airfrans/QUICKSTART.md",
+    "ground-wing": "benchmark-specs/ground-wing/QUICKSTART.md",
 }
 
 
@@ -57,6 +58,28 @@ def snapshot(source: Path, catalog: dict, display: dict, release_root: Path | No
             "open_splits": [{"id": split["id"], "label": split["label"]}
                             for split in spec.get("splits", [])] if is_open else [],
         }
+        if slug == "ground-wing" and is_open:
+            # Never mix results from two releases. Only the empty live tab needs
+            # this score-free view until a release includes native Ground-Wing.
+            current = json.loads((source / "leaderboard/manifest.json").read_bytes())
+            dataset = next(d for d in current["datasets"] if d["slug"] == slug)
+            if dataset["scoring_support"]["manifest_sha256"] != support["manifest_sha256"]:
+                raise ValueError("Ground-Wing scoring support differs from the intake")
+            binding = current["data_release"]["profile_ground_truth_publication"]
+            path = source / "benchmark-specs" / binding["release_id"] / "manifest.json"
+            payload = path.read_bytes()
+            if hashlib.sha256(payload).hexdigest() != binding["manifest_sha256"]:
+                raise ValueError("Ground-Wing reference publication hash changed")
+            entry = next(d for d in json.loads(payload)["datasets"] if d["id"] == slug)
+            if entry["scoring_support"]["manifest_sha256"] != support["manifest_sha256"]:
+                raise ValueError("Ground-Wing plot reference differs from the intake support")
+            datasets[slug]["reference"] = {
+                "display": {k: dataset[k] for k in (
+                    "description", "splits", "metric_ids", "metric_contracts", "ranking", "overall_score_composite",
+                    "component_score_groups", "diagnostic_panels",
+                )},
+                "truth": entry["browser_profile_truth"]["dataset"],
+            }
     return {
         "source_commit": revision(source),
         "release_commit": revision(release_root),

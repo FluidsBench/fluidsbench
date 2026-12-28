@@ -536,6 +536,7 @@ math_on_demand: true
     {% if site.launch.dev_intake %}"dev"{% else %}{{ site.submission_source_ref | default: "main" | jsonify }}{% endif %};
   window.FluidsBenchDevIntake = {{ site.launch.dev_intake | default: false | jsonify }};
   window.FluidsBenchAcceptingSubmissions = {{ site.launch.accepting_submissions | jsonify }};
+  window.FluidsBenchLiveIntake = {% if site.release_snapshot != true and site.launch.leaderboard_visible and page.leaderboard_preview != true %}true{% else %}false{% endif %};
   window.FluidsBenchSubmissionAvailability = {{ site.data.submission_status.datasets | jsonify }};
   window.FluidsBenchDrivaernetplusplusNativeProfiles = {{ site.data.drivaernetplusplus_native_profiles | jsonify }};
   window.FluidsBenchDrivaernetplusplusNativeProfiles.manifest_url = new URL(
@@ -557,7 +558,8 @@ math_on_demand: true
     drivaerml: {{ '/assets/data/profile-locations/drivaerml-v9.json' | relative_url | jsonify }},
     ahmedml: {{ '/assets/data/profile-locations/ahmedml-v1.json' | relative_url | jsonify }},
     windsorml: {{ '/assets/data/profile-locations/windsorml-v2.json' | relative_url | jsonify }},
-    hiliftaeroml: {{ '/assets/data/profile-locations/hiliftaeroml-v1.json' | relative_url | jsonify }}
+    hiliftaeroml: {{ '/assets/data/profile-locations/hiliftaeroml-v1.json' | relative_url | jsonify }},
+    "ground-wing": {{ '/assets/data/profile-locations/ground-wing-v1.json' | relative_url | jsonify }}
   };
   window.FluidsBenchProfileGroundTruthBaseUrl =
     new URL("{{ '/assets/data/profile-ground-truth/' | relative_url }}", window.location.origin).href;
@@ -569,6 +571,7 @@ math_on_demand: true
 <script defer src="{{ '/assets/js/profile-locations.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/drivaernetplusplus-profiles.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/airfrans-profiles.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/ground-wing-profiles.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/leaderboard.js' | relative_url | bust_file_cache }}"></script>
 
 {% else %}

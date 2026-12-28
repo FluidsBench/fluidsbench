@@ -37,6 +37,14 @@ These display bundles are exported from submission commit
   x/y coordinates and a group B/C detail view. The wing outline is schematic;
   no selected-case mesh, deflection or connected Cp path is invented.
 
+## Ground-Wing
+
+`ground-wing-v1.json` holds the Ground-Wing profile definition and the landmarks of each of the 211 test runs. For each of the 39 stations, a case records y, the LE, the suction peak, the TE, the chord and the local angle of attack. The exporter reads these values from the website truth files. It checks the profile-support SHA-256 of each case against the release index of the submission repository.
+
+- The plan view shows the planform and the stations. The section view shows the selected station at its own y.
+- The section outline joins the three landmarks, so it is schematic. The chart uses the native values that the evaluator scores.
+- The guide labels only the selected station, because 39 span stations are too close for permanent labels.
+
 Selecting an SVG marker or button updates the same station menu, chart and URL
 as the existing controls. Enter and Space activate SVG markers. Unknown stations
 and missing geometry show an unavailable/loading message instead of another

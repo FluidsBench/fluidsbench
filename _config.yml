@@ -22,7 +22,7 @@ leaderboard_manifest_sha256: 10e48091f84efbbeaf8cb82d02929423b21f0a2310f9bfd4de1
 # Published results and current submission instructions advance independently.
 leaderboard_source_ref: f82962a3f9c8bd6c48256c23442dbcd1bfc864dc
 submission_target_branch: main
-submission_source_ref: 6eb0396d7f0af61c3a637a859bf5f86de4fe9a6d
+submission_source_ref: 049570c2041de2d410ed97e582a12a41a74a2fd0
 # Public community invite: no expiry or use limit; opens the start-here channel.
 community_discord_url: "https://discord.gg/zVZsXAeVKp"
 leaderboard_preview_enabled: false

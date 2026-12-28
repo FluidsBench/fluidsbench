@@ -54,6 +54,7 @@ python3 -m unittest discover -s tests -p "test_*.py"
 python3 bin/check_dataset_pages.py --submission-root ../intake
 python3 bin/check_pressure_references.py --submission-root ../intake
 python3 bin/check_profile_contract.py --submission-root ../fluidsbench-submission --schema-root ../intake
+python3 bin/export_profile_locations.py --submission-root ../fluidsbench-submission --intake-root ../intake --check
 python3 bin/prepare_submission_status.py --submission-root ../intake --release-root ../fluidsbench-submission --check
 python3 bin/prepare_rankings.py --release-root ../fluidsbench-submission --check
 ruby bin/check_launch_contract.rb
@@ -63,6 +64,11 @@ python3 bin/pack_leaderboard.py --release-root ../fluidsbench-submission
 JEKYLL_ENV=production bundle exec jekyll build --lsi
 python3 bin/check_ranking_build.py _site
 ```
+
+The December release keeps its original profile catalog at `assets/data/profile-ground-truth/manifest.json`.
+The intake publication pins `manifest-v2.json` and adds the native Ground-Wing profiles.
+Only the live, empty Ground-Wing tab reads these definitions from the intake snapshot.
+A release with model rows uses its own published contract. Archived builds never enable the live intake overlay.
 
 The optional packing step combines the four verified leaderboard files into one download for production.
 It writes ignored files under `assets/data/leaderboard/` and `_data/`. The browser checks the original

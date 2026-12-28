@@ -13,6 +13,7 @@
   const drivaernetplusplusProfiles = window.FluidsBenchDrivaernetplusplusNativeProfiles
     ? window.FluidsBenchDrivaernetplusplusProfiles.createLoader(window.FluidsBenchDrivaernetplusplusNativeProfiles)
     : null;
+  const groundWingProfiles = window.FluidsBenchGroundWingProfiles || null;
   const palette = [
     "#0072b2",
     "#d55e00",
@@ -723,7 +724,10 @@
   function releaseGroundTruthManifestUrl() {
     const declared = safeHttpUrl(dataRelease().profile_ground_truth?.manifest_url);
     const localOrPrototype = isLocalUrl(groundTruthBaseUrl) || dataRelease().status === "prototype_dummy_data";
-    if (localOrPrototype) return fileUrl("manifest.json", groundTruthBaseUrl);
+    if (localOrPrototype) {
+      const nativeWing = dataRelease().profile_ground_truth?.release_id === "fluidsbench-profile-ground-truth-ground-wing-v2";
+      return fileUrl(nativeWing ? "manifest-v2.json" : "manifest.json", groundTruthBaseUrl);
+    }
     return declared;
   }
 
@@ -1858,11 +1862,30 @@
     return Array.isArray(state.manifest?.datasets) ? state.manifest.datasets : [];
   }
 
+  // The December result manifest has only placeholder definitions for this
+  // dataset. New intake metadata must never modify a scored or archived view.
+  function groundWingReference(dataset) {
+    const intake = window.FluidsBenchSubmissionAvailability?.["ground-wing"];
+    return window.FluidsBenchLiveIntake &&
+      intake?.open &&
+      dataset?.slug === "ground-wing" &&
+      dataset.submission_count === 0 &&
+      dataRelease().status === "official" &&
+      dataRelease().profile_ground_truth?.release_id === "fluidsbench-profile-ground-truth-ground-wing-v1"
+      ? intake.reference
+      : null;
+  }
+
   function datasetEntries() {
-    return allDatasetEntries().filter((dataset) => {
-      const display = leaderboardDisplay[dataset.slug || slug(dataset.name)];
-      return display?.hidden !== true && display?.coming_soon !== true;
-    });
+    return allDatasetEntries()
+      .filter((dataset) => {
+        const display = leaderboardDisplay[dataset.slug || slug(dataset.name)];
+        return display?.hidden !== true && display?.coming_soon !== true;
+      })
+      .map((dataset) => {
+        const reference = groundWingReference(dataset);
+        return reference ? { ...dataset, ...reference.display } : dataset;
+      });
   }
 
   function datasetOptions() {
@@ -1893,7 +1916,8 @@
     if (!definition) return definition;
     const contract = activeDataset()?.metric_contracts?.[metricId];
     const resolved = { ...definition, ...(contract || {}) };
-    const override = activeDataset()?.metric_definition_overrides?.[metricId];
+    const override =
+      activeDataset()?.metric_definition_overrides?.[metricId] || leaderboardDisplay[activeDatasetSlug()]?.metric_definition_overrides?.[metricId];
     if (!override || typeof override !== "object" || Array.isArray(override)) return resolved;
     ["label", "description"].forEach((key) => {
       if (typeof override[key] === "string" && override[key].trim()) resolved[key] = override[key];
@@ -2911,7 +2935,8 @@
   }
 
   async function groundTruthIndex(datasetName, splitName) {
-    const manifest = await ensureGroundTruthManifest();
+    const intake = groundWingReference(allDatasetEntries().find((d) => d.name === datasetName));
+    const manifest = intake ? { datasets: [intake.truth] } : await ensureGroundTruthManifest();
     if (airfransProfiles && datasetName === "AirfRANS") {
       return airfransProfiles.getIndex(activeSplitDefinition()?.id);
     }
@@ -2924,7 +2949,7 @@
     const split = (dataset?.splits || []).find((candidate) => candidate.label === splitName);
     const caseSet = (dataset?.case_sets || []).find((candidate) => candidate.id === split?.case_set_id);
     if (!caseSet?.index_file) throw new Error(`${datasetName} / ${splitName} has no profile ground-truth index`);
-    const indexUrl = fileUrl(caseSet.index_file, state.groundTruthManifestProvenance?.base_url || groundTruthBaseUrl);
+    const indexUrl = fileUrl(caseSet.index_file, intake ? groundTruthBaseUrl : state.groundTruthManifestProvenance?.base_url || groundTruthBaseUrl);
     if (!state.groundTruthIndexes.has(indexUrl)) {
       state.groundTruthIndexes.set(indexUrl, await fetchJsonWithProvenance(indexUrl, `${datasetName} profile ground-truth index`));
     }
@@ -2941,6 +2966,14 @@
     const windsorNativeTruth = cached.data?.schema === "windsorml-native-profile-truth-index-v1";
     if (windsorDataset !== windsorNativeTruth) {
       throw new Error(`${datasetName} cannot use legacy, analytical, or another dataset's WindsorML truth index`);
+    }
+    const groundWingDataset = datasetName === "Ground-Wing" || dataset?.id === "ground-wing";
+    const groundWingNativeTruth = Boolean(groundWingProfiles) && cached.data?.schema === groundWingProfiles.schemas.split;
+    if (groundWingDataset !== groundWingNativeTruth) {
+      throw new Error(`${datasetName} cannot use legacy, analytical, or another dataset's Ground-Wing truth index`);
+    }
+    if (groundWingNativeTruth) {
+      groundWingProfiles.validateIndex(cached.data, { split, caseSet, declaration: dataset?.native_profile_truth });
     }
     if (windsorNativeTruth) {
       const declaration = dataset?.native_profile_truth;
@@ -3297,6 +3330,7 @@
       hiLiftCompactTruth,
       ahmedNativeTruth,
       windsorNativeTruth,
+      groundWingNativeTruth,
     };
   }
 
@@ -3403,6 +3437,7 @@
       }
       validateWindsorNativeCase(cached.data.cases[0]);
     }
+    if (context.groundWingNativeTruth) groundWingProfiles.validateCase(cached.data, caseId);
     if (context.hiLiftCompactTruth) {
       if (
         cached.data?.schema !== hiLiftCompactTruthSchemas.chunk ||
@@ -3537,6 +3572,7 @@
       _fluidsbenchHiLiftCompactPrediction: Boolean(context.hiLiftCompactPrediction),
       _fluidsbenchAhmedNativeProfileTruth: Boolean(context.ahmedNativeTruth),
       _fluidsbenchWindsorNativeProfileTruth: Boolean(context.windsorNativeTruth),
+      _fluidsbenchGroundWingNativeProfileTruth: Boolean(context.groundWingNativeTruth),
       _fluidsbenchWindsorPrediction: Boolean(context.windsorPrediction),
       _fluidsbenchHiLiftIndex: context.hiLiftCompactTruth ? context.index : null,
       _fluidsbenchArtifactBaseUrl: context.hiLiftCompactTruth || context.hiLiftCompactPrediction ? new URL(".", context.indexUrl).href : baseUrl,
@@ -4002,24 +4038,24 @@
     const dataWarningText = element("leaderboard-data-warning-text");
     const officialRelease = release.status === "official";
     const emptyRelease = state.manifest?.datasets?.every((dataset) => dataset.submission_count === 0) === true;
-    const hiLiftEmpty = activeDatasetSlug() === "hiliftaeroml" && activeDataset()?.submission_count === 0;
+    const openEmpty = ["hiliftaeroml", "ground-wing"].includes(activeDatasetSlug()) && activeDataset()?.submission_count === 0;
     const windsorTruthOnly = activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0;
     if (dataWarning) {
-      const standardReleaseNotice = officialRelease && !emptyRelease && !windsorTruthOnly && !hiLiftEmpty;
+      const standardReleaseNotice = officialRelease && !emptyRelease && !windsorTruthOnly && !openEmpty;
       dataWarning.className = `leaderboard-data-warning${officialRelease ? " is-official" : ""}${
         standardReleaseNotice ? " has-official-results" : ""
       }`;
     }
     const guideLink = element("empty-submission-guide");
     if (guideLink) {
-      guideLink.hidden = !hiLiftEmpty || !guide;
+      guideLink.hidden = !openEmpty || !guide;
       guideLink.href = guideLink.hidden ? "" : guide;
     }
     if (dataWarningTitle)
-      dataWarningTitle.textContent = hiLiftEmpty
+      dataWarningTitle.textContent = openEmpty
         ? guide
-          ? "HiLiftAeroML is open for submissions."
-          : "HiLiftAeroML"
+          ? `${activeDataset().name} is open for submissions.`
+          : activeDataset().name
         : emptyRelease
           ? "No results yet"
           : windsorTruthOnly
@@ -4028,7 +4064,7 @@
               ? "Official release"
               : "Prototype results";
     if (dataWarningText) {
-      dataWarningText.textContent = hiLiftEmpty
+      dataWarningText.textContent = openEmpty
         ? "No model results have been published yet."
         : emptyRelease
           ? " — the leaderboard is ready for its first reviewed model submissions."
@@ -5293,8 +5329,8 @@
       cell.colSpan = Math.max(1, activeColumns().length);
       cell.className = "leaderboard-empty";
       cell.textContent =
-        activeDatasetSlug() === "hiliftaeroml" && activeDataset()?.submission_count === 0
-          ? "No HiLiftAeroML results published yet."
+        ["hiliftaeroml", "ground-wing"].includes(activeDatasetSlug()) && activeDataset()?.submission_count === 0
+          ? `No ${activeDataset().name} results published yet.`
           : state.manifest?.datasets?.every((dataset) => dataset.submission_count === 0) === true
             ? "No model results have been published yet."
             : activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0
@@ -7057,7 +7093,11 @@
       datasetId,
       caseId: state.profileCase,
       bodyHeight: truth?._fluidsbenchWindsorNativeProfileTruth ? truth.body_height_m : null,
-      caseSupportSha256: truth?._fluidsbenchAhmedNativeProfileTruth ? truth.lineage?.case_support_sha256 : null,
+      caseSupportSha256: truth?._fluidsbenchAhmedNativeProfileTruth
+        ? truth.lineage?.case_support_sha256
+        : truth?._fluidsbenchGroundWingNativeProfileTruth
+          ? truth.profile_support_sha256
+          : null,
       placement: family?.placementMode,
       quantity: panel.id === "velocity_profiles" ? "velocity" : "cp",
       stationId: panelSelection(panel).station,
@@ -8218,6 +8258,46 @@
     const label = `${source?.case_id || "profile case"}/${panel.id}/${expectedFamily || "legacy"}/${stationId}/${quantity.id}`;
     if (matches.length !== 1) throw new Error(`${label} is ambiguous because ${matches.length} matching series were supplied`);
     const selected = matches[0];
+    if (source?._fluidsbenchGroundWingNativeProfileTruth || source?._fluidsbenchGroundWingNativeProfilePrediction) {
+      const parsed = legacyProfileSeries(selected);
+      // Preserve each published segment. No line may bridge unsupported samples.
+      const chartPoints = [];
+      for (const [ordinal, segment] of selected.segments.entries()) {
+        const start = segment.emitted_index_start;
+        const stop = segment.emitted_index_stop;
+        if (ordinal) chartPoints.push({ x: null, y: null, gapSeparator: true });
+        for (let i = start; i < stop; ++i) {
+          const point = parsed.points[i];
+          point.segmentId = segment.segment_id;
+          point.segmentOrdinal = ordinal;
+          point.gapBefore = ordinal > 0 && i === start;
+          point.rawNativeCellId = selected.raw_native_cell_id?.[i] ?? null;
+          chartPoints.push(point);
+        }
+      }
+      return {
+        ...parsed,
+        chartPoints,
+        legacy: false,
+        nativeTruth: Boolean(source._fluidsbenchGroundWingNativeProfileTruth),
+        nativeTruthSource: source._fluidsbenchGroundWingNativeProfileTruth ? groundWingProfiles.binding : null,
+        nativeDatasetRevision: groundWingProfiles.binding.dataset_revision,
+        representation: "materialized",
+        familyId: selected.family_id,
+        stationId: selected.station_id,
+        quantityId: selected.quantity_id,
+        coordinateId: selected.coordinate_id,
+        coordinateUnit: selected.coordinate_unit,
+        supportIdentity: selected.support_identity_sha256,
+        segments: selected.segments,
+        segmentCount: selected.segments.length,
+        rawNativeCellId: selected.raw_native_cell_id || [],
+        unsupportedSamples: selected.unsupported_samples,
+        unsupportedSampleCount: selected.unsupported_samples.length,
+        selectedSeries: selected,
+        materializedSeries: selected,
+      };
+    }
     if (source?._fluidsbenchWindsorNativeProfileTruth || source?._fluidsbenchWindsorNativeProfilePrediction) {
       if (source._fluidsbenchWindsorNativeProfileTruth) validateWindsorNativeCase(source);
       const parsed = legacyProfileSeries(selected);
@@ -8555,6 +8635,10 @@
             if (groundTruthCase?._fluidsbenchDrivaernetplusplusNativeProfileTruth) {
               window.FluidsBenchDrivaernetplusplusProfiles.validatePrediction(value, groundTruthCase, row);
             }
+            if (row.dataset_id === "ground-wing") {
+              if (!groundTruthCase?._fluidsbenchGroundWingNativeProfileTruth) throw new Error("Ground-Wing requires verified native profiles");
+              return { id, value: groundWingProfiles.bindPrediction(value, groundTruthCase, row.prediction_scope), error: null };
+            }
             const decoded = await materializeHiLiftCompactPrediction(value, groundTruthCase, rowLabel(row));
             return { id, value: materializeWindsorPrediction(decoded, groundTruthCase, rowLabel(row)), error: null };
           } catch (materializeError) {
@@ -8598,6 +8682,7 @@
       profileCase?._fluidsbenchNativeProfileTruth ||
         profileCase?._fluidsbenchHiLiftCompactTruth ||
         profileCase?._fluidsbenchAhmedNativeProfileTruth ||
+        profileCase?._fluidsbenchGroundWingNativeProfileTruth ||
         profileCase?._fluidsbenchWindsorNativeProfileTruth ||
         profileCase?._fluidsbenchAirfransNativeProfileTruth ||
         profileCase?._fluidsbenchDrivaernetplusplusNativeProfileTruth
@@ -8608,6 +8693,7 @@
     if (profileCase?._fluidsbenchHiLiftCompactTruth) return "Native CFD ground truth (plot-only)";
     return profileCase?._fluidsbenchNativeProfileTruth ||
       profileCase?._fluidsbenchAhmedNativeProfileTruth ||
+      profileCase?._fluidsbenchGroundWingNativeProfileTruth ||
       profileCase?._fluidsbenchWindsorNativeProfileTruth ||
       profileCase?._fluidsbenchAirfransNativeProfileTruth ||
       profileCase?._fluidsbenchDrivaernetplusplusNativeProfileTruth
@@ -8781,7 +8867,9 @@
             ? "checksum-bound plot-only Native CFD ground truth on the compact 128-point-per-graph support and "
             : state.groundTruthCase?._fluidsbenchAhmedNativeProfileTruth
               ? `pinned 128-point Native CFD ground truth (${ahmedNativeDatasetRevision}) and `
-              : `pinned Native CFD ground truth (${nativeDrivaermlDatasetRevision}) and `
+              : state.groundTruthCase?._fluidsbenchGroundWingNativeProfileTruth
+                ? `pinned Ground-Wing Native CFD ground truth (${groundWingProfiles.binding.dataset_revision}) and `
+                : `pinned Native CFD ground truth (${nativeDrivaermlDatasetRevision}) and `
           : "public ground truth and "
         : ""
     }${submissionCurveCount} explicitly selected ${resultDataOriginLabel()} model curve${submissionCurveCount === 1 ? "" : "s"}. ${lineProcessing} ${
@@ -10843,7 +10931,7 @@
     renderComparisonCharts();
     // Citation eligibility needs the verified manifests even without opening Profiles.
     void ensureGroundTruthManifest().catch(showProfileWarning);
-    const truthOnly = ["windsorml", "hiliftaeroml"].includes(activeDatasetSlug()) && activeDataset()?.submission_count === 0;
+    const truthOnly = ["windsorml", "hiliftaeroml", "ground-wing"].includes(activeDatasetSlug()) && activeDataset()?.submission_count === 0;
     element("leaderboard-radar-panel").hidden = truthOnly;
     element("comparison-model-description").closest("fieldset").hidden = truthOnly;
     compactFigureActions();

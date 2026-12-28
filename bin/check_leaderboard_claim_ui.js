@@ -1467,8 +1467,12 @@ assert.deepEqual(
   manifest.datasets.map((dataset) => dataset.slug).sort(),
   "every dataset must have exactly one headline-metric configuration"
 );
-manifest.datasets.forEach((dataset) => {
-  if (displayConfig[dataset.slug]?.hidden || displayConfig[dataset.slug]?.coming_soon) return;
+// Exercise the rendered live dataset contract, including any empty intake
+// tab that predates its first published result. Never modify release metadata.
+const pinnedManifest = JSON.stringify(manifest);
+context.window.FluidsBenchLiveIntake = true;
+context.window.FluidsBenchSubmissionAvailability = JSON.parse(fs.readFileSync(path.join(root, "_data/submission_status.json"), "utf8")).datasets;
+api.datasetEntries().forEach((dataset) => {
   api.state.dataset = dataset.name;
   const configuredIds = displayConfig[dataset.slug].headline_metric_ids;
   assert.equal(configuredIds.length, 5, `${dataset.name} must declare five headline metrics`);
@@ -1551,6 +1555,7 @@ const expectedSurfaceWeighting = new Map([
   ["AhmedML", "area-weighted"],
   ["AirfRANS", "length-weighted"],
   ["DrivAerML", "area-weighted"],
+  ["Ground-Wing", "area-weighted"],
   ["DrivAerNet++", "area-weighted"],
   ["WindsorML", "area-weighted"],
 ]);
@@ -1585,6 +1590,9 @@ manifest.datasets.forEach((dataset) => {
   });
 });
 
+assert.equal(JSON.stringify(manifest), pinnedManifest, "the intake must leave the released manifest unchanged");
+context.window.FluidsBenchLiveIntake = false;
+delete context.window.FluidsBenchSubmissionAvailability;
 feed.map(api.normalizeRow).forEach((row) => api.state.rows.get(row.dataset)?.push(row));
 manifest.datasets.forEach((dataset) => {
   if (displayConfig[dataset.slug]?.hidden || displayConfig[dataset.slug]?.coming_soon) return;
@@ -2788,8 +2796,8 @@ async function verifyComingSoonSelection() {
     assert.equal(api.viewSearchParams().get("dataset"), "drivaernetplusplus", "new shared links use the canonical dataset ID");
     assert.deepEqual(
       Array.from(api.datasetEntries(), (dataset) => dataset.slug).sort(),
-      ["ahmedml", "airfrans", "drivaerml", "drivaernetplusplus", "hiliftaeroml", "windsorml"],
-      "only the six open datasets may expose leaderboard results"
+      ["ahmedml", "airfrans", "drivaerml", "drivaernetplusplus", "ground-wing", "hiliftaeroml", "windsorml"],
+      "only the seven open datasets may expose leaderboard results"
     );
     const options = api.datasetOptions();
     assert.equal(options.length, 10);
@@ -2798,7 +2806,7 @@ async function verifyComingSoonSelection() {
         options.filter((option) => option.disabled),
         (option) => option.value
       ).sort(),
-      ["BlendedNet", "Ground-Wing", "Rotor37", "VKI-LS59"]
+      ["BlendedNet", "Rotor37", "VKI-LS59"]
     );
     assert.ok(options.filter((option) => option.disabled).every((option) => option.label.endsWith(" — Coming soon")));
     context.document.createElement = () => ({});
@@ -2812,7 +2820,7 @@ async function verifyComingSoonSelection() {
       },
     };
     api.populateSelect(select, options, "Rotor37");
-    assert.equal(select.children.filter((option) => option.disabled).length, 4, "upcoming options must be natively disabled");
+    assert.equal(select.children.filter((option) => option.disabled).length, 3, "upcoming options must be natively disabled");
     assert.notEqual(select.value, "Rotor37", "a disabled dataset cannot become the default");
     api.state.manifest = { ...manifest, datasets: manifest.datasets.filter((dataset) => !displayConfig[dataset.slug]?.coming_soon) };
     assert.equal(api.datasetOptions().length, 10, "coming-soon labels must not depend on published result feeds");
@@ -2946,6 +2954,20 @@ async function verifyOpenDatasetAndClosedSplitStates() {
     api.renderReleaseMetadata();
     assert.equal(guideLink.hidden, false);
     assert.match(guideLink.href, /benchmark-specs\/hiliftaeroml\/QUICKSTART.md$/);
+    const wing = api.datasetFromUrl("ground-wing");
+    assert.deepEqual(
+      Array.from(wing.splits, (s) => s.id),
+      ["stratified", "drag_outlier", "interpolated"]
+    );
+    api.state.dataset = wing.name;
+    for (const split of wing.splits) {
+      api.state.split = split.name;
+      api.renderReleaseMetadata();
+      assert.equal(elements.get("submission-status").textContent, "Submissions open");
+      assert.match(guideLink.href, /benchmark-specs\/ground-wing\/QUICKSTART.md$/);
+    }
+    api.state.dataset = hilift.name;
+    api.state.split = hilift.splits[0].name;
     const availability = context.window.FluidsBenchSubmissionAvailability.hiliftaeroml;
     availability.open = false;
     api.renderReleaseMetadata();

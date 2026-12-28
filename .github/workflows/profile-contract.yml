@@ -59,7 +59,7 @@ jobs:
           python-version: "3.12"
       - run: python fluidsbench/bin/check_dataset_pages.py --submission-root intake
       - run: python fluidsbench/bin/check_pressure_references.py --submission-root intake
-      - run: python fluidsbench/bin/export_profile_locations.py --submission-root fluidsbench-submission --check
+      - run: python fluidsbench/bin/export_profile_locations.py --submission-root fluidsbench-submission --intake-root intake --check
       - run: python fluidsbench/bin/check_profile_contract.py --submission-root fluidsbench-submission --schema-root intake
       - run: python fluidsbench/bin/prepare_submission_status.py --submission-root intake --release-root fluidsbench-submission --check
       - run: python fluidsbench/bin/prepare_rankings.py --release-root fluidsbench-submission --check
@@ -67,10 +67,10 @@ jobs:
         run: |
           python fluidsbench/bin/check_release_snapshot.py check-profile-truth \
             --manifest intake/leaderboard/manifest.json \
-            --ground-truth fluidsbench/assets/data/profile-ground-truth/manifest.json \
-            --publication fluidsbench/assets/data/profile-ground-truth/profile-truth-publication-v4/manifest.json
+            --ground-truth fluidsbench/assets/data/profile-ground-truth/manifest-v2.json \
+            --publication fluidsbench/assets/data/profile-ground-truth/profile-truth-publication-v5/manifest.json
       - run: ruby fluidsbench/bin/check_launch_contract.rb
-      - run: node --test fluidsbench/tests/test_display_replacements.js fluidsbench/tests/test_launch.js fluidsbench/tests/test_open_session.js fluidsbench/tests/test_session_recording.js fluidsbench/tests/test_leaderboard_compute.js fluidsbench/tests/test_compute_chart.js fluidsbench/tests/test_leaderboard_scores.js fluidsbench/tests/test_leaderboard_verification.js fluidsbench/tests/test_profile_locations.js fluidsbench/tests/test_drivaernetplusplus_profiles.js
+      - run: node --test fluidsbench/tests/test_display_replacements.js fluidsbench/tests/test_launch.js fluidsbench/tests/test_open_session.js fluidsbench/tests/test_session_recording.js fluidsbench/tests/test_leaderboard_compute.js fluidsbench/tests/test_compute_chart.js fluidsbench/tests/test_leaderboard_scores.js fluidsbench/tests/test_leaderboard_verification.js fluidsbench/tests/test_profile_locations.js fluidsbench/tests/test_ground_wing_profiles.js fluidsbench/tests/test_drivaernetplusplus_profiles.js
       - run: node --test fluidsbench/tests/test_leaderboard_bundle.js
       - run: node fluidsbench/bin/check_leaderboard_claim_ui.js
       - run: node --test fluidsbench/tests/test_official_profile_publication.js

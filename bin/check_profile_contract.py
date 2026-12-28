@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from export_windsorml_native_profile_truth import bundle_errors as windsorml_native_bundle_errors
+from export_ground_wing_native_profile_truth import bundle_errors as ground_wing_native_bundle_errors
 from profile_truth_publication import publication_errors
 
 
@@ -3924,8 +3925,12 @@ def check(submission_root: Path, *, schema_root: Path | None = None) -> list[str
     errors = check_schemas(schema_root if schema_root is not None else submission_root)
     submission_manifest = load_json(submission_root / "leaderboard" / "manifest.json")
     ground_truth_manifest_path = GROUND_TRUTH_ROOT / "manifest.json"
-    ground_truth_manifest = load_json(ground_truth_manifest_path)
     scalar_release = submission_manifest.get("data_release", {})
+    # The December rankings still bind the earlier catalog. Check those exact
+    # bytes and use the independently pinned intake only for the new, empty tab.
+    if scalar_release["profile_ground_truth"]["release_id"] == "fluidsbench-profile-ground-truth-ground-wing-v2":
+        ground_truth_manifest_path = GROUND_TRUTH_ROOT / "manifest-v2.json"
+    ground_truth_manifest = load_json(ground_truth_manifest_path)
     expected_ground_truth = scalar_release.get("profile_ground_truth", {})
     ground_truth_release = ground_truth_manifest.get("data_release", {})
     if expected_ground_truth.get("release_id") != ground_truth_release.get("id"):
@@ -4073,6 +4078,21 @@ def check(submission_root: Path, *, schema_root: Path | None = None) -> list[str
             continue
         if dataset_id == "windsorml":
             errors.extend(windsorml_native_bundle_errors(GROUND_TRUTH_ROOT, ground_truth_dataset, submission_root))
+            continue
+        if dataset_id == "ground-wing":
+            # Ground-Wing panels list families, not station IDs, so the generic path does not apply.
+            source = schema_root or submission_root
+            if ground_truth_manifest_path.name == "manifest.json":
+                if dataset.get("submission_count") != 0:
+                    errors.append("Ground-Wing cannot replace a scored catalog entry")
+                    continue
+                current = load_json(source / "leaderboard/manifest.json")["data_release"]["profile_ground_truth"]
+                path = GROUND_TRUTH_ROOT / "manifest-v2.json"
+                if sha256_file(path) != current["manifest_sha256"]:
+                    errors.append("Ground-Wing catalog differs from the active intake")
+                    continue
+                ground_truth_dataset = next(d for d in load_json(path)["datasets"] if d["id"] == dataset_id)
+            errors.extend(ground_wing_native_bundle_errors(GROUND_TRUTH_ROOT, ground_truth_dataset, source))
             continue
         spec_splits = {split["id"]: split for split in spec["splits"]}
         ground_truth_splits = {

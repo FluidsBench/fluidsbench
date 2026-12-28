@@ -36,7 +36,14 @@ function runtime(mutate = null) {
     const url = new URL(value);
     const marker = "/assets/";
     const offset = url.pathname.indexOf(marker);
-    const target = url.href === binding.manifest_url ? publicationPath : path.resolve(root, offset >= 0 ? url.pathname.slice(offset + 1) : "absent");
+    const nativeWingCatalog =
+      url.href === selected.data_release.profile_ground_truth.manifest_url &&
+      selected.data_release.profile_ground_truth.release_id === "fluidsbench-profile-ground-truth-ground-wing-v2";
+    const target = nativeWingCatalog
+      ? path.join(root, "assets/data/profile-ground-truth/manifest-v2.json")
+      : url.href === binding.manifest_url
+        ? publicationPath
+        : path.resolve(root, offset >= 0 ? url.pathname.slice(offset + 1) : "absent");
     const exists = target.startsWith(root + path.sep) && fs.existsSync(target);
     const bytes = target === publicationPath ? publicationBytes : exists ? fs.readFileSync(target) : Buffer.alloc(0);
     return {
@@ -81,7 +88,7 @@ function runtime(mutate = null) {
     document: { readyState: "loading", addEventListener() {} },
   };
   vm.createContext(context);
-  for (const slug of ["airfrans", "drivaernetplusplus"]) {
+  for (const slug of ["airfrans", "drivaernetplusplus", "ground-wing"]) {
     vm.runInContext(fs.readFileSync(path.join(root, `assets/js/${slug}-profiles.js`), "utf8"), context);
   }
   let source = fs.readFileSync(path.join(root, "assets/js/leaderboard.js"), "utf8");
