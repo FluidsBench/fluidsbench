@@ -55,6 +55,10 @@ organisers:
     initials: TB
     image: /assets/img/people/tyler-buchanan.jpg
     profile: https://www.tudelft.nl/staff/t.s.b.buchanan/
+  - name: Peter Sharpe
+    affiliation: NVIDIA
+    initials: PS
+    profile: https://peterdsharpe.github.io/
 
 advisory_board:
   - name: Siddhartha Mishra
