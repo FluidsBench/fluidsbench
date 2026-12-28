@@ -1,6 +1,6 @@
 {
-  "manifest_sha256": "10e48091f84efbbeaf8cb82d02929423b21f0a2310f9bfd4de1ed4302bfb2708",
-  "published_at": "2026-12-14T19:14:00Z",
+  "manifest_sha256": "8647434d6496be5a78124b6f8edc2a972d7c5be24d0e2f3c29d63f7721913f89",
+  "published_at": "2026-12-28T16:52:35Z",
   "datasets": {
     "ahmedml": {
       "name": "AhmedML",
@@ -110,11 +110,11 @@
     "ground-wing": {
       "name": "Ground-Wing",
       "splits": {
-        "stratified": "stratified",
-        "drag_outlier": "drag_outlier",
-        "interpolated": "interpolated"
+        "stratified": "Stratified",
+        "drag_outlier": "Drag outlier",
+        "interpolated": "Interpolated"
       }
     }
   },
-  "rankings_sha256": "850da4f3a966bf2baa64b224aae534f6b4765e03be50ef8687dee05332b9d6a2"
+  "rankings_sha256": "de073784398eedd9d543d888026385ecde339ecb7d5e1f68658b6a91351b1ee1"
 }

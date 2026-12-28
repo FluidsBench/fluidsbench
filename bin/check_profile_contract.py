@@ -3197,6 +3197,35 @@ def ahmedml_native_bundle_errors(
     return errors
 
 
+def hilift_prediction_contract_matches(spec: dict, spec_root: Path) -> bool:
+    """Keep the evaluator contract separate from the immutable v2 plot binding."""
+    definition = spec.get("profile_definition", {})
+    if spec.get("dataset_version") == "hiliftaeroml-native-v1":
+        contract_id = "hiliftaeroml-native-profile-predictions-v3"
+        prediction_format = "fluidsbench-hiliftaeroml-native-profile-chunks-v3"
+        filename = "native-profile-format-v3.json"
+        digest = "fd3616c2bf974f937985f5ba2eba9cc1590601e0da08cfb6d32c35c26ed8f48a"
+    elif spec.get("dataset_version") == "hiliftaeroml-native-v1-candidate":
+        contract_id = HILIFT_COMPACT_PROFILE_CONTRACT_ID
+        prediction_format = HILIFT_COMPACT_PREDICTION_FORMAT
+        filename = "native-profile-format-v2.json"
+        digest = HILIFT_COMPACT_PROFILE_CONTRACT_SHA256
+    else:
+        return False
+    contract = spec_root / filename
+    return (
+        definition.get("status") == "official"
+        and definition.get("contract_id") == contract_id
+        and definition.get("format") == prediction_format
+        and definition.get("accepted_profile_formats") == [prediction_format]
+        and definition.get("prior_profile_formats_accepted") is False
+        and definition.get("file") == filename
+        and definition.get("sha256") == digest
+        and contract.is_file()
+        and sha256_file(contract) == digest
+    )
+
+
 def hiliftaeroml_compact_truth_errors(
     ground_truth_root: Path,
     dataset_manifest: dict[str, Any],
@@ -3321,14 +3350,7 @@ def hiliftaeroml_compact_truth_errors(
         },
     }
     if (
-        compact_definition.get("status") != "official"
-        or compact_definition.get("accepted_profile_formats")
-        != [HILIFT_COMPACT_PREDICTION_FORMAT]
-        or compact_definition.get("prior_profile_formats_accepted") is not False
-        or compact_definition.get("contract_id")
-        != HILIFT_COMPACT_PROFILE_CONTRACT_ID
-        or compact_definition.get("sha256")
-        != HILIFT_COMPACT_PROFILE_CONTRACT_SHA256
+        not hilift_prediction_contract_matches(spec, spec_root)
         or public_binding.get("status") != "public_plot_only_candidate"
         or public_binding.get("usage")
         != "browser_visualization_only_not_metric_recomputation"
@@ -3926,8 +3948,7 @@ def check(submission_root: Path, *, schema_root: Path | None = None) -> list[str
     submission_manifest = load_json(submission_root / "leaderboard" / "manifest.json")
     ground_truth_manifest_path = GROUND_TRUTH_ROOT / "manifest.json"
     scalar_release = submission_manifest.get("data_release", {})
-    # The December rankings still bind the earlier catalog. Check those exact
-    # bytes and use the independently pinned intake only for the new, empty tab.
+    # December v1 and v2 bind the earlier catalog. Later releases include Ground-Wing.
     if scalar_release["profile_ground_truth"]["release_id"] == "fluidsbench-profile-ground-truth-ground-wing-v2":
         ground_truth_manifest_path = GROUND_TRUTH_ROOT / "manifest-v2.json"
     ground_truth_manifest = load_json(ground_truth_manifest_path)
