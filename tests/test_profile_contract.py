@@ -4,6 +4,7 @@ import sys
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 from copy import deepcopy
 from pathlib import Path
 
@@ -29,6 +30,36 @@ class PublicSchemaContractTests(unittest.TestCase):
             schema.unlink()
             self.assertIn("submission repository is missing schemas/v3/submission.schema.json",
                           check_profile_contract.check_schemas(source))
+
+
+class HiLiftContractTests(unittest.TestCase):
+    def test_prediction_formats_are_bound_to_their_dataset_version(self) -> None:
+        check = check_profile_contract.hilift_prediction_contract_matches
+        versions = [
+            ("hiliftaeroml-native-v1-candidate", "native-profile-format-v2.json",
+             check_profile_contract.HILIFT_COMPACT_PROFILE_CONTRACT_ID,
+             check_profile_contract.HILIFT_COMPACT_PREDICTION_FORMAT,
+             check_profile_contract.HILIFT_COMPACT_PROFILE_CONTRACT_SHA256),
+            ("hiliftaeroml-native-v1", "native-profile-format-v3.json",
+             "hiliftaeroml-native-profile-predictions-v3",
+             "fluidsbench-hiliftaeroml-native-profile-chunks-v3",
+             "fd3616c2bf974f937985f5ba2eba9cc1590601e0da08cfb6d32c35c26ed8f48a"),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for version, filename, identifier, fmt, digest in versions:
+                definition = dict(status="official", contract_id=identifier, format=fmt,
+                                  accepted_profile_formats=[fmt], prior_profile_formats_accepted=False,
+                                  file=filename, sha256=digest)
+                spec = dict(dataset_version=version, profile_definition=definition)
+                (root / filename).write_text("changed bytes")
+                self.assertFalse(check(spec, root))
+                with patch.object(check_profile_contract, "sha256_file", return_value=digest):
+                    self.assertTrue(check(spec, root))
+                    other = next(v[0] for v in versions if v[0] != version)
+                    self.assertFalse(check(dict(spec, dataset_version=other), root))
+                    definition["prior_profile_formats_accepted"] = True
+                    self.assertFalse(check(spec, root))
 
 
 class ProfileCaseCoverageTests(unittest.TestCase):
