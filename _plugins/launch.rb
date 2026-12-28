@@ -81,6 +81,8 @@ module FluidsBench
       status = site.data.fetch("submission_status", {})
       reject!("availability must match submission_source_ref") unless status["source_commit"] == site.config["submission_source_ref"]
 
+      reject!("results must match leaderboard_source_ref") unless status["release_commit"] == site.config["leaderboard_source_ref"]
+
       review_only = launch["review_only"] == true
       if review_only
         local = %w[localhost 127.0.0.1 ::1].include?(URI.parse(site.config["url"].to_s).host)

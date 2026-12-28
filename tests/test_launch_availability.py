@@ -59,6 +59,29 @@ class AvailabilityTests(unittest.TestCase):
         for slug in ("hiliftaeroml", "airfrans"):
             self.assertFalse(self.result(spec, slug=slug)["datasets"][slug]["dev_candidate"])
 
+    def test_open_hilift_keeps_the_result_release_and_excludes_dev_candidates(self):
+        with tempfile.TemporaryDirectory() as directory:
+            intake, published = Path(directory) / "intake", Path(directory) / "published"
+            (published / "leaderboard").mkdir(parents=True)
+            release = {"status": "official", "id": "dec-v2"}
+            (published / "leaderboard/manifest.json").write_text(json.dumps({"data_release": release}))
+            target = intake / "benchmark-specs" / "hiliftaeroml"
+            target.mkdir(parents=True)
+            spec = self.official()
+            spec["splits"] = [{"id": "full", "label": "Full"}]
+            spec["scoring_support"]["release_id"] = "hiliftaeroml-native-all-splits-support-v1"
+            (target / "submission-spec.json").write_text(json.dumps(spec))
+            with patch.object(prepare_submission_status, "revision", side_effect=lambda p: ("a" if p == intake else "b") * 40):
+                status = prepare_submission_status.snapshot(intake, {"hiliftaeroml": {}}, {}, published)
+            self.assertEqual(status["source_commit"], "a" * 40)
+            self.assertEqual(status["release_commit"], "b" * 40)
+            self.assertEqual(status["release"]["id"], "dec-v2")
+            row = status["datasets"]["hiliftaeroml"]
+            self.assertTrue(row["open"])
+            self.assertFalse(row["dev_candidate"])
+            self.assertEqual(row["open_splits"], spec["splits"])
+            self.assertEqual(row["guide"], "benchmark-specs/hiliftaeroml/QUICKSTART.md")
+
     def test_snapshot_records_exact_source_and_contract_without_scores(self):
         result = self.result(self.official())
         self.assertEqual(result["source_commit"], "a" * 40)

@@ -20,15 +20,18 @@
         <article class="organizer-card">
           <div class="organizer-card__portrait">
             {% if person.image %}
-              <img
-                class="organizer-card__photo{% if person.crop %} organizer-card__photo--{{ person.crop }}{% endif %}"
-                src="{{ person.image | relative_url }}"
-                alt="{{ person.name }}"
-                width="224"
-                height="224"
-                loading="lazy"
-                decoding="async"
-              >
+              <picture>
+                {% include webp_source.liquid path=person.image sizes="62px" %}
+                <img
+                  class="organizer-card__photo{% if person.crop %} organizer-card__photo--{{ person.crop }}{% endif %}"
+                  src="{{ person.image | relative_url }}"
+                  alt="{{ person.name }}"
+                  width="224"
+                  height="224"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
             {% else %}
               <span class="organizer-card__initials" aria-hidden="true">{{ person.initials }}</span>
             {% endif %}

@@ -8,14 +8,18 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: profile-contract-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  validate:
+  published-contract:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           path: fluidsbench
-      - name: Read the website's pinned submission commit
+      - name: Read the pinned submission and leaderboard commits
         id: submission
         run: |
           SOURCE_REF=$(ruby -ryaml -e 'puts YAML.load_file("fluidsbench/_config.yml").fetch("submission_source_ref")')
@@ -23,27 +27,67 @@ jobs:
             echo "submission_source_ref must be a full Git commit SHA" >&2
             exit 1
           fi
+          RELEASE_REF=$(ruby -ryaml -e 'puts YAML.load_file("fluidsbench/_config.yml").fetch("leaderboard_source_ref")')
+          [[ "$RELEASE_REF" =~ ^[0-9a-f]{40}$ ]] || exit 1
           echo "ref=$SOURCE_REF" >> "$GITHUB_OUTPUT"
+          echo "release=$RELEASE_REF" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: FluidsBench/fluidsbench-submission
           ref: ${{ steps.submission.outputs.ref }}
+          path: intake
+          sparse-checkout: |
+            benchmark-specs
+            docs
+            leaderboard
+            schemas
+            scripts
+      - uses: actions/checkout@v4
+        with:
+          repository: FluidsBench/fluidsbench-submission
+          ref: ${{ steps.submission.outputs.release }}
           path: fluidsbench-submission
+          # Keep source submissions, evidence and index files for the claim UI.
+          # Exclude only the published bulk chunks. Current packages are checked in full.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/submissions/*/*/profiles/chunk-*.json
+            /submissions/drivaernetplusplus/*/profiles/chunk-*.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python fluidsbench/bin/check_dataset_pages.py --submission-root fluidsbench-submission
-      - run: python fluidsbench/bin/check_pressure_references.py
-      - run: python fluidsbench/bin/export_profile_locations.py --submission-root fluidsbench-submission --check
-      - run: python fluidsbench/bin/check_profile_contract.py --submission-root fluidsbench-submission --schema-root fluidsbench-submission
-      - run: python fluidsbench/bin/prepare_submission_status.py --submission-root fluidsbench-submission --check
+      - run: python fluidsbench/bin/check_dataset_pages.py --submission-root intake
+      - run: python fluidsbench/bin/check_pressure_references.py --submission-root intake
+      - run: python fluidsbench/bin/export_profile_locations.py --submission-root fluidsbench-submission --intake-root intake --check
+      - run: python fluidsbench/bin/check_profile_contract.py --submission-root fluidsbench-submission --schema-root intake
+      - run: python fluidsbench/bin/prepare_submission_status.py --submission-root intake --release-root fluidsbench-submission --check
+      - run: python fluidsbench/bin/prepare_rankings.py --release-root fluidsbench-submission --check
+      - name: Verify the current scoring and browser profile references
+        run: |
+          python fluidsbench/bin/check_release_snapshot.py check-profile-truth \
+            --manifest intake/leaderboard/manifest.json \
+            --ground-truth fluidsbench/assets/data/profile-ground-truth/manifest-v2.json \
+            --publication fluidsbench/assets/data/profile-ground-truth/profile-truth-publication-v5/manifest.json
       - run: ruby fluidsbench/bin/check_launch_contract.rb
-      - run: node --test fluidsbench/tests/test_display_replacements.js fluidsbench/tests/test_launch.js fluidsbench/tests/test_open_session.js fluidsbench/tests/test_session_recording.js fluidsbench/tests/test_leaderboard_compute.js fluidsbench/tests/test_compute_chart.js fluidsbench/tests/test_leaderboard_scores.js fluidsbench/tests/test_leaderboard_verification.js fluidsbench/tests/test_profile_locations.js fluidsbench/tests/test_drivaernetplusplus_profiles.js fluidsbench/tests/test_ground_wing_profiles.js
+      - run: node --test fluidsbench/tests/test_display_replacements.js fluidsbench/tests/test_launch.js fluidsbench/tests/test_open_session.js fluidsbench/tests/test_session_recording.js fluidsbench/tests/test_leaderboard_compute.js fluidsbench/tests/test_compute_chart.js fluidsbench/tests/test_leaderboard_scores.js fluidsbench/tests/test_leaderboard_verification.js fluidsbench/tests/test_profile_locations.js fluidsbench/tests/test_ground_wing_profiles.js fluidsbench/tests/test_drivaernetplusplus_profiles.js
+      - run: node --test fluidsbench/tests/test_leaderboard_bundle.js
       - run: node fluidsbench/bin/check_leaderboard_claim_ui.js
       - run: node --test fluidsbench/tests/test_official_profile_publication.js
+      - run: FLUIDSBENCH_SUBMISSION_ROOT="$GITHUB_WORKSPACE/intake" node --test fluidsbench/tests/test_official_profile_publication.js
       - run: python -m unittest discover -s fluidsbench/tests -p "test_*.py"
+
+  current-submissions:
+    if: github.base_ref == 'main' || github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: fluidsbench
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Checkout current main leaderboard data
-        if: github.base_ref == 'main' || github.ref_name == 'main'
         uses: actions/checkout@v4
         with:
           repository: FluidsBench/fluidsbench-submission
@@ -52,13 +96,10 @@ jobs:
           fetch-depth: 0
           path: fluidsbench-submission-current
       - name: Install feed validation dependencies
-        if: github.base_ref == 'main' || github.ref_name == 'main'
         run: python -m pip install -r fluidsbench-submission-current/requirements.txt
       - name: Validate current main submissions and generated feeds
-        if: github.base_ref == 'main' || github.ref_name == 'main'
-        run: python fluidsbench-submission-current/scripts/manage_leaderboard.py check
+        run: python fluidsbench-submission-current/scripts/manage_leaderboard.py check --workers 4
       - name: Check website scores against current main results
-        if: github.base_ref == 'main' || github.ref_name == 'main'
         env:
           FLUIDSBENCH_SUBMISSION_ROOT: ${{ github.workspace }}/fluidsbench-submission-current
         run: |
@@ -67,3 +108,22 @@ jobs:
           # The pressure snapshot follows the current submission source.
           python fluidsbench/bin/check_pressure_references.py --submission-root fluidsbench-submission-current
           python fluidsbench/bin/prepare_submission_status.py --submission-root fluidsbench-submission-current --check-contracts
+
+  # Keep the required check name and reject skipped dependencies on main.
+  validate:
+    needs: [published-contract, current-submissions]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require both contracts on main
+        env:
+          PUBLISHED: ${{ needs.published-contract.result }}
+          CURRENT: ${{ needs.current-submissions.result }}
+          REQUIRE_CURRENT: ${{ github.base_ref == 'main' || github.ref_name == 'main' }}
+        run: |
+          test "$PUBLISHED" = success
+          if [[ "$REQUIRE_CURRENT" == true ]]; then
+            test "$CURRENT" = success
+          else
+            test "$CURRENT" = skipped
+          fi

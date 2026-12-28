@@ -12,7 +12,7 @@ GROUND_WING_SOURCE_REF = "cfb7f4e294bbaef030620fe4763786e1326c77bd"
 GROUND_WING_TRUTH = ROOT / "assets/data/profile-ground-truth/datasets/ground-wing/native-v1/cases"
 
 
-def build(source):
+def build(source, intake=None):
     def read(relative):
         raw = (source / relative).read_bytes()
         return json.loads(raw), {"file": relative, "sha256": hashlib.sha256(raw).hexdigest()}
@@ -52,10 +52,14 @@ def build(source):
     manifest, hilift["source"] = read("leaderboard/manifest.json")
     hilift["panels"] = next(d["diagnostic_panels"] for d in manifest["datasets"] if d["slug"] == "hiliftaeroml")
     return {"ahmedml-v1.json": ahmed, "windsorml-v2.json": windsor, "hiliftaeroml-v1.json": hilift,
-            "ground-wing-v1.json": ground_wing(source, read, envelope)}
+            "ground-wing-v1.json": ground_wing(intake or source, envelope)}
 
 
-def ground_wing(source, read, envelope):
+def ground_wing(source, envelope):
+    def read(relative):
+        raw = (source / relative).read_bytes()
+        return json.loads(raw), {"file": relative, "sha256": hashlib.sha256(raw).hexdigest()}
+
     """Per-case landmarks, taken from the plotted native truth so that both always agree."""
     guide = envelope("ground-wing", GROUND_WING_SOURCE_REF)
     guide["definition"], guide["source"] = read("benchmark-specs/ground-wing/profile-definition-v1.json")
@@ -97,9 +101,10 @@ def encode(name, document):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--submission-root", type=Path, required=True)
+    parser.add_argument("--intake-root", type=Path, help="Ground-Wing spec when the result release predates activation")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    for name, document in build(args.submission_root).items():
+    for name, document in build(args.submission_root, args.intake_root).items():
         path = ROOT / "assets/data/profile-locations" / name
         content = encode(name, document)
         if args.check:

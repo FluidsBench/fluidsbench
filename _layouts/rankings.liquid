@@ -1,0 +1,56 @@
+---
+layout: support
+---
+{% assign api = site.data.public_rankings %}
+{% assign split = page.split %}
+<section class="ux-data-release" aria-label="Ranking downloads">
+  <div>
+    <p class="ux-page-eyebrow">Official release</p>
+    <code>{{ api.release_id | escape }}</code>
+  </div>
+  <div class="ux-data-release-links">
+    <a href="{{ split.json_url | remove_first: site.url | escape }}">Rankings JSON</a>
+    <a href="{{ split.csv_url | remove_first: site.url | escape }}">Download CSV</a>
+    <a href="{{ '/' | relative_url }}?dataset={{ split.dataset_id }}&amp;split={{ split.split_id }}">Interactive leaderboard →</a>
+  </div>
+</section>
+
+<table class="ux-ranking-table">
+  <caption>
+    {{ split.result_count }}
+    published
+    {% if split.result_count == 1 %}result{% else %}results{% endif -%}
+    . Ranks apply to this split and release. Equal displayed scores share a rank.
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">Rank</th>
+      <th scope="col">Model</th>
+      <th scope="col">Overall score</th>
+      <th scope="col">Record</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in page.rows %}
+      <tr data-submission-id="{{ row.submission_id | escape }}">
+        <td>{{ row.rank }}</td>
+        <th scope="row">
+          <a href="{{ row.result_url | escape }}">{{ row.model | escape }}</a>
+          {% if row.institution -%}
+            <span>{{ row.institution | escape }}</span>
+          {%- endif %}
+        </th>
+        <td>{{ row.display_value | escape }}</td>
+        <td><a href="{{ row.claim_record_url | escape }}" aria-label="Result record for {{ row.model | escape }}">JSON</a></td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<section class="ux-support-section" aria-label="Result sources">
+  <p class="ux-small-note">
+    Scores combine the published metrics. Open a model for its release permalink or its JSON record to check citation eligibility and evidence.
+    <a href="{{ api.source_manifest_url | escape }}">Metric definitions and ranking rules ↗</a>
+  </p>
+  <a href="{{ '/data/' | relative_url }}#{{ split.dataset_id }}">← All datasets and splits</a>
+</section>

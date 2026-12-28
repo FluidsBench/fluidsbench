@@ -31,8 +31,7 @@
   --global-danger-block-title: #c00;
 
   #light-toggle-system {
-    padding-left: 10px;
-    padding-top: 12px;
+    margin: auto;
     display: block;
   }
 
@@ -103,8 +102,7 @@ html[data-theme-setting="dark"] {
   }
 
   #light-toggle-dark {
-    padding-left: 10px;
-    padding-top: 12px;
+    margin: auto;
     display: block;
   }
 
@@ -123,8 +121,7 @@ html[data-theme-setting="light"] {
   }
 
   #light-toggle-light {
-    padding-left: 10px;
-    padding-top: 12px;
+    margin: auto;
     display: block;
   }
 }

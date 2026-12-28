@@ -1,0 +1,77 @@
+name: Prepare submission guidance update
+
+on:
+  schedule:
+    - cron: "23,53 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: submission-guidance-draft
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'FluidsBench/fluidsbench' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      REPOSITORY: FluidsBench/fluidsbench-submission
+      BRANCH: automation/submission-guidance
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            _data
+            bin
+      - name: Compare submission sources and respect drafts under review
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh pr list --base main --head "$BRANCH" --json number --jq length)
+          if [[ "$open" != 0 ]]; then
+            echo "An update is already under review. Leave it untouched."
+            exit 0
+          fi
+          old=$(ruby -ryaml -e 'puts YAML.load_file("_config.yml").fetch("submission_source_ref")')
+          release=$(ruby -ryaml -e 'puts YAML.load_file("_config.yml").fetch("leaderboard_source_ref")')
+          tip=$(gh api "repos/$REPOSITORY/commits/main" --jq .sha)
+          for ref in "$old" "$release" "$tip"; do [[ "$ref" =~ ^[a-f0-9]{40}$ ]] || exit 1; done
+          if [[ "$old" == "$tip" ]]; then exit 0; fi
+          # Compare the two complete trees, even for large changes. Only fetch blobs for intake materials.
+          git init -q "$RUNNER_TEMP/intake"
+          git -C "$RUNNER_TEMP/intake" remote add origin "https://github.com/$REPOSITORY.git"
+          git -C "$RUNNER_TEMP/intake" fetch --quiet --filter=blob:none --depth=1 --no-tags origin "$old" "$tip"
+          if git -C "$RUNNER_TEMP/intake" diff --quiet --no-renames "$old" "$tip" -- benchmark-specs schemas SUBMITTING.md docs; then exit 0; fi
+          git -C "$RUNNER_TEMP/intake" sparse-checkout set --cone benchmark-specs docs schemas scripts leaderboard
+          git -C "$RUNNER_TEMP/intake" checkout -q --detach "$tip"
+          git init -q "$RUNNER_TEMP/release"
+          git -C "$RUNNER_TEMP/release" remote add origin "https://github.com/$REPOSITORY.git"
+          git -C "$RUNNER_TEMP/release" fetch --quiet --filter=blob:none --depth=1 --no-tags origin "$release"
+          git -C "$RUNNER_TEMP/release" sparse-checkout set --cone leaderboard
+          git -C "$RUNNER_TEMP/release" checkout -q --detach "$release"
+          echo "tip=$tip" >> "$GITHUB_OUTPUT"
+      - name: Verify metadata and open one draft
+        if: steps.source.outputs.tip != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TIP: ${{ steps.source.outputs.tip }}
+        run: |
+          python3 bin/sync_submission_metadata.py "$RUNNER_TEMP/intake" "$RUNNER_TEMP/release"
+          git diff --quiet && exit 0
+          python3 bin/prepare_submission_status.py --submission-root "$RUNNER_TEMP/intake" --release-root "$RUNNER_TEMP/release" --check
+          python3 bin/check_pressure_references.py --submission-root "$RUNNER_TEMP/intake"
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- _config.yml _data/submission_status.json _data/pressure_references.json
+          git commit -m "Refresh submission guidance from $TIP"
+          # Never overwrite a maintainer's branch.
+          git push --force-with-lease="refs/heads/$BRANCH:" origin "HEAD:refs/heads/$BRANCH"
+          gh pr create --draft --base main --head "$BRANCH" --title "Refresh submission guidance and availability" \
+            --body "Review the submission source at https://github.com/$REPOSITORY/commit/$TIP and the availability and pressure evidence. The public results stay pinned. Select **Approve workflows to run** if prompted. Require the website checks and a code owner before merging."

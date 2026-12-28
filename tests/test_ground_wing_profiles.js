@@ -8,7 +8,7 @@ const groundWing = require("../assets/js/ground-wing-profiles.js");
 const truthRoot = path.join(__dirname, "../assets/data/profile-ground-truth");
 const readBytes = (relative) => fs.readFileSync(path.join(truthRoot, relative));
 const read = (relative) => JSON.parse(readBytes(relative));
-const manifest = read("manifest.json");
+const manifest = read("manifest-v2.json");
 const dataset = manifest.datasets.find(({ id }) => id === "ground-wing");
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const context = (splitId) => {
@@ -92,5 +92,37 @@ test("the browser binding equals the website exporter binding", () => {
     ["RELEASE", "release_id"],
   ]) {
     assert.ok(source.includes(`${name} = "${groundWing.binding[key]}"`), name);
+  }
+});
+
+test("the open intake exposes exactly the published Ground-Wing cases and station IDs", () => {
+  const entry = require("../_data/submission_status.json").datasets["ground-wing"];
+  assert.equal(entry.open, true);
+  assert.deepEqual(entry.reference.truth, dataset);
+  assert.deepEqual(
+    entry.open_splits.map((s) => s.id),
+    Object.keys(groundWing.caseSets)
+  );
+  const panels = entry.reference.display.diagnostic_panels;
+  const example = read(caseFile(firstCaseId)).cases[0];
+  for (const panel of panels) {
+    const series = example.series.filter((s) => s.panel_id === panel.id);
+    assert.deepEqual(
+      panel.stations.map((s) => s.id),
+      series.map((s) => s.station_id)
+    );
+    assert.deepEqual(
+      panel.quantities.map((q) => q.id),
+      [...new Set(series.map((s) => s.quantity_id))]
+    );
+  }
+  assert.equal(panels.flatMap((p) => p.stations).length, 158);
+});
+
+test("published curves must cover all samples without bridging gaps", () => {
+  for (const change of [(s) => (s.segments.length = 0), (s) => s.segments[0].emitted_index_start++, (s) => s.segments.at(-1).emitted_index_stop--]) {
+    const doc = read(caseFile(firstCaseId));
+    change(doc.cases[0].series[0]);
+    assert.throws(() => groundWing.validateCase(doc, firstCaseId), /complete, finite native series/);
   }
 });

@@ -109,6 +109,14 @@
       series[rule.ids].some((id) => !Number.isSafeInteger(id) || id < 0) ||
       !sha(series.support_identity_sha256) ||
       !Array.isArray(series.segments) ||
+      !series.segments.length ||
+      series.segments.some(
+        (segment, i, segments) =>
+          !Number.isSafeInteger(segment?.emitted_index_stop) ||
+          segment.emitted_index_start !== (i ? segments[i - 1].emitted_index_stop : 0) ||
+          segment.emitted_index_stop <= segment.emitted_index_start
+      ) ||
+      series.segments.at(-1).emitted_index_stop !== n ||
       !Array.isArray(series.unsupported_samples) ||
       (family === "cp_cut" && !finiteArray(series.display_x_over_c, n))
     ) {

@@ -39,7 +39,7 @@ def main():
             shutil.copy2(original, target)
         status_path = source / '_data/submission_status.json'
         status = json.loads(status_path.read_text())
-        status.update(source_commit=artifact_commit, manifest_sha256=manifest_sha, release=release)
+        status.update(source_commit=artifact_commit, release_commit=artifact_commit, manifest_sha256=manifest_sha, release=release)
         status_path.write_text(json.dumps(status))
         config_path = Path(temporary) / 'release.yml'
         config_path.write_text(json.dumps({**config, 'enable_google_analytics': False}))
@@ -53,6 +53,9 @@ def main():
             raise SystemExit(result.stdout[-6000:])
         errors = validate_build(destination, config, manifest, manifest_sha,
                                 release['id'], artifact_commit, website_commit)
+        for resource in ("llms.txt", "api/v1", "data"):
+            if (destination / resource).exists():
+                errors.append(f"release snapshot must omit current results at {resource}")
         if (destination / 'leaderboard-preview').exists():
             errors.append('release snapshot must not contain the empty prelaunch preview')
         if (destination / 'organisers').exists():

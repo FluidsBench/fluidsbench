@@ -1,11 +1,12 @@
 {
-  "source_commit": "27288b2ad4cf0c94fe46723bf0219ccf7ced65fa",
-  "manifest_sha256": "2a936ad1de182d54b7db97caf6916bbf8e494e28f7a9e4cc0bfda7da4d6b5c9a",
+  "source_commit": "152f2fb880fb3370abd63a9525446482bc7327da",
+  "release_commit": "f82962a3f9c8bd6c48256c23442dbcd1bfc864dc",
+  "manifest_sha256": "10e48091f84efbbeaf8cb82d02929423b21f0a2310f9bfd4de1ed4302bfb2708",
   "release": {
-    "id": "fluidsbench-2026-unreleased",
-    "status": "unreleased",
-    "asset_base_url": "https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/main/",
-    "archive_url": null
+    "id": "fluidsbench-dec2026-v2",
+    "status": "official",
+    "asset_base_url": "https://raw.githubusercontent.com/FluidsBench/fluidsbench-submission/refs/tags/fluidsbench-dec2026-v2/",
+    "archive_url": "https://github.com/FluidsBench/fluidsbench-submission/releases/tag/fluidsbench-dec2026-v2"
   },
   "datasets": {
     "ahmedml": {
@@ -145,12 +146,69 @@
       ]
     },
     "hiliftaeroml": {
-      "open": false,
+      "open": true,
       "dev_candidate": false,
-      "guide": null,
-      "specification_sha256": "3888688f801c8b30bcc388d84f739aa5be6a2287b8e5a365aa892f3f51e61736",
-      "scoring_release_id": null,
-      "open_splits": []
+      "guide": "benchmark-specs/hiliftaeroml/QUICKSTART.md",
+      "specification_sha256": "60e2e16ecfd565441274aaa21a3611033d2e82b2a8a95af9558c0302bfe5d283",
+      "scoring_release_id": "hiliftaeroml-native-all-splits-support-v1",
+      "open_splits": [
+        {
+          "id": "full",
+          "label": "Full"
+        },
+        {
+          "id": "medium",
+          "label": "Medium"
+        },
+        {
+          "id": "scarce",
+          "label": "Scarce"
+        },
+        {
+          "id": "super_scarce",
+          "label": "Super scarce"
+        },
+        {
+          "id": "geometry",
+          "label": "Geometry"
+        },
+        {
+          "id": "geometry_medium",
+          "label": "Geometry medium"
+        },
+        {
+          "id": "geometry_scarce",
+          "label": "Geometry scarce"
+        },
+        {
+          "id": "geometry_super_scarce",
+          "label": "Geometry super scarce"
+        },
+        {
+          "id": "single_aoa_4",
+          "label": "AoA 4"
+        },
+        {
+          "id": "single_aoa_12",
+          "label": "AoA 12"
+        },
+        {
+          "id": "single_aoa_22",
+          "label": "AoA 22"
+        },
+        {
+          "id": "aoa",
+          "label": "AoA extrapolation"
+        },
+        {
+          "id": "deflection",
+          "label": "Deflection"
+        },
+        {
+          "id": "stall",
+          "label": "Stall"
+        }
+      ]
     },
     "airfrans": {
       "open": true,
@@ -198,12 +256,1134 @@
       "open_splits": []
     },
     "ground-wing": {
-      "open": false,
+      "open": true,
       "dev_candidate": false,
       "guide": "benchmark-specs/ground-wing/QUICKSTART.md",
-      "specification_sha256": "ebfe714906d33e1e10d4bec0d7fdad9128cc03c0bf273d07ee957b47e92b1b97",
-      "scoring_release_id": null,
-      "open_splits": []
+      "specification_sha256": "fb0f033c8358469c574b324dc58b9a33bfd04a52676d6b699d1696fad6d7c340",
+      "scoring_release_id": "ground-wing-native-support-v1",
+      "open_splits": [
+        {
+          "id": "stratified",
+          "label": "Stratified"
+        },
+        {
+          "id": "drag_outlier",
+          "label": "Drag outlier"
+        },
+        {
+          "id": "interpolated",
+          "label": "Interpolated"
+        }
+      ],
+      "reference": {
+        "display": {
+          "description": "Steady RANS aerodynamics of parametrized single-element motorsport front wings with endplates running in ground effect over a moving belt.",
+          "splits": [
+            {
+              "id": "stratified",
+              "name": "Stratified",
+              "train_count": 547,
+              "test_count": 71,
+              "description": "Primary benchmark: iterative stratification over the 174 base-profile geometries (80/10/10 by geometry); every ride height of a geometry stays in the same subset."
+            },
+            {
+              "id": "drag_outlier",
+              "name": "Drag outlier",
+              "train_count": 558,
+              "test_count": 64,
+              "description": "Drag-outlier probe: half of the validation and test geometries are the highest- and lowest-drag designs; models are retrained on this split's own training set."
+            },
+            {
+              "id": "interpolated",
+              "name": "Interpolated",
+              "train_count": 547,
+              "test_count": 80,
+              "description": "Unseen-profile probe: the stratified training set with a test set of the 20 geometries built from the 15 interpolated airfoil profiles."
+            }
+          ],
+          "metric_ids": [
+            "overall_score",
+            "field_score",
+            "force_score",
+            "diagnostic_score",
+            "surface_pressure_rel_l2",
+            "surface_pressure_equal_entity_rel_l2",
+            "surface_wall_shear_rel_l2",
+            "surface_wall_shear_equal_entity_rel_l2",
+            "volume_velocity_rel_l2",
+            "volume_pressure_rel_l2",
+            "cl_r2",
+            "cd_r2",
+            "c_pitch_r2",
+            "velocity_profile_r2",
+            "cp_cut_r2",
+            "c_drag_mae",
+            "c_lift_mae"
+          ],
+          "metric_contracts": {
+            "overall_score": {
+              "equation": "\\sum_k \\alpha_k S_k,\\quad \\sum_k \\alpha_k=1",
+              "aggregation": "derived_score_equation",
+              "weighting": "dataset_declared_component_weights"
+            },
+            "field_score": {
+              "equation": "\\frac{\\sum_{j\\in F}\\alpha_j S_j}{\\sum_{j\\in F}\\alpha_j}",
+              "aggregation": "derived_score_equation",
+              "weighting": "dataset_declared_component_weights"
+            },
+            "force_score": {
+              "equation": "\\frac{\\sum_{j\\in C}\\alpha_j S_j}{\\sum_{j\\in C}\\alpha_j}",
+              "aggregation": "derived_score_equation",
+              "weighting": "dataset_declared_component_weights"
+            },
+            "diagnostic_score": {
+              "equation": "\\frac{\\sum_{j\\in D}\\alpha_j S_j}{\\sum_{j\\in D}\\alpha_j}",
+              "aggregation": "derived_score_equation",
+              "weighting": "dataset_declared_component_weights"
+            },
+            "surface_pressure_rel_l2": {
+              "equation": "100\\,\\frac{\\sqrt{\\sum_i w_i(\\hat{y}_i-y_i)^2}}{\\sqrt{\\sum_i w_i y_i^2}}",
+              "aggregation": "per_geometry_then_macro_average",
+              "weighting": "surface_face_area"
+            },
+            "surface_pressure_equal_entity_rel_l2": {
+              "equation": "100\\sqrt{\\frac{\\sum_i\\lVert\\hat{y}_i-y_i\\rVert_2^2}{\\sum_i\\lVert y_i\\rVert_2^2}}",
+              "aggregation": "per_geometry_then_macro_average",
+              "weighting": "surface_entities_equal"
+            },
+            "surface_wall_shear_rel_l2": {
+              "equation": "100\\,\\frac{\\sqrt{\\sum_i w_i(\\hat{y}_i-y_i)^2}}{\\sqrt{\\sum_i w_i y_i^2}}",
+              "aggregation": "per_geometry_then_macro_average",
+              "weighting": "surface_face_area"
+            },
+            "surface_wall_shear_equal_entity_rel_l2": {
+              "equation": "100\\sqrt{\\frac{\\sum_i\\lVert\\hat{y}_i-y_i\\rVert_2^2}{\\sum_i\\lVert y_i\\rVert_2^2}}",
+              "aggregation": "per_geometry_then_macro_average",
+              "weighting": "surface_entities_equal"
+            },
+            "volume_velocity_rel_l2": {
+              "equation": "100\\sqrt{\\frac{\\sum_i\\lVert\\hat{y}_i-y_i\\rVert_2^2}{\\sum_i\\lVert y_i\\rVert_2^2}}",
+              "aggregation": "per_geometry_then_macro_average",
+              "weighting": "volume_points_equal"
+            },
+            "volume_pressure_rel_l2": {
+              "equation": "100\\sqrt{\\frac{\\sum_i\\lVert\\hat{y}_i-y_i\\rVert_2^2}{\\sum_i\\lVert y_i\\rVert_2^2}}",
+              "aggregation": "per_geometry_then_macro_average",
+              "weighting": "volume_points_equal"
+            },
+            "cl_r2": {
+              "equation": "1-\\frac{\\sum_i(y_i-\\hat{y}_i)^2}{\\sum_i(y_i-\\bar{y})^2}",
+              "aggregation": "all_test_cases",
+              "weighting": "cases_equal"
+            },
+            "cd_r2": {
+              "equation": "1-\\frac{\\sum_i(y_i-\\hat{y}_i)^2}{\\sum_i(y_i-\\bar{y})^2}",
+              "aggregation": "all_test_cases",
+              "weighting": "cases_equal"
+            },
+            "c_pitch_r2": {
+              "equation": "1-\\frac{\\sum_i(y_i-\\hat{y}_i)^2}{\\sum_i(y_i-\\bar{y})^2}",
+              "aggregation": "all_test_cases",
+              "weighting": "cases_equal"
+            },
+            "velocity_profile_r2": {
+              "equation": "1-\\frac{\\sum_i(y_i-\\hat{y}_i)^2}{\\sum_i(y_i-\\bar{y})^2}",
+              "aggregation": "flatten_all_required_profile_samples",
+              "weighting": "segment_trapezoid_weights_normalised_per_series"
+            },
+            "cp_cut_r2": {
+              "equation": "1-\\frac{\\sum_i(y_i-\\hat{y}_i)^2}{\\sum_i(y_i-\\bar{y})^2}",
+              "aggregation": "flatten_all_required_profile_samples",
+              "weighting": "segment_trapezoid_weights_normalised_per_series"
+            },
+            "c_drag_mae": {
+              "equation": "\\frac{1}{N}\\sum_i\\lvert\\hat{y}_i-y_i\\rvert",
+              "aggregation": "all_test_cases",
+              "weighting": "cases_equal"
+            },
+            "c_lift_mae": {
+              "equation": "\\frac{1}{N}\\sum_i\\lvert\\hat{y}_i-y_i\\rvert",
+              "aggregation": "all_test_cases",
+              "weighting": "cases_equal"
+            }
+          },
+          "ranking": {
+            "metric_id": "overall_score",
+            "direction": "higher",
+            "decimal_places": 1,
+            "rounding": "decimal_half_up",
+            "method": "competition"
+          },
+          "overall_score_composite": {
+            "metric_id": "overall_score",
+            "operation": "weighted_component_scores",
+            "surface_only_policy": {
+              "unavailable_component_metric_ids": ["volume_velocity_rel_l2", "volume_pressure_rel_l2", "velocity_profile_r2"],
+              "unavailable_component_score": 0.0,
+              "component_weight_renormalization": false,
+              "maximum_overall_score": 60.0
+            },
+            "score_range": [0.0, 100.0],
+            "components": [
+              {
+                "metric_id": "surface_pressure_rel_l2",
+                "weight": 0.15,
+                "transform": "bounded_error",
+                "cap": 15.0
+              },
+              {
+                "metric_id": "surface_wall_shear_rel_l2",
+                "weight": 0.1,
+                "transform": "bounded_error",
+                "cap": 20.0
+              },
+              {
+                "metric_id": "volume_velocity_rel_l2",
+                "weight": 0.15,
+                "transform": "bounded_error",
+                "cap": 12.0
+              },
+              {
+                "metric_id": "volume_pressure_rel_l2",
+                "weight": 0.1,
+                "transform": "bounded_error",
+                "cap": 15.0
+              },
+              {
+                "metric_id": "cl_r2",
+                "weight": 0.15,
+                "transform": "bounded_quality"
+              },
+              {
+                "metric_id": "cd_r2",
+                "weight": 0.05,
+                "transform": "bounded_quality"
+              },
+              {
+                "metric_id": "c_pitch_r2",
+                "weight": 0.05,
+                "transform": "bounded_quality"
+              },
+              {
+                "metric_id": "velocity_profile_r2",
+                "weight": 0.15,
+                "transform": "bounded_quality"
+              },
+              {
+                "metric_id": "cp_cut_r2",
+                "weight": 0.1,
+                "transform": "bounded_quality"
+              }
+            ],
+            "tolerance": 1e-6
+          },
+          "component_score_groups": {
+            "operation": "normalized_weighted_component_scores",
+            "groups": [
+              {
+                "metric_id": "field_score",
+                "component_metric_ids": ["surface_pressure_rel_l2", "surface_wall_shear_rel_l2", "volume_velocity_rel_l2", "volume_pressure_rel_l2"]
+              },
+              {
+                "metric_id": "force_score",
+                "component_metric_ids": ["cl_r2", "cd_r2", "c_pitch_r2"]
+              },
+              {
+                "metric_id": "diagnostic_score",
+                "component_metric_ids": ["velocity_profile_r2", "cp_cut_r2"]
+              }
+            ],
+            "tolerance": 1e-6
+          },
+          "diagnostic_panels": [
+            {
+              "id": "pressure_profiles",
+              "title": "Surface pressure coefficient",
+              "description": "39 spanwise sections. Arc length starts at the trailing edge and follows the upper side first.",
+              "quantities": [
+                {
+                  "id": "pressure_coefficient",
+                  "label": "Pressure coefficient",
+                  "y_label": "Pressure coefficient, Cp",
+                  "unit": ""
+                }
+              ],
+              "stations": [
+                {
+                  "id": "ym0950",
+                  "label": "y = -0.95 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0900",
+                  "label": "y = -0.90 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0850",
+                  "label": "y = -0.85 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0800",
+                  "label": "y = -0.80 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0750",
+                  "label": "y = -0.75 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0700",
+                  "label": "y = -0.70 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0650",
+                  "label": "y = -0.65 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0600",
+                  "label": "y = -0.60 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0550",
+                  "label": "y = -0.55 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0500",
+                  "label": "y = -0.50 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0450",
+                  "label": "y = -0.45 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0400",
+                  "label": "y = -0.40 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0350",
+                  "label": "y = -0.35 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0300",
+                  "label": "y = -0.30 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0250",
+                  "label": "y = -0.25 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0200",
+                  "label": "y = -0.20 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0150",
+                  "label": "y = -0.15 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0100",
+                  "label": "y = -0.10 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "ym0050",
+                  "label": "y = -0.05 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0000",
+                  "label": "y = 0.00 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0050",
+                  "label": "y = 0.05 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0100",
+                  "label": "y = 0.10 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0150",
+                  "label": "y = 0.15 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0200",
+                  "label": "y = 0.20 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0250",
+                  "label": "y = 0.25 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0300",
+                  "label": "y = 0.30 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0350",
+                  "label": "y = 0.35 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0400",
+                  "label": "y = 0.40 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0450",
+                  "label": "y = 0.45 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0500",
+                  "label": "y = 0.50 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0550",
+                  "label": "y = 0.55 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0600",
+                  "label": "y = 0.60 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0650",
+                  "label": "y = 0.65 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0700",
+                  "label": "y = 0.70 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0750",
+                  "label": "y = 0.75 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0800",
+                  "label": "y = 0.80 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0850",
+                  "label": "y = 0.85 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0900",
+                  "label": "y = 0.90 m",
+                  "x_label": "Surface arc length, m"
+                },
+                {
+                  "id": "yp0950",
+                  "label": "y = 0.95 m",
+                  "x_label": "Surface arc length, m"
+                }
+              ]
+            },
+            {
+              "id": "velocity_profiles",
+              "title": "Velocity in the ground gap and endplate wake",
+              "description": "117 vertical profiles through the ground gap and two downstream profiles behind the endplates.",
+              "quantities": [
+                {
+                  "id": "velocity_magnitude_ratio",
+                  "label": "Velocity magnitude ratio",
+                  "y_label": "Speed / freestream speed",
+                  "unit": ""
+                }
+              ],
+              "stations": [
+                {
+                  "id": "ym0950_le",
+                  "label": "y = -0.95 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0950_sp",
+                  "label": "y = -0.95 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0950_te",
+                  "label": "y = -0.95 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0900_le",
+                  "label": "y = -0.90 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0900_sp",
+                  "label": "y = -0.90 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0900_te",
+                  "label": "y = -0.90 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0850_le",
+                  "label": "y = -0.85 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0850_sp",
+                  "label": "y = -0.85 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0850_te",
+                  "label": "y = -0.85 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0800_le",
+                  "label": "y = -0.80 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0800_sp",
+                  "label": "y = -0.80 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0800_te",
+                  "label": "y = -0.80 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0750_le",
+                  "label": "y = -0.75 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0750_sp",
+                  "label": "y = -0.75 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0750_te",
+                  "label": "y = -0.75 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0700_le",
+                  "label": "y = -0.70 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0700_sp",
+                  "label": "y = -0.70 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0700_te",
+                  "label": "y = -0.70 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0650_le",
+                  "label": "y = -0.65 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0650_sp",
+                  "label": "y = -0.65 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0650_te",
+                  "label": "y = -0.65 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0600_le",
+                  "label": "y = -0.60 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0600_sp",
+                  "label": "y = -0.60 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0600_te",
+                  "label": "y = -0.60 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0550_le",
+                  "label": "y = -0.55 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0550_sp",
+                  "label": "y = -0.55 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0550_te",
+                  "label": "y = -0.55 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0500_le",
+                  "label": "y = -0.50 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0500_sp",
+                  "label": "y = -0.50 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0500_te",
+                  "label": "y = -0.50 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0450_le",
+                  "label": "y = -0.45 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0450_sp",
+                  "label": "y = -0.45 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0450_te",
+                  "label": "y = -0.45 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0400_le",
+                  "label": "y = -0.40 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0400_sp",
+                  "label": "y = -0.40 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0400_te",
+                  "label": "y = -0.40 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0350_le",
+                  "label": "y = -0.35 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0350_sp",
+                  "label": "y = -0.35 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0350_te",
+                  "label": "y = -0.35 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0300_le",
+                  "label": "y = -0.30 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0300_sp",
+                  "label": "y = -0.30 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0300_te",
+                  "label": "y = -0.30 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0250_le",
+                  "label": "y = -0.25 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0250_sp",
+                  "label": "y = -0.25 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0250_te",
+                  "label": "y = -0.25 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0200_le",
+                  "label": "y = -0.20 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0200_sp",
+                  "label": "y = -0.20 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0200_te",
+                  "label": "y = -0.20 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0150_le",
+                  "label": "y = -0.15 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0150_sp",
+                  "label": "y = -0.15 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0150_te",
+                  "label": "y = -0.15 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0100_le",
+                  "label": "y = -0.10 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0100_sp",
+                  "label": "y = -0.10 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0100_te",
+                  "label": "y = -0.10 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0050_le",
+                  "label": "y = -0.05 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0050_sp",
+                  "label": "y = -0.05 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "ym0050_te",
+                  "label": "y = -0.05 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0000_le",
+                  "label": "y = 0.00 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0000_sp",
+                  "label": "y = 0.00 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0000_te",
+                  "label": "y = 0.00 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0050_le",
+                  "label": "y = 0.05 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0050_sp",
+                  "label": "y = 0.05 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0050_te",
+                  "label": "y = 0.05 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0100_le",
+                  "label": "y = 0.10 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0100_sp",
+                  "label": "y = 0.10 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0100_te",
+                  "label": "y = 0.10 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0150_le",
+                  "label": "y = 0.15 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0150_sp",
+                  "label": "y = 0.15 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0150_te",
+                  "label": "y = 0.15 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0200_le",
+                  "label": "y = 0.20 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0200_sp",
+                  "label": "y = 0.20 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0200_te",
+                  "label": "y = 0.20 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0250_le",
+                  "label": "y = 0.25 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0250_sp",
+                  "label": "y = 0.25 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0250_te",
+                  "label": "y = 0.25 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0300_le",
+                  "label": "y = 0.30 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0300_sp",
+                  "label": "y = 0.30 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0300_te",
+                  "label": "y = 0.30 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0350_le",
+                  "label": "y = 0.35 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0350_sp",
+                  "label": "y = 0.35 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0350_te",
+                  "label": "y = 0.35 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0400_le",
+                  "label": "y = 0.40 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0400_sp",
+                  "label": "y = 0.40 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0400_te",
+                  "label": "y = 0.40 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0450_le",
+                  "label": "y = 0.45 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0450_sp",
+                  "label": "y = 0.45 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0450_te",
+                  "label": "y = 0.45 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0500_le",
+                  "label": "y = 0.50 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0500_sp",
+                  "label": "y = 0.50 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0500_te",
+                  "label": "y = 0.50 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0550_le",
+                  "label": "y = 0.55 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0550_sp",
+                  "label": "y = 0.55 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0550_te",
+                  "label": "y = 0.55 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0600_le",
+                  "label": "y = 0.60 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0600_sp",
+                  "label": "y = 0.60 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0600_te",
+                  "label": "y = 0.60 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0650_le",
+                  "label": "y = 0.65 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0650_sp",
+                  "label": "y = 0.65 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0650_te",
+                  "label": "y = 0.65 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0700_le",
+                  "label": "y = 0.70 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0700_sp",
+                  "label": "y = 0.70 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0700_te",
+                  "label": "y = 0.70 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0750_le",
+                  "label": "y = 0.75 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0750_sp",
+                  "label": "y = 0.75 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0750_te",
+                  "label": "y = 0.75 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0800_le",
+                  "label": "y = 0.80 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0800_sp",
+                  "label": "y = 0.80 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0800_te",
+                  "label": "y = 0.80 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0850_le",
+                  "label": "y = 0.85 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0850_sp",
+                  "label": "y = 0.85 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0850_te",
+                  "label": "y = 0.85 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0900_le",
+                  "label": "y = 0.90 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0900_sp",
+                  "label": "y = 0.90 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0900_te",
+                  "label": "y = 0.90 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0950_le",
+                  "label": "y = 0.95 m \u00b7 leading edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0950_sp",
+                  "label": "y = 0.95 m \u00b7 suction peak",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "yp0950_te",
+                  "label": "y = 0.95 m \u00b7 trailing edge",
+                  "x_label": "Height above ground, m"
+                },
+                {
+                  "id": "wake_m",
+                  "label": "Endplate wake at y = -1.0075 m",
+                  "x_label": "Distance behind endplate trailing edge, m"
+                },
+                {
+                  "id": "wake_p",
+                  "label": "Endplate wake at y = +1.0075 m",
+                  "x_label": "Distance behind endplate trailing edge, m"
+                }
+              ]
+            }
+          ]
+        },
+        "truth": {
+          "id": "ground-wing",
+          "name": "Ground-Wing",
+          "splits": [
+            {
+              "id": "stratified",
+              "label": "Stratified",
+              "case_set_id": "stratified",
+              "case_count": 71
+            },
+            {
+              "id": "drag_outlier",
+              "label": "Drag outlier",
+              "case_set_id": "drag_outlier",
+              "case_count": 64
+            },
+            {
+              "id": "interpolated",
+              "label": "Interpolated",
+              "case_set_id": "interpolated",
+              "case_count": 80
+            }
+          ],
+          "case_sets": [
+            {
+              "id": "stratified",
+              "index_file": "datasets/ground-wing/native-v1/splits/stratified.json",
+              "index_sha256": "12fb06e419a811b67773dee3274b86a9b0d5a2f2b716f8fb0861b9c367fd1547",
+              "case_count": 71,
+              "case_id_status": "official"
+            },
+            {
+              "id": "drag_outlier",
+              "index_file": "datasets/ground-wing/native-v1/splits/drag_outlier.json",
+              "index_sha256": "c7fdc54ce87ea4831af993f5507dfdd2be5b4dac7b2500bd4e767a55aec28ba7",
+              "case_count": 64,
+              "case_id_status": "official"
+            },
+            {
+              "id": "interpolated",
+              "index_file": "datasets/ground-wing/native-v1/splits/interpolated.json",
+              "index_sha256": "a37dda83b2da64ed7e5c78411fd1cf5f640e15dd361fabde1cb75dfa6d82b6ca",
+              "case_count": 80,
+              "case_id_status": "official"
+            }
+          ],
+          "native_profile_truth": {
+            "schema_version": "1.0",
+            "release_id": "ground-wing-native-profile-truth-v1",
+            "dataset_id": "ground-wing",
+            "dataset_revision": "f47db91ed778f223d2095ac262fb7b094d3441d4",
+            "case_support_index_sha256": "a70c1cc6fb75d6a6f99ccf342ae8c3e1945afe92692df5bca43a38817d73321d",
+            "native_source_pin_sha256": "9f37773a892b79276169e0b733cf9dd0c1fac0c62e968b40ee75b5bc0b0590a1",
+            "profile_definition_sha256": "b17ce50726c679f6f600b6f756fa760aa96291850f43e367e9bdcddc13403dcb",
+            "source_kind": "native_cfd",
+            "analytical_dummy": false,
+            "status": "candidate_owner_review_required",
+            "usage": "browser_visualization_only_not_metric_recomputation",
+            "series_per_case": 158,
+            "case_count": 211,
+            "case_set_count": 3,
+            "master_index_file": "datasets/ground-wing/native-v1/index.json",
+            "master_index_sha256": "3d97fce4d5a29f59337b5c8dbe5b22d8d6f6b071eecc2915a8376d3006bbb6f2"
+          }
+        }
+      }
     }
   }
 }

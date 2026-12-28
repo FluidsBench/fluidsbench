@@ -356,7 +356,7 @@ def main():
     parser.add_argument("--truth-root", type=Path, default=TRUTH_ROOT)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    manifest_path = args.truth_root / "manifest.json"
+    manifest_path = args.truth_root / "manifest-v2.json"
     manifest = json.loads(manifest_path.read_text())
     if args.check:
         dataset = next(d for d in manifest["datasets"] if d["id"] == DATASET_ID)
@@ -372,9 +372,9 @@ def main():
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(payload)
-        # Delete only Ground-Wing JSON files absent from the reproducible export.
-        for path in (args.truth_root / f"datasets/{DATASET_ID}").rglob("*.json"):
-            if root not in path.parents or str(path.relative_to(root)) not in files:
+        # Older catalog paths remain available to releases that pin them.
+        for path in root.rglob("*.json"):
+            if str(path.relative_to(root)) not in files:
                 path.unlink()
         manifest["datasets"] = [
             dataset if d["id"] == DATASET_ID else d for d in manifest["datasets"]

@@ -11,8 +11,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-production
-  cancel-in-progress: false
+  # PR builds never take the production deployment slot.
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.number) || 'pages-production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -25,7 +26,10 @@ jobs:
           bundler-cache: true
       - name: Build production website
         run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick
           pip3 install --upgrade jupyter
+          python3 bin/pack_leaderboard.py
           JEKYLL_ENV=production bundle exec jekyll build --lsi
       - name: Verify native scientific assets
         run: |
@@ -39,9 +43,13 @@ jobs:
           python3 bin/refresh_css_hashes.py _site --check
           LAUNCH_PHASE=$(ruby -ryaml -e 'puts YAML.load_file("_data/launch.yml")["phase"]')
           python3 bin/check_launch_build.py _site --phase "$LAUNCH_PHASE"
+          if [ "$LAUNCH_PHASE" = live ]; then
+            python3 bin/check_ranking_build.py _site
+          fi
       - name: Test the complete release snapshot build
         run: python3 bin/check_release_build.py
       - name: Preserve published immutable release snapshots
+        if: github.event_name != 'pull_request' && vars.PUBLISH_SITE == 'true'
         run: |
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
             git fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
@@ -50,6 +58,7 @@ jobs:
             fi
           fi
       - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && vars.PUBLISH_SITE == 'true'
         with:
           path: _site
 

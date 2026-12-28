@@ -308,6 +308,8 @@ jobs:
 
       - name: Install and build immutable snapshot
         run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick
           pip3 install --upgrade jupyter
           export JEKYLL_ENV=production
           bundle exec jekyll build --lsi --config _config.yml,_config_release.yml

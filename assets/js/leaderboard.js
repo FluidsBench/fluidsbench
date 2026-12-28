@@ -325,6 +325,8 @@
     loadedManifestSha256: null,
     manifestPinVerified: false,
     groundTruthManifest: null,
+    groundTruthManifestPromise: null,
+    pendingAnalysis: new Set(),
     groundTruthPublication: null,
     groundTruthPublicationProvenance: null,
     groundTruthIndexes: new Map(),
@@ -722,7 +724,10 @@
   function releaseGroundTruthManifestUrl() {
     const declared = safeHttpUrl(dataRelease().profile_ground_truth?.manifest_url);
     const localOrPrototype = isLocalUrl(groundTruthBaseUrl) || dataRelease().status === "prototype_dummy_data";
-    if (localOrPrototype) return fileUrl("manifest.json", groundTruthBaseUrl);
+    if (localOrPrototype) {
+      const nativeWing = dataRelease().profile_ground_truth?.release_id === "fluidsbench-profile-ground-truth-ground-wing-v2";
+      return fileUrl(nativeWing ? "manifest-v2.json" : "manifest.json", groundTruthBaseUrl);
+    }
     return declared;
   }
 
@@ -952,11 +957,42 @@
     return nativeProfileTruthVersion(index, "split") !== null;
   }
 
+  // The bundle only changes transport. Each original file still goes through
+  // its normal digest, release binding and schema checks before it is used.
+  const bundledFiles = new Map();
+
+  async function loadLeaderboardBundle() {
+    const bundle = window.FluidsBenchLeaderboardBundle;
+    if (!bundle || !expectedManifestSha256 || isLocalUrl(baseUrl) || window.FluidsBenchLeaderboardPreviewMode) return;
+    if (typeof DecompressionStream !== "function") return;
+    try {
+      const response = await fetch(bundle.url, { integrity: bundle.integrity });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+      const { lines, files } = await new Response(stream).json();
+      for (const [name, { indices, indents }] of Object.entries(files)) {
+        // Expand one file at a time, so unpacking and parsing can share the same string.
+        bundledFiles.set(fileUrl(name, baseUrl), () => indices.map((id, i) => " ".repeat(indents[i]) + lines[id]).join("\n"));
+      }
+    } catch (error) {
+      bundledFiles.clear();
+      console.warn("Using original leaderboard files because the compressed download was unavailable.", error);
+    }
+  }
+
   async function fetchJsonWithProvenance(url, label) {
-    const response = await fetch(url, { cache: "no-store" });
-    if (!response.ok) throw new Error(`${label} returned HTTP ${response.status}`);
-    const bytes = await response.arrayBuffer();
-    const text = new TextDecoder("utf-8").decode(bytes);
+    const unpack = bundledFiles.get(url);
+    let text, bytes;
+    if (unpack) {
+      bundledFiles.delete(url);
+      text = unpack();
+      bytes = new TextEncoder().encode(text);
+    } else {
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) throw new Error(`${label} returned HTTP ${response.status}`);
+      bytes = await response.arrayBuffer();
+      text = new TextDecoder("utf-8").decode(bytes);
+    }
     return { data: JSON.parse(text), text, sha256: await sha256Hex(bytes) };
   }
 
@@ -1826,11 +1862,30 @@
     return Array.isArray(state.manifest?.datasets) ? state.manifest.datasets : [];
   }
 
+  // The December result manifest has only placeholder definitions for this
+  // dataset. New intake metadata must never modify a scored or archived view.
+  function groundWingReference(dataset) {
+    const intake = window.FluidsBenchSubmissionAvailability?.["ground-wing"];
+    return window.FluidsBenchLiveIntake &&
+      intake?.open &&
+      dataset?.slug === "ground-wing" &&
+      dataset.submission_count === 0 &&
+      dataRelease().status === "official" &&
+      dataRelease().profile_ground_truth?.release_id === "fluidsbench-profile-ground-truth-ground-wing-v1"
+      ? intake.reference
+      : null;
+  }
+
   function datasetEntries() {
-    return allDatasetEntries().filter((dataset) => {
-      const display = leaderboardDisplay[dataset.slug || slug(dataset.name)];
-      return display?.hidden !== true && display?.coming_soon !== true;
-    });
+    return allDatasetEntries()
+      .filter((dataset) => {
+        const display = leaderboardDisplay[dataset.slug || slug(dataset.name)];
+        return display?.hidden !== true && display?.coming_soon !== true;
+      })
+      .map((dataset) => {
+        const reference = groundWingReference(dataset);
+        return reference ? { ...dataset, ...reference.display } : dataset;
+      });
   }
 
   function datasetOptions() {
@@ -1861,7 +1916,8 @@
     if (!definition) return definition;
     const contract = activeDataset()?.metric_contracts?.[metricId];
     const resolved = { ...definition, ...(contract || {}) };
-    const override = activeDataset()?.metric_definition_overrides?.[metricId];
+    const override =
+      activeDataset()?.metric_definition_overrides?.[metricId] || leaderboardDisplay[activeDatasetSlug()]?.metric_definition_overrides?.[metricId];
     if (!override || typeof override !== "object" || Array.isArray(override)) return resolved;
     ["label", "description"].forEach((key) => {
       if (typeof override[key] === "string" && override[key].trim()) resolved[key] = override[key];
@@ -2615,6 +2671,22 @@
       : null;
   }
 
+  function validHiLiftPlotDeclaration(truth) {
+    return (
+      truth?.source_kind === "native_cfd" &&
+      truth.analytical_dummy === false &&
+      truth.plot_only === true &&
+      truth.release_id === hiLiftCompactTruthReleaseId &&
+      truth.format === hiLiftCompactTruthSchemas.format &&
+      truth.profile_contract_id === hiLiftCompactProfileContractId &&
+      truth.profile_contract_sha256 === hiLiftCompactProfileContractSha256 &&
+      truth.case_count === hiLiftCompactTruthCaseCount &&
+      truth.case_set_count === hiLiftCompactTruthCaseSetCount &&
+      truth.master_index_file === "datasets/hiliftaeroml/compact-all1355-v1/index.json" &&
+      truth.master_index_sha256 === "5473aca0d923b8801ddd6e4788fe3597c748370b20668b780fe5dea749ea57a2"
+    );
+  }
+
   function validateTruthPublication(publication, catalog, binding) {
     const release = publication?.data_release || {};
     if (
@@ -2657,11 +2729,17 @@
       }
       let expectedSubmission = dataRelease().profile_ground_truth_overrides?.[dataset.slug] || dataRelease().profile_ground_truth;
       if (browser.kind === "catalog_dataset") {
+        // The compact HiLift curves are a visual reference. Only the native v3
+        // scoring profiles can be used to verify a submitted result.
+        const hilift = dataset.slug === "hiliftaeroml";
+        if (hilift) expectedSubmission = dataset.profile_definition?.profile_ground_truth;
         const native = browser.dataset?.native_profile_truth;
+        const validReference = hilift
+          ? !native && validHiLiftPlotDeclaration(browser.dataset?.compact_profile_truth)
+          : native?.source_kind === "native_cfd" && native.analytical_dummy === false;
         if (
           browser.dataset?.id !== dataset.slug ||
-          native?.source_kind !== "native_cfd" ||
-          native.analytical_dummy !== false ||
+          !validReference ||
           !jsonStructuresEqual(
             browser.dataset,
             catalog.datasets?.find((candidate) => candidate.id === dataset.slug)
@@ -2700,6 +2778,15 @@
 
   async function ensureGroundTruthManifest() {
     if (state.groundTruthManifest) return state.groundTruthManifest;
+    if (!state.groundTruthManifestPromise) {
+      state.groundTruthManifestPromise = loadGroundTruthManifest().finally(() => {
+        state.groundTruthManifestPromise = null;
+      });
+    }
+    return state.groundTruthManifestPromise;
+  }
+
+  async function loadGroundTruthManifest() {
     const expected = dataRelease().profile_ground_truth;
     const selectedManifestUrl = releaseGroundTruthManifestUrl();
     if (!selectedManifestUrl) throw new Error("the selected release does not declare a profile ground-truth manifest URL");
@@ -2848,7 +2935,8 @@
   }
 
   async function groundTruthIndex(datasetName, splitName) {
-    const manifest = await ensureGroundTruthManifest();
+    const intake = groundWingReference(allDatasetEntries().find((d) => d.name === datasetName));
+    const manifest = intake ? { datasets: [intake.truth] } : await ensureGroundTruthManifest();
     if (airfransProfiles && datasetName === "AirfRANS") {
       return airfransProfiles.getIndex(activeSplitDefinition()?.id);
     }
@@ -2861,7 +2949,7 @@
     const split = (dataset?.splits || []).find((candidate) => candidate.label === splitName);
     const caseSet = (dataset?.case_sets || []).find((candidate) => candidate.id === split?.case_set_id);
     if (!caseSet?.index_file) throw new Error(`${datasetName} / ${splitName} has no profile ground-truth index`);
-    const indexUrl = fileUrl(caseSet.index_file, state.groundTruthManifestProvenance?.base_url || groundTruthBaseUrl);
+    const indexUrl = fileUrl(caseSet.index_file, intake ? groundTruthBaseUrl : state.groundTruthManifestProvenance?.base_url || groundTruthBaseUrl);
     if (!state.groundTruthIndexes.has(indexUrl)) {
       state.groundTruthIndexes.set(indexUrl, await fetchJsonWithProvenance(indexUrl, `${datasetName} profile ground-truth index`));
     }
@@ -3051,18 +3139,7 @@
       const indexedIds = caseIds(cached.data);
       const indexedChunks = cached.data?.chunks || [];
       const masterIndexUrl = fileUrl(declaration?.master_index_file, state.groundTruthManifestProvenance?.base_url || groundTruthBaseUrl);
-      if (
-        declaration?.source_kind !== "native_cfd" ||
-        declaration?.analytical_dummy !== false ||
-        declaration?.plot_only !== true ||
-        declaration?.release_id !== hiLiftCompactTruthReleaseId ||
-        declaration?.format !== hiLiftCompactTruthSchemas.format ||
-        declaration?.profile_contract_id !== hiLiftCompactProfileContractId ||
-        declaration?.profile_contract_sha256 !== hiLiftCompactProfileContractSha256 ||
-        declaration?.case_count !== hiLiftCompactTruthCaseCount ||
-        declaration?.case_set_count !== hiLiftCompactTruthCaseSetCount ||
-        !validSha256(declaration?.master_index_sha256)
-      ) {
+      if (!validHiLiftPlotDeclaration(declaration)) {
         throw new Error(`${datasetName} compact Native CFD truth lacks its exact public plot-release declaration`);
       }
       if (!state.groundTruthIndexes.has(masterIndexUrl)) {
@@ -3913,15 +3990,21 @@
 
   function renderSubmissionAvailability() {
     const dataset = activeDataset();
-    const support = record(dataset?.scoring_support);
-    const supportStatus = String(firstValue(support.status, dataset?.scoring_support_status, "not_published"));
-    const workflowOpen = support.submissions_open === true;
-    const availability = window.FluidsBenchSubmissionAvailability?.[activeDatasetSlug()] || {};
-    const devCandidate = window.FluidsBenchDevIntake === true && dataRelease().source_ref === "dev" && availability.dev_candidate === true;
-    const splitId = activeSplitDefinition()?.id;
+    const availability = window.FluidsBenchSubmissionAvailability?.[activeDatasetSlug()];
+    const devCandidate = window.FluidsBenchDevIntake === true && dataRelease().source_ref === "dev" && availability?.dev_candidate === true;
+    const split = activeSplitDefinition();
+    // Live intake can open or close independently of the immutable results.
     const open =
       devCandidate ||
-      (supportStatus === "official" && workflowOpen && (!availability.open_splits || availability.open_splits.some((split) => split.id === splitId)));
+      Boolean(
+        window.FluidsBenchAcceptingSubmissions &&
+          availability?.open === true &&
+          availability.scoring_release_id &&
+          availability.guide &&
+          split &&
+          !splitIsClosed(split, dataset) &&
+          Array.isArray(availability.open_splits)
+      );
     const status = element("submission-status");
     const button = element("open-submission-repo");
     if (status) {
@@ -3930,7 +4013,7 @@
       status.title = devCandidate
         ? "Submit a result for review and preview display."
         : open
-          ? `${dataset.name} submissions use ${support.release_id || "the official scoring-support release"}.`
+          ? `${dataset.name} submissions use ${availability.scoring_release_id}.`
           : "Submissions are closed for this selection.";
     }
     if (button) {
@@ -3938,45 +4021,58 @@
       button.hidden = !open;
       button.textContent = "Submit a result";
     }
+    const destination = open ? submissionGuideUrl() : "";
     const mobileLink = element("mobile-submit-result");
     if (mobileLink) {
-      const destination = open ? submissionGuideUrl() : "";
       mobileLink.href = destination;
       mobileLink.hidden = !destination;
     }
+    return destination;
   }
 
   function renderReleaseMetadata() {
     const release = dataRelease();
-    renderSubmissionAvailability();
+    const guide = renderSubmissionAvailability();
     const dataWarning = element("leaderboard-data-warning");
     const dataWarningTitle = element("leaderboard-data-warning-title");
     const dataWarningText = element("leaderboard-data-warning-text");
     const officialRelease = release.status === "official";
     const emptyRelease = state.manifest?.datasets?.every((dataset) => dataset.submission_count === 0) === true;
+    const openEmpty = ["hiliftaeroml", "ground-wing"].includes(activeDatasetSlug()) && activeDataset()?.submission_count === 0;
     const windsorTruthOnly = activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0;
     if (dataWarning) {
-      const standardReleaseNotice = officialRelease && !emptyRelease && !windsorTruthOnly;
+      const standardReleaseNotice = officialRelease && !emptyRelease && !windsorTruthOnly && !openEmpty;
       dataWarning.className = `leaderboard-data-warning${officialRelease ? " is-official" : ""}${
         standardReleaseNotice ? " has-official-results" : ""
       }`;
     }
+    const guideLink = element("empty-submission-guide");
+    if (guideLink) {
+      guideLink.hidden = !openEmpty || !guide;
+      guideLink.href = guideLink.hidden ? "" : guide;
+    }
     if (dataWarningTitle)
-      dataWarningTitle.textContent = emptyRelease
-        ? "No results yet"
-        : windsorTruthOnly
-          ? "Native CFD ground truth"
-          : officialRelease
-            ? "Official release"
-            : "Prototype results";
+      dataWarningTitle.textContent = openEmpty
+        ? guide
+          ? `${activeDataset().name} is open for submissions.`
+          : activeDataset().name
+        : emptyRelease
+          ? "No results yet"
+          : windsorTruthOnly
+            ? "Native CFD ground truth"
+            : officialRelease
+              ? "Official release"
+              : "Prototype results";
     if (dataWarningText) {
-      dataWarningText.textContent = emptyRelease
-        ? " — the leaderboard is ready for its first reviewed model submissions."
-        : windsorTruthOnly
-          ? " — reference profiles for all eight WindsorML splits are available below. No model results have been published for this dataset yet."
-          : officialRelease
-            ? " — submitted packages are validated and maintainer-approved."
-            : " — dev preview containing retained examples and reviewed results; not citable or suitable for official leaderboard claims.";
+      dataWarningText.textContent = openEmpty
+        ? "No model results have been published yet."
+        : emptyRelease
+          ? " — the leaderboard is ready for its first reviewed model submissions."
+          : windsorTruthOnly
+            ? " — reference profiles for all eight WindsorML splits are available below. No model results have been published for this dataset yet."
+            : officialRelease
+              ? " — submitted packages are validated and maintainer-approved."
+              : " — dev preview containing retained examples and reviewed results; not citable or suitable for official leaderboard claims.";
     }
     element("leaderboard-release-id").textContent = release.id || "Unversioned";
     const details = [];
@@ -5233,11 +5329,13 @@
       cell.colSpan = Math.max(1, activeColumns().length);
       cell.className = "leaderboard-empty";
       cell.textContent =
-        state.manifest?.datasets?.every((dataset) => dataset.submission_count === 0) === true
-          ? "No model results have been published yet."
-          : activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0
-            ? "No WindsorML model results yet. Explore native CFD ground-truth profiles below."
-            : "No leaderboard rows match this dataset, split, and model type.";
+        ["hiliftaeroml", "ground-wing"].includes(activeDatasetSlug()) && activeDataset()?.submission_count === 0
+          ? `No ${activeDataset().name} results published yet.`
+          : state.manifest?.datasets?.every((dataset) => dataset.submission_count === 0) === true
+            ? "No model results have been published yet."
+            : activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0
+              ? "No WindsorML model results yet. Explore native CFD ground-truth profiles below."
+              : "No leaderboard rows match this dataset, split, and model type.";
       row.appendChild(cell);
       body.appendChild(row);
       return;
@@ -5410,15 +5508,19 @@
     if (hint) hint.textContent = topThree ? "Top 3 selected for comparison" : "Select models to compare";
   }
 
-  function updateFigureSelection() {
-    renderComparisonModelPicker();
+  function renderComparisonCharts() {
     renderRadarChart();
-    renderTable();
     renderComparisonChart();
     renderScatterChart();
+  }
+
+  function updateFigureSelection() {
+    renderComparisonModelPicker();
+    renderTable();
+    renderComparisonCharts();
     renderCompute();
-    void prepareRegionalExplorer();
-    void refreshProfileContext();
+    invalidateAnalysisData();
+    loadVisibleAnalysis();
     updateUrl();
   }
 
@@ -5686,7 +5788,34 @@
     };
   }
 
+  const scriptLoads = new Map();
+
+  function loadScripts(templateId) {
+    if (scriptLoads.has(templateId)) return scriptLoads.get(templateId);
+    const sources = element(templateId).content.querySelectorAll("script");
+    const loading = Promise.all(
+      Array.from(
+        sources,
+        (source) =>
+          new Promise((resolve, reject) => {
+            const script = document.importNode(source, true);
+            // Download in parallel but execute dependencies in template order.
+            script.async = false;
+            script.onload = resolve;
+            script.onerror = () => reject(new Error(`Could not load ${script.src}`));
+            document.head.appendChild(script);
+          })
+      )
+    ).catch((error) => {
+      scriptLoads.delete(templateId);
+      throw error;
+    });
+    scriptLoads.set(templateId, loading);
+    return loading;
+  }
+
   async function withVegaView(spec, callback) {
+    if (typeof window.vegaEmbed !== "function") await loadScripts("figure-export-scripts");
     if (typeof window.vegaEmbed !== "function") throw new Error("The vector export library is not available");
     const host = document.createElement("div");
     host.style.cssText = "left:-10000px;position:fixed;top:0;width:960px;";
@@ -8129,6 +8258,46 @@
     const label = `${source?.case_id || "profile case"}/${panel.id}/${expectedFamily || "legacy"}/${stationId}/${quantity.id}`;
     if (matches.length !== 1) throw new Error(`${label} is ambiguous because ${matches.length} matching series were supplied`);
     const selected = matches[0];
+    if (source?._fluidsbenchGroundWingNativeProfileTruth) {
+      const parsed = legacyProfileSeries(selected);
+      // Preserve each published segment. No line may bridge unsupported samples.
+      const chartPoints = [];
+      for (const [ordinal, segment] of selected.segments.entries()) {
+        const start = segment.emitted_index_start;
+        const stop = segment.emitted_index_stop;
+        if (ordinal) chartPoints.push({ x: null, y: null, gapSeparator: true });
+        for (let i = start; i < stop; ++i) {
+          const point = parsed.points[i];
+          point.segmentId = segment.segment_id;
+          point.segmentOrdinal = ordinal;
+          point.gapBefore = ordinal > 0 && i === start;
+          point.rawNativeCellId = selected.raw_native_cell_id?.[i] ?? null;
+          chartPoints.push(point);
+        }
+      }
+      return {
+        ...parsed,
+        chartPoints,
+        legacy: false,
+        nativeTruth: true,
+        nativeTruthSource: groundWingProfiles.binding,
+        nativeDatasetRevision: groundWingProfiles.binding.dataset_revision,
+        representation: "materialized",
+        familyId: selected.family_id,
+        stationId: selected.station_id,
+        quantityId: selected.quantity_id,
+        coordinateId: selected.coordinate_id,
+        coordinateUnit: selected.coordinate_unit,
+        supportIdentity: selected.support_identity_sha256,
+        segments: selected.segments,
+        segmentCount: selected.segments.length,
+        rawNativeCellId: selected.raw_native_cell_id || [],
+        unsupportedSamples: selected.unsupported_samples,
+        unsupportedSampleCount: selected.unsupported_samples.length,
+        selectedSeries: selected,
+        materializedSeries: selected,
+      };
+    }
     if (source?._fluidsbenchWindsorNativeProfileTruth || source?._fluidsbenchWindsorNativeProfilePrediction) {
       if (source._fluidsbenchWindsorNativeProfileTruth) validateWindsorNativeCase(source);
       const parsed = legacyProfileSeries(selected);
@@ -8509,6 +8678,7 @@
       profileCase?._fluidsbenchNativeProfileTruth ||
         profileCase?._fluidsbenchHiLiftCompactTruth ||
         profileCase?._fluidsbenchAhmedNativeProfileTruth ||
+        profileCase?._fluidsbenchGroundWingNativeProfileTruth ||
         profileCase?._fluidsbenchWindsorNativeProfileTruth ||
         profileCase?._fluidsbenchAirfransNativeProfileTruth ||
         profileCase?._fluidsbenchDrivaernetplusplusNativeProfileTruth
@@ -8519,6 +8689,7 @@
     if (profileCase?._fluidsbenchHiLiftCompactTruth) return "Native CFD ground truth (plot-only)";
     return profileCase?._fluidsbenchNativeProfileTruth ||
       profileCase?._fluidsbenchAhmedNativeProfileTruth ||
+      profileCase?._fluidsbenchGroundWingNativeProfileTruth ||
       profileCase?._fluidsbenchWindsorNativeProfileTruth ||
       profileCase?._fluidsbenchAirfransNativeProfileTruth ||
       profileCase?._fluidsbenchDrivaernetplusplusNativeProfileTruth
@@ -8692,7 +8863,9 @@
             ? "checksum-bound plot-only Native CFD ground truth on the compact 128-point-per-graph support and "
             : state.groundTruthCase?._fluidsbenchAhmedNativeProfileTruth
               ? `pinned 128-point Native CFD ground truth (${ahmedNativeDatasetRevision}) and `
-              : `pinned Native CFD ground truth (${nativeDrivaermlDatasetRevision}) and `
+              : state.groundTruthCase?._fluidsbenchGroundWingNativeProfileTruth
+                ? `pinned Ground-Wing Native CFD ground truth (${groundWingProfiles.binding.dataset_revision}) and `
+                : `pinned Native CFD ground truth (${nativeDrivaermlDatasetRevision}) and `
           : "public ground truth and "
         : ""
     }${submissionCurveCount} explicitly selected ${resultDataOriginLabel()} model curve${submissionCurveCount === 1 ? "" : "s"}. ${lineProcessing} ${
@@ -9376,12 +9549,18 @@
       wrapper.append(summary, description);
       list.appendChild(wrapper);
     });
-    const typeset = () => {
-      const result = window.MathJax?.typesetPromise?.([list]);
-      result?.catch((error) => console.error("Could not typeset metrics", error));
-    };
-    if (window.MathJax?.typesetPromise) typeset();
-    else element("MathJax-script")?.addEventListener("load", typeset, { once: true });
+  }
+
+  async function typesetMetricDefinitions() {
+    const list = element("metric-definitions-list");
+    if (!element("metric-equation-scripts") || !list.querySelector(".leaderboard-metric-equation")) return;
+    try {
+      await loadScripts("metric-equation-scripts");
+      await window.MathJax.startup.promise;
+      await window.MathJax.typesetPromise([list]);
+    } catch (error) {
+      console.error("Could not typeset metrics", error);
+    }
   }
 
   function definitionStatus(text) {
@@ -10743,17 +10922,14 @@
     renderComparisonModelPicker();
     renderComparisonControls();
     renderScatterControls();
-    renderDiagnosticPanels();
+    invalidateAnalysisData();
     renderDefinitions();
-    renderRadarChart();
-    renderComparisonChart();
-    renderScatterChart();
-    void prepareRegionalExplorer();
-    void refreshProfileContext();
-    const truthOnly = activeDatasetSlug() === "windsorml" && activeDataset()?.submission_count === 0;
+    renderComparisonCharts();
+    // Citation eligibility needs the verified manifests even without opening Profiles.
+    void ensureGroundTruthManifest().catch(showProfileWarning);
+    const truthOnly = ["windsorml", "hiliftaeroml", "ground-wing"].includes(activeDatasetSlug()) && activeDataset()?.submission_count === 0;
     element("leaderboard-radar-panel").hidden = truthOnly;
     element("comparison-model-description").closest("fieldset").hidden = truthOnly;
-    renderProfileExplorer();
     compactFigureActions();
     activateAnalysisTab(state.analysisView);
     activateWorkspace(state.workspaceView, false);
@@ -10762,6 +10938,26 @@
 
   function resizeVisibleCharts() {
     Object.values(state.charts).forEach((chart) => chart?.resize?.());
+  }
+
+  function invalidateAnalysisData() {
+    // Ignore outstanding responses for the previous split or model selection.
+    state.profileLoadVersion++;
+    state.regionalLoadVersion++;
+    setGroundTruthComparisonHealth(false);
+    state.pendingAnalysis = new Set(["profiles", "regional"]);
+  }
+
+  function loadVisibleAnalysis() {
+    if (state.workspaceView !== "compare" || !state.pendingAnalysis.delete(state.analysisView)) return;
+    if (state.analysisView === "profiles") {
+      renderDiagnosticPanels();
+      renderProfileExplorer();
+      compactFigureActions();
+      void refreshProfileContext();
+    } else if (state.analysisView === "regional") {
+      void prepareRegionalExplorer();
+    }
   }
 
   function activateAnalysisTab(name) {
@@ -10776,7 +10972,7 @@
       panel.hidden = panel.dataset.analysisPanel !== activeName;
     });
     window.requestAnimationFrame(resizeVisibleCharts);
-    if (activeName === "regional") void prepareRegionalExplorer();
+    loadVisibleAnalysis();
   }
 
   function showError(error, message = "Could not load leaderboard data") {
@@ -11371,6 +11567,8 @@
       panel.hidden = panel.dataset.workspacePanel !== state.workspaceView;
     });
     if (state.workspaceView === "compute") renderCompute();
+    if (state.workspaceView === "compare") loadVisibleAnalysis();
+    if (state.workspaceView === "methodology") void typesetMetricDefinitions();
     window.requestAnimationFrame(resizeVisibleCharts);
     if (persist) updateUrl();
   }
@@ -11534,6 +11732,17 @@
 
   function configureEvents() {
     configureUxEvents();
+    // A cached release can finish before the deferred chart library. Keep
+    // rankings usable while it loads, then draw the current selection.
+    element("chartjs-script")?.addEventListener("load", () => {
+      if (!state.dataset) return;
+      renderComparisonCharts();
+      renderCompute();
+      if (!state.pendingAnalysis.has("regional")) void prepareRegionalExplorer();
+      if (state.profileReadyVersion === state.profileLoadVersion) {
+        activeDataset().diagnostic_panels.forEach((_, index) => renderProfileChart(index));
+      }
+    });
     element("open-submission-repo")?.addEventListener("click", (event) => {
       if (event.currentTarget.disabled) return;
       const destination = submissionGuideUrl();
@@ -11753,6 +11962,7 @@
     if (redirectComingSoonDataset(restored.dataset)) return;
     configureEvents();
     try {
+      await loadLeaderboardBundle();
       const loadedManifest = await fetchJsonWithProvenance(manifestUrl, "leaderboard manifest");
       const manifestCheck = verifyManifestSha256(loadedManifest.sha256);
       state.loadedManifestSha256 = loadedManifest.sha256;

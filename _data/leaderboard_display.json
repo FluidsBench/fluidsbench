@@ -30,8 +30,7 @@
   },
   "hiliftaeroml": {
     "headline_metric_ids": ["overall_score", "surface_pressure_rel_l2", "volume_velocity_rel_l2", "c_lift_mae", "c_pitch_mae"],
-    "radar_metric_ids": ["surface_pressure_rel_l2", "volume_velocity_rel_l2", "cl_r2", "velocity_profile_r2"],
-    "coming_soon": true
+    "radar_metric_ids": ["surface_pressure_rel_l2", "volume_velocity_rel_l2", "cl_r2", "velocity_profile_r2"]
   },
   "windsorml": {
     "headline_metric_ids": ["overall_score", "surface_pressure_rel_l2", "volume_velocity_rel_l2", "velocity_profile_r2", "c_drag_mae"],
@@ -53,7 +52,20 @@
     "radar_metric_ids": ["blended_cp_area_rel_l2", "blended_cfx_area_rel_l2", "blended_cfy_area_rel_l2", "blended_cfz_area_rel_l2"]
   },
   "ground-wing": {
-    "coming_soon": true,
+    "metric_definition_overrides": {
+      "surface_pressure_rel_l2": {
+        "label": "Surface Cp rel. L2 (area-weighted)",
+        "description": "Area-weighted relative L2 error for pressure coefficient on the native surface polygons, averaged equally across test cases."
+      },
+      "surface_wall_shear_rel_l2": {
+        "label": "Surface wall shear rel. L2 (area-weighted)",
+        "description": "Area-weighted relative L2 error for wall shear stress on the native surface polygons, averaged equally across test cases."
+      },
+      "volume_pressure_rel_l2": {
+        "label": "Volume Cp rel. L2 (unweighted)",
+        "description": "Each point inside the training box has equal weight in the relative L2 error for pressure coefficient."
+      }
+    },
     "headline_metric_ids": ["overall_score", "surface_pressure_rel_l2", "surface_wall_shear_rel_l2", "volume_velocity_rel_l2", "cl_r2"],
     "radar_metric_ids": ["surface_pressure_rel_l2", "surface_wall_shear_rel_l2", "volume_velocity_rel_l2", "cl_r2"]
   }

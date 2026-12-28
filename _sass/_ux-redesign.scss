@@ -627,6 +627,10 @@ a {
   border-color: var(--ux-accent);
   color: var(--ux-accent);
 }
+// Keep icons inside closed menus from requesting the font on first paint.
+.ux-menu:not([open]) > .ux-menu-content {
+  display: none;
+}
 .ux-menu-content {
   position: absolute;
   z-index: 30;
@@ -804,6 +808,10 @@ a {
   background: #edf3f5;
   border: 0;
   border-radius: 0;
+}
+.datasets-page .dataset-card-image picture,
+.organizer-card__portrait picture {
+  display: contents;
 }
 .datasets-page .dataset-card-image img {
   width: 100%;

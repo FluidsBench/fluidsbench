@@ -6,24 +6,20 @@ The website deploys through GitHub Actions Pages artifacts, without a generated
 source branch. The `PUBLISH_SITE` repository variable enables deployment only
 after launch checks and Pages hosting are configured.
 
-## Collection phase
+## Opening submissions on the live site
 
-`phase: collecting` publishes the website and opens AirfRANS Full/Scarce/AoA,
-AhmedML, WindsorML, DrivAerML and DrivAerNet++ submissions. Reynolds is closed.
-HiLiftAeroML, BlendedNet, Rotor37 and VKI-LS59 remain coming soon.
-The initial leaderboard contains zero results. Approval does not publish a result
-while the submission manifest is `unreleased`.
+The root site accepts submissions for AhmedML, AirfRANS Full/Scarce/AoA, DrivAerML,
+DrivAerNet++, HiLiftAeroML and WindsorML. AirfRANS Reynolds remains closed.
+Opening a dataset does not publish any model results.
 
-The cutoff and planned first release are 5 December 2026, 23:59:59 Anywhere on
-Earth (6 December 2026, 11:59:59 UTC). Expiry does not publish results.
-
-## Coordinated changes
-
-Run the submission tests, scoring-support validation and feed check. Pin
-`submission_source_ref` and `leaderboard_base_url` in the website configuration
-to the reviewed submission commit, regenerate `_data/submission_status.json` and
-profile-location bindings, and synchronize changed schemas and the pressure audit.
-Run website compatibility tests against both the pinned and current source.
+Pin `submission_source_ref` to the reviewed submission commit and refresh its
+catalog entries, public schemas, pressure references and quickstart links.
+Generate `_data/submission_status.json` with the current checkout as
+`--submission-root` and the official results checkout as `--release-root`.
+Keep `leaderboard_source_ref`, `leaderboard_base_url`, the manifest checksum
+and the launch release ID together at the selected official release.
+Archived builds use their own artifact for both inputs. See CONTRIBUTING.md
+for the checks against both revisions.
 
 The production build checks native profile bytes, fingerprints final CSS and
 validates the launch phase before uploading a Pages artifact. Protect `main`
@@ -35,7 +31,7 @@ Record eligible PRs and exact participant commits at the cutoff. Review packages
 using contributor and maintainer checks. Prepare the cohort on a release branch,
 publish immutable assets and verify their checksums. Run **Publish immutable
 leaderboard release snapshot** from `main` with the exact artifact commit and
-release ID. Set `phase: live`, `release_id`, the pinned `submission_source_ref`,
+release ID. Set `phase: live`, `release_id`, the pinned `leaderboard_source_ref`,
 immutable `leaderboard_base_url` and `leaderboard_manifest_sha256` together.
 The live build rejects unofficial or mismatched releases and floating feeds.
 Corrections require new release IDs; preserve published snapshots.

@@ -8,6 +8,13 @@ FluidsBench is an open benchmark for evaluating machine-learning models on reali
 - **[Explore the website](https://fluidsbench.org/)** — dataset descriptions and benchmark information.
 - **[Contribute to the website](CONTRIBUTING.md)** — setup, validation and development instructions.
 
+## Download results
+
+[Data & API](https://fluidsbench.org/data/) lists the published split tables and JSON and CSV downloads.
+For automated access, start at [latest.json](https://fluidsbench.org/api/v1/latest.json) or read the
+[agent guide](https://fluidsbench.org/llms.txt). Compare published ranks within one release, dataset and split.
+Use the release-specific result links for citations.
+
 ## Evaluation and results
 
 Evaluation partitions, case lists, ground truth, scoring locations, and metric definitions are public. Submitters run their
